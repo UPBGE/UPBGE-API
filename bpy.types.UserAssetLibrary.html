@@ -574,6 +574,8 @@
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.SequenceEditor.html">SequenceEditor(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.SequenceTimelineChannel.html">SequenceTimelineChannel(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.SequencerCacheOverlay.html">SequencerCacheOverlay(bpy_struct)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.types.SequencerCompositorEffectProperties.html">SequencerCompositorEffectProperties(bpy_struct)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.types.SequencerCompositorEffectPropertiesEmpty.html">SequencerCompositorEffectPropertiesEmpty(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.SequencerCompositorModifierProperties.html">SequencerCompositorModifierProperties(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.SequencerCompositorModifierPropertiesEmpty.html">SequencerCompositorModifierPropertiesEmpty(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.SequencerPreviewOverlay.html">SequencerPreviewOverlay(bpy_struct)</a></li>
@@ -690,11 +692,13 @@
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.UnknownType.html">UnknownType(bpy_struct)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">UserAssetLibrary(bpy_struct)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.types.UserAssetLibrary"><code class="docutils literal notranslate"><span class="pre">UserAssetLibrary</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#bpy.types.UserAssetLibrary.auth_token"><code class="docutils literal notranslate"><span class="pre">UserAssetLibrary.auth_token</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.UserAssetLibrary.enabled"><code class="docutils literal notranslate"><span class="pre">UserAssetLibrary.enabled</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.UserAssetLibrary.import_method"><code class="docutils literal notranslate"><span class="pre">UserAssetLibrary.import_method</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.UserAssetLibrary.name"><code class="docutils literal notranslate"><span class="pre">UserAssetLibrary.name</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.UserAssetLibrary.path"><code class="docutils literal notranslate"><span class="pre">UserAssetLibrary.path</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.UserAssetLibrary.remote_url"><code class="docutils literal notranslate"><span class="pre">UserAssetLibrary.remote_url</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bpy.types.UserAssetLibrary.use_auth_token"><code class="docutils literal notranslate"><span class="pre">UserAssetLibrary.use_auth_token</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.UserAssetLibrary.use_relative_path"><code class="docutils literal notranslate"><span class="pre">UserAssetLibrary.use_relative_path</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.UserAssetLibrary.use_remote_url"><code class="docutils literal notranslate"><span class="pre">UserAssetLibrary.use_remote_url</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.UserAssetLibrary.bl_rna_get_subclass"><code class="docutils literal notranslate"><span class="pre">UserAssetLibrary.bl_rna_get_subclass()</span></code></a></li>
@@ -831,6 +835,17 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">bpy.types.</span></span><span class="sig-name descname"><span class="pre">UserAssetLibrary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bpy_struct</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.types.UserAssetLibrary" title="Link to this definition"></a></dt>
 <dd><p>Settings to define a reusable library for Asset Browsers to use</p>
 <dl class="py attribute">
+<dt class="sig sig-object py" id="bpy.types.UserAssetLibrary.auth_token">
+<span class="sig-name descname"><span class="pre">auth_token</span></span><a class="headerlink" href="#bpy.types.UserAssetLibrary.auth_token" title="Link to this definition"></a></dt>
+<dd><p>Personal authentication token, may be required by some asset libraries (default “”, never None)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="bpy.types.UserAssetLibrary.enabled">
 <span class="sig-name descname"><span class="pre">enabled</span></span><a class="headerlink" href="#bpy.types.UserAssetLibrary.enabled" title="Link to this definition"></a></dt>
 <dd><p>Enable the asset library (default True)</p>
@@ -881,6 +896,17 @@
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bpy.types.UserAssetLibrary.use_auth_token">
+<span class="sig-name descname"><span class="pre">use_auth_token</span></span><a class="headerlink" href="#bpy.types.UserAssetLibrary.use_auth_token" title="Link to this definition"></a></dt>
+<dd><p>Asset library requires an authentication token (default False)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1013,7 +1039,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/9a92b08bb47b>9a92b08bb47b</a> - 01/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
       </span></p>
   </div>
 
