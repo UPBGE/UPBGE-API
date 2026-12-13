@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/bpy.ops.render.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -89,7 +89,9 @@
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.constraint.html">Constraint Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.curve.html">Curve Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.curves.html">Curves Operators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.ops.cycles.html">Cycles Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.dpaint.html">Dpaint Operators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.ops.dynamic_override.html">Dynamic Override Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.ed.html">Ed Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.export_anim.html">Export Anim Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.export_scene.html">Export Scene Operators</a></li>
@@ -130,8 +132,15 @@
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.project.html">Project Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.ptcache.html">Ptcache Operators</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Render Operators</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.render.clear_texture_cache"><code class="docutils literal notranslate"><span class="pre">clear_texture_cache()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.render.color_management_white_balance_preset_add"><code class="docutils literal notranslate"><span class="pre">color_management_white_balance_preset_add()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.render.cycles_integrator_preset_add"><code class="docutils literal notranslate"><span class="pre">cycles_integrator_preset_add()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.render.cycles_performance_preset_add"><code class="docutils literal notranslate"><span class="pre">cycles_performance_preset_add()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.render.cycles_sampling_preset_add"><code class="docutils literal notranslate"><span class="pre">cycles_sampling_preset_add()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.render.cycles_viewport_sampling_preset_add"><code class="docutils literal notranslate"><span class="pre">cycles_viewport_sampling_preset_add()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.render.eevee_game_batch_mark_static"><code class="docutils literal notranslate"><span class="pre">eevee_game_batch_mark_static()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.render.eevee_raytracing_preset_add"><code class="docutils literal notranslate"><span class="pre">eevee_raytracing_preset_add()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.render.generate_texture_cache"><code class="docutils literal notranslate"><span class="pre">generate_texture_cache()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.render.opengl"><code class="docutils literal notranslate"><span class="pre">opengl()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.render.play_rendered_anim"><code class="docutils literal notranslate"><span class="pre">play_rendered_anim()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.render.preset_add"><code class="docutils literal notranslate"><span class="pre">preset_add()</span></code></a></li>
@@ -208,7 +217,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -228,6 +237,20 @@
              
   <section id="module-bpy.ops.render">
 <span id="render-operators"></span><h1>Render Operators<a class="headerlink" href="#module-bpy.ops.render" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.render.clear_texture_cache">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.render.</span></span><span class="sig-name descname"><span class="pre">clear_texture_cache</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.render.clear_texture_cache" title="Link to this definition"></a></dt>
+<dd><p>Delete Cycles texture cache files from disk</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.render.color_management_white_balance_preset_add">
 <span class="sig-prename descclassname"><span class="pre">bpy.ops.render.</span></span><span class="sig-name descname"><span class="pre">color_management_white_balance_preset_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_active</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.render.color_management_white_balance_preset_add" title="Link to this definition"></a></dt>
@@ -253,6 +276,122 @@
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.render.cycles_integrator_preset_add">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.render.</span></span><span class="sig-name descname"><span class="pre">cycles_integrator_preset_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_active</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.render.cycles_integrator_preset_add" title="Link to this definition"></a></dt>
+<dd><p>Add an Integrator Preset</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name, Name of the preset, used to make the path name (optional, never None)</p></li>
+<li><p><strong>remove_name</strong> (<em>bool</em>) – remove_name, (optional)</p></li>
+<li><p><strong>remove_active</strong> (<em>bool</em>) – remove_active, (optional)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+<dt class="field-even">File<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119">startup/bl_operators/presets.py:119</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.render.cycles_performance_preset_add">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.render.</span></span><span class="sig-name descname"><span class="pre">cycles_performance_preset_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_active</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.render.cycles_performance_preset_add" title="Link to this definition"></a></dt>
+<dd><p>Add an Performance Preset</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name, Name of the preset, used to make the path name (optional, never None)</p></li>
+<li><p><strong>remove_name</strong> (<em>bool</em>) – remove_name, (optional)</p></li>
+<li><p><strong>remove_active</strong> (<em>bool</em>) – remove_active, (optional)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+<dt class="field-even">File<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119">startup/bl_operators/presets.py:119</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.render.cycles_sampling_preset_add">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.render.</span></span><span class="sig-name descname"><span class="pre">cycles_sampling_preset_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_active</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.render.cycles_sampling_preset_add" title="Link to this definition"></a></dt>
+<dd><p>Add a Sampling Preset</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name, Name of the preset, used to make the path name (optional, never None)</p></li>
+<li><p><strong>remove_name</strong> (<em>bool</em>) – remove_name, (optional)</p></li>
+<li><p><strong>remove_active</strong> (<em>bool</em>) – remove_active, (optional)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+<dt class="field-even">File<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119">startup/bl_operators/presets.py:119</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.render.cycles_viewport_sampling_preset_add">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.render.</span></span><span class="sig-name descname"><span class="pre">cycles_viewport_sampling_preset_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_active</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.render.cycles_viewport_sampling_preset_add" title="Link to this definition"></a></dt>
+<dd><p>Add a Viewport Sampling Preset</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name, Name of the preset, used to make the path name (optional, never None)</p></li>
+<li><p><strong>remove_name</strong> (<em>bool</em>) – remove_name, (optional)</p></li>
+<li><p><strong>remove_active</strong> (<em>bool</em>) – remove_active, (optional)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+<dt class="field-even">File<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119">startup/bl_operators/presets.py:119</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.render.eevee_game_batch_mark_static">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.render.</span></span><span class="sig-name descname"><span class="pre">eevee_game_batch_mark_static</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.render.eevee_game_batch_mark_static" title="Link to this definition"></a></dt>
+<dd><p>Mark the static meshes of the scene for static batching, or clear the mark of all</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mark</strong> (<em>bool</em>) – Mark, Mark the static meshes, otherwise clear the mark of every object (optional)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+<dt class="field-even">File<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_ui/properties_render_game.py#L359">startup/bl_ui/properties_render_game.py:359</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.render.eevee_raytracing_preset_add">
 <span class="sig-prename descclassname"><span class="pre">bpy.ops.render.</span></span><span class="sig-name descname"><span class="pre">eevee_raytracing_preset_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_active</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.render.eevee_raytracing_preset_add" title="Link to this definition"></a></dt>
 <dd><p>Add or remove an EEVEE ray-tracing preset</p>
@@ -272,6 +411,23 @@
 </dd>
 <dt class="field-even">File<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference external" href="https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/presets.py#L119">startup/bl_operators/presets.py:119</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.render.generate_texture_cache">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.render.</span></span><span class="sig-name descname"><span class="pre">generate_texture_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">generate_sequences</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.render.generate_texture_cache" title="Link to this definition"></a></dt>
+<dd><p>Generate Cycles texture cache files for all images used in shader nodes</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>generate_sequences</strong> (<em>bool</em>) – Image Sequences, Generate texture cache files for all frames of image sequences (optional)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -442,7 +598,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -461,7 +617,7 @@
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bpy.ops.render.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Fbpy.ops.render.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bpy.ops.render.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Fbpy.ops.render.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/bpy.ops.project.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -89,7 +89,9 @@
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.constraint.html">Constraint Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.curve.html">Curve Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.curves.html">Curves Operators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.ops.cycles.html">Cycles Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.dpaint.html">Dpaint Operators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.ops.dynamic_override.html">Dynamic Override Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.ed.html">Ed Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.export_anim.html">Export Anim Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.export_scene.html">Export Scene Operators</a></li>
@@ -128,9 +130,17 @@
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.poselib.html">Poselib Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.preferences.html">Preferences Operators</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Project Operators</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.new_project"><code class="docutils literal notranslate"><span class="pre">new_project()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.open_blend_in_project"><code class="docutils literal notranslate"><span class="pre">open_blend_in_project()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.save_project"><code class="docutils literal notranslate"><span class="pre">save_project()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.asset_library_add"><code class="docutils literal notranslate"><span class="pre">asset_library_add()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.asset_library_remove"><code class="docutils literal notranslate"><span class="pre">asset_library_remove()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.close"><code class="docutils literal notranslate"><span class="pre">close()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.config_save"><code class="docutils literal notranslate"><span class="pre">config_save()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.new"><code class="docutils literal notranslate"><span class="pre">new()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.open"><code class="docutils literal notranslate"><span class="pre">open()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.splash_image_clear"><code class="docutils literal notranslate"><span class="pre">splash_image_clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.splash_image_create"><code class="docutils literal notranslate"><span class="pre">splash_image_create()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.variable_add"><code class="docutils literal notranslate"><span class="pre">variable_add()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.variable_move"><code class="docutils literal notranslate"><span class="pre">variable_move()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.project.variable_remove"><code class="docutils literal notranslate"><span class="pre">variable_remove()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.ptcache.html">Ptcache Operators</a></li>
@@ -201,7 +211,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -222,14 +232,55 @@
   <section id="module-bpy.ops.project">
 <span id="project-operators"></span><h1>Project Operators<a class="headerlink" href="#module-bpy.ops.project" title="Link to this heading"></a></h1>
 <dl class="py function">
-<dt class="sig sig-object py" id="bpy.ops.project.new_project">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">new_project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">directory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.new_project" title="Link to this definition"></a></dt>
-<dd><p>Create a new project</p>
+<dt class="sig sig-object py" id="bpy.ops.project.asset_library_add">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">asset_library_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">directory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hide_props_region</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_existing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_blender</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_backup</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_image</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_movie</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_python</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_font</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_sound</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_text</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_archive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_btx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_alembic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_usd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_volume</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_blenlib</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filemode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">display_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'DEFAULT'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remote_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'LOCAL'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.asset_library_add" title="Link to this definition"></a></dt>
+<dd><p>Add a directory to be used by the Project as source of assets</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>directory</strong> (<em>str</em>) – Project Root, (optional, never None)</p></li>
+<li><p><strong>directory</strong> (<em>str</em>) – Directory, Directory of the file (optional, never None)</p></li>
+<li><p><strong>hide_props_region</strong> (<em>bool</em>) – Hide Operator Properties, Collapse the region displaying the operator settings (optional)</p></li>
+<li><p><strong>check_existing</strong> (<em>bool</em>) – Check Existing, Check and warn on overwriting existing files (optional)</p></li>
+<li><p><strong>filter_blender</strong> (<em>bool</em>) – Filter .blend files, (optional)</p></li>
+<li><p><strong>filter_backup</strong> (<em>bool</em>) – Filter backup .blend files, (optional)</p></li>
+<li><p><strong>filter_image</strong> (<em>bool</em>) – Filter image files, (optional)</p></li>
+<li><p><strong>filter_movie</strong> (<em>bool</em>) – Filter movie files, (optional)</p></li>
+<li><p><strong>filter_python</strong> (<em>bool</em>) – Filter Python files, (optional)</p></li>
+<li><p><strong>filter_font</strong> (<em>bool</em>) – Filter font files, (optional)</p></li>
+<li><p><strong>filter_sound</strong> (<em>bool</em>) – Filter sound files, (optional)</p></li>
+<li><p><strong>filter_text</strong> (<em>bool</em>) – Filter text files, (optional)</p></li>
+<li><p><strong>filter_archive</strong> (<em>bool</em>) – Filter archive files, (optional)</p></li>
+<li><p><strong>filter_btx</strong> (<em>bool</em>) – Filter btx files, (optional)</p></li>
+<li><p><strong>filter_alembic</strong> (<em>bool</em>) – Filter Alembic files, (optional)</p></li>
+<li><p><strong>filter_usd</strong> (<em>bool</em>) – Filter USD files, (optional)</p></li>
+<li><p><strong>filter_obj</strong> (<em>bool</em>) – Filter OBJ files, (optional)</p></li>
+<li><p><strong>filter_volume</strong> (<em>bool</em>) – Filter OpenVDB volume files, (optional)</p></li>
 <li><p><strong>filter_folder</strong> (<em>bool</em>) – Filter folders, (optional)</p></li>
+<li><p><strong>filter_blenlib</strong> (<em>bool</em>) – Filter Blender IDs, (optional)</p></li>
+<li><p><strong>filemode</strong> (<em>int</em>) – File Browser Mode, The setting for the file browser mode to load a .blend file, a library or a special file (in [1, 9], optional)</p></li>
+<li><p><strong>display_type</strong> (<em>Literal</em><em>[</em><em>'DEFAULT'</em><em>, </em><em>'LIST_VERTICAL'</em><em>, </em><em>'LIST_HORIZONTAL'</em><em>, </em><em>'THUMBNAIL'</em><em>]</em>) – <p>Display Type, (optional)</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">DEFAULT</span></code>
+Default – Automatically determine display type for files.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LIST_VERTICAL</span></code>
+Short List – Display files as short list.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LIST_HORIZONTAL</span></code>
+Long List – Display files as a detailed list.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">THUMBNAIL</span></code>
+Thumbnails – Display files as thumbnails.</p></li>
+</ul>
+</p></li>
+<li><p><strong>sort_method</strong> (<em>str</em>) – File sorting mode, (optional)</p></li>
+<li><p><strong>name</strong> (<em>str</em>) – Name, Identifier (not necessarily unique) for the asset library (optional, never None)</p></li>
+<li><p><strong>remote_url</strong> (<em>str</em>) – URL, Remote URL to the asset library (optional, never None)</p></li>
+<li><p><strong>type</strong> (<em>Literal</em><em>[</em><em>'REMOTE'</em><em>, </em><em>'LOCAL'</em><em>]</em>) – <p>Type, The kind of asset library to add (optional)</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">REMOTE</span></code>
+Add Remote Asset Library – Add an asset library referencing a remote repository with support for listing and updating asset libraries.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LOCAL</span></code>
+Add Local Asset Library – Add an asset library managed via the file system without referencing an external repository.</p></li>
+</ul>
+</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -238,23 +289,16 @@
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
 </dd>
-<dt class="field-even">File<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/project.py#L320">startup/bl_operators/project.py:320</a></p>
-</dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="bpy.ops.project.open_blend_in_project">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">open_blend_in_project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">filepath</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_blender</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.open_blend_in_project" title="Link to this definition"></a></dt>
-<dd><p>Opens a blend file, but only if it’s inside of a project.</p>
+<dt class="sig sig-object py" id="bpy.ops.project.asset_library_remove">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">asset_library_remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.asset_library_remove" title="Link to this definition"></a></dt>
+<dd><p>Remove a path to a .blend file, so the Asset Browser will not attempt to show it anymore</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>filepath</strong> (<em>str</em>) – Blend file path, (optional, never None)</p></li>
-<li><p><strong>filter_folder</strong> (<em>bool</em>) – Filter folders, (optional)</p></li>
-<li><p><strong>filter_blender</strong> (<em>bool</em>) – Filter blend files, (optional)</p></li>
-</ul>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>) – Index, (in [0, inf], optional)</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Result of the operator call.</p>
@@ -262,16 +306,30 @@
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
 </dd>
-<dt class="field-even">File<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/project.py#L424">startup/bl_operators/project.py:424</a></p>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.project.close">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_save_check</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.close" title="Link to this definition"></a></dt>
+<dd><p>Close the active project, starting a new file</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>skip_save_check</strong> (<em>bool</em>) – Skip check to prevent unsaved changes from being lost, (optional)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="bpy.ops.project.save_project">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">save_project</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.save_project" title="Link to this definition"></a></dt>
-<dd><p>Save the current project to disk</p>
+<dt class="sig sig-object py" id="bpy.ops.project.config_save">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">config_save</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.config_save" title="Link to this definition"></a></dt>
+<dd><p>Save the current project config to disk</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Result of the operator call.</p>
@@ -279,8 +337,197 @@
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
 </dd>
-<dt class="field-odd">File<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_operators/project.py#L387">startup/bl_operators/project.py:387</a></p>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.project.new">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">new</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Untitled</span> <span class="pre">Project'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_directory_from_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">existing_directory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.new" title="Link to this definition"></a></dt>
+<dd><p>Create a new project</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name, Name of the project (optional, never None)</p></li>
+<li><p><strong>directory</strong> (<em>str</em>) – Project Root Folder, Project folder, created if missing (optional, never None)</p></li>
+<li><p><strong>update_directory_from_name</strong> (<em>bool</em>) – Update Directory From Name, (optional)</p></li>
+<li><p><strong>existing_directory</strong> (<em>str</em>) – Project Root Folder, Folder of the current file or one of its parents, to turn into a project (optional)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.project.open">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">directory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hide_props_region</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_existing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_blender</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_backup</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_image</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_movie</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_python</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_font</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_sound</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_text</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_archive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_btx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_alembic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_usd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_volume</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_blenlib</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filemode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">display_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'DEFAULT'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_save_check</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.open" title="Link to this definition"></a></dt>
+<dd><p>Open a project, starting a new file in it</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>directory</strong> (<em>str</em>) – Directory, Directory of the file (optional, never None)</p></li>
+<li><p><strong>hide_props_region</strong> (<em>bool</em>) – Hide Operator Properties, Collapse the region displaying the operator settings (optional)</p></li>
+<li><p><strong>check_existing</strong> (<em>bool</em>) – Check Existing, Check and warn on overwriting existing files (optional)</p></li>
+<li><p><strong>filter_blender</strong> (<em>bool</em>) – Filter .blend files, (optional)</p></li>
+<li><p><strong>filter_backup</strong> (<em>bool</em>) – Filter backup .blend files, (optional)</p></li>
+<li><p><strong>filter_image</strong> (<em>bool</em>) – Filter image files, (optional)</p></li>
+<li><p><strong>filter_movie</strong> (<em>bool</em>) – Filter movie files, (optional)</p></li>
+<li><p><strong>filter_python</strong> (<em>bool</em>) – Filter Python files, (optional)</p></li>
+<li><p><strong>filter_font</strong> (<em>bool</em>) – Filter font files, (optional)</p></li>
+<li><p><strong>filter_sound</strong> (<em>bool</em>) – Filter sound files, (optional)</p></li>
+<li><p><strong>filter_text</strong> (<em>bool</em>) – Filter text files, (optional)</p></li>
+<li><p><strong>filter_archive</strong> (<em>bool</em>) – Filter archive files, (optional)</p></li>
+<li><p><strong>filter_btx</strong> (<em>bool</em>) – Filter btx files, (optional)</p></li>
+<li><p><strong>filter_alembic</strong> (<em>bool</em>) – Filter Alembic files, (optional)</p></li>
+<li><p><strong>filter_usd</strong> (<em>bool</em>) – Filter USD files, (optional)</p></li>
+<li><p><strong>filter_obj</strong> (<em>bool</em>) – Filter OBJ files, (optional)</p></li>
+<li><p><strong>filter_volume</strong> (<em>bool</em>) – Filter OpenVDB volume files, (optional)</p></li>
+<li><p><strong>filter_folder</strong> (<em>bool</em>) – Filter folders, (optional)</p></li>
+<li><p><strong>filter_blenlib</strong> (<em>bool</em>) – Filter Blender IDs, (optional)</p></li>
+<li><p><strong>filemode</strong> (<em>int</em>) – File Browser Mode, The setting for the file browser mode to load a .blend file, a library or a special file (in [1, 9], optional)</p></li>
+<li><p><strong>display_type</strong> (<em>Literal</em><em>[</em><em>'DEFAULT'</em><em>, </em><em>'LIST_VERTICAL'</em><em>, </em><em>'LIST_HORIZONTAL'</em><em>, </em><em>'THUMBNAIL'</em><em>]</em>) – <p>Display Type, (optional)</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">DEFAULT</span></code>
+Default – Automatically determine display type for files.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LIST_VERTICAL</span></code>
+Short List – Display files as short list.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LIST_HORIZONTAL</span></code>
+Long List – Display files as a detailed list.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">THUMBNAIL</span></code>
+Thumbnails – Display files as thumbnails.</p></li>
+</ul>
+</p></li>
+<li><p><strong>sort_method</strong> (<em>str</em>) – File sorting mode, (optional)</p></li>
+<li><p><strong>skip_save_check</strong> (<em>bool</em>) – Skip check to prevent unsaved changes from being lost, (optional)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.project.splash_image_clear">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">splash_image_clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.splash_image_clear" title="Link to this definition"></a></dt>
+<dd><p>Clear the project custom splash artwork.
+The image file is not deleted from disk</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.project.splash_image_create">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">splash_image_create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">filepath</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hide_props_region</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_existing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_blender</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_backup</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_image</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_movie</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_python</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_font</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_sound</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_text</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_archive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_btx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_alembic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_usd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_volume</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_blenlib</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filemode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_multiview</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_multiview</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">display_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'DEFAULT'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.splash_image_create" title="Link to this definition"></a></dt>
+<dd><p>Set the project splash artwork from an image file.
+The image will be cropped, scaled and saved as “.blender_project/splash.jpg”.
+For optimal results use a 2:1 aspect ratio</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filepath</strong> (<em>str</em>) – File Path, Path to file (optional, never None)</p></li>
+<li><p><strong>hide_props_region</strong> (<em>bool</em>) – Hide Operator Properties, Collapse the region displaying the operator settings (optional)</p></li>
+<li><p><strong>check_existing</strong> (<em>bool</em>) – Check Existing, Check and warn on overwriting existing files (optional)</p></li>
+<li><p><strong>filter_blender</strong> (<em>bool</em>) – Filter .blend files, (optional)</p></li>
+<li><p><strong>filter_backup</strong> (<em>bool</em>) – Filter backup .blend files, (optional)</p></li>
+<li><p><strong>filter_image</strong> (<em>bool</em>) – Filter image files, (optional)</p></li>
+<li><p><strong>filter_movie</strong> (<em>bool</em>) – Filter movie files, (optional)</p></li>
+<li><p><strong>filter_python</strong> (<em>bool</em>) – Filter Python files, (optional)</p></li>
+<li><p><strong>filter_font</strong> (<em>bool</em>) – Filter font files, (optional)</p></li>
+<li><p><strong>filter_sound</strong> (<em>bool</em>) – Filter sound files, (optional)</p></li>
+<li><p><strong>filter_text</strong> (<em>bool</em>) – Filter text files, (optional)</p></li>
+<li><p><strong>filter_archive</strong> (<em>bool</em>) – Filter archive files, (optional)</p></li>
+<li><p><strong>filter_btx</strong> (<em>bool</em>) – Filter btx files, (optional)</p></li>
+<li><p><strong>filter_alembic</strong> (<em>bool</em>) – Filter Alembic files, (optional)</p></li>
+<li><p><strong>filter_usd</strong> (<em>bool</em>) – Filter USD files, (optional)</p></li>
+<li><p><strong>filter_obj</strong> (<em>bool</em>) – Filter OBJ files, (optional)</p></li>
+<li><p><strong>filter_volume</strong> (<em>bool</em>) – Filter OpenVDB volume files, (optional)</p></li>
+<li><p><strong>filter_folder</strong> (<em>bool</em>) – Filter folders, (optional)</p></li>
+<li><p><strong>filter_blenlib</strong> (<em>bool</em>) – Filter Blender IDs, (optional)</p></li>
+<li><p><strong>filemode</strong> (<em>int</em>) – File Browser Mode, The setting for the file browser mode to load a .blend file, a library or a special file (in [1, 9], optional)</p></li>
+<li><p><strong>show_multiview</strong> (<em>bool</em>) – Enable Multi-View, (optional)</p></li>
+<li><p><strong>use_multiview</strong> (<em>bool</em>) – Use Multi-View, (optional)</p></li>
+<li><p><strong>display_type</strong> (<em>Literal</em><em>[</em><em>'DEFAULT'</em><em>, </em><em>'LIST_VERTICAL'</em><em>, </em><em>'LIST_HORIZONTAL'</em><em>, </em><em>'THUMBNAIL'</em><em>]</em>) – <p>Display Type, (optional)</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">DEFAULT</span></code>
+Default – Automatically determine display type for files.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LIST_VERTICAL</span></code>
+Short List – Display files as short list.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LIST_HORIZONTAL</span></code>
+Long List – Display files as a detailed list.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">THUMBNAIL</span></code>
+Thumbnails – Display files as thumbnails.</p></li>
+</ul>
+</p></li>
+<li><p><strong>sort_method</strong> (<em>str</em>) – File sorting mode, (optional)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.project.variable_add">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">variable_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'STRING'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.variable_add" title="Link to this definition"></a></dt>
+<dd><p>Add a new variable to the current project</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>variable_type</strong> (<em>Literal</em><em>[</em><em>'STRING'</em><em>, </em><em>'FILEPATH'</em><em>, </em><em>'INTEGER'</em><em>, </em><em>'FLOAT'</em><em>]</em>) – Variable Type, The kind of variable type to add (optional)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.project.variable_move">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">variable_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'UP'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.variable_move" title="Link to this definition"></a></dt>
+<dd><p>Move the active variable up or down in the list of variables</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>direction</strong> (<em>Literal</em><em>[</em><em>'UP'</em><em>, </em><em>'DOWN'</em><em>]</em>) – Move Direction, Which direction to move the variable (optional)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.project.variable_remove">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.project.</span></span><span class="sig-name descname"><span class="pre">variable_remove</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.project.variable_remove" title="Link to this definition"></a></dt>
+<dd><p>Remove the active variable from the current project</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -299,7 +546,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -318,7 +565,7 @@
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bpy.ops.project.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Fbpy.ops.project.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bpy.ops.project.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Fbpy.ops.project.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

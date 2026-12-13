@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/bge.logic.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -131,6 +131,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#utility-functions">Utility functions</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#bge.logic.expandPath"><code class="docutils literal notranslate"><span class="pre">expandPath()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bge.logic.decryptFile"><code class="docutils literal notranslate"><span class="pre">decryptFile()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#bge.logic.getAverageFrameRate"><code class="docutils literal notranslate"><span class="pre">getAverageFrameRate()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#bge.logic.getBlendFileList"><code class="docutils literal notranslate"><span class="pre">getBlendFileList()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#bge.logic.getRandomFloat"><code class="docutils literal notranslate"><span class="pre">getRandomFloat()</span></code></a></li>
@@ -508,7 +509,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -539,11 +540,11 @@
 </div>
 <p><a class="reference internal" href="bge.types.KX_GameObject.html#bge.types.KX_GameObject" title="bge.types.KX_GameObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">KX_GameObject</span></code></a> and <a class="reference internal" href="bge.types.KX_Camera.html#bge.types.KX_Camera" title="bge.types.KX_Camera"><code class="xref py py-class docutils literal notranslate"><span class="pre">KX_Camera</span></code></a> or <a class="reference internal" href="bge.types.KX_LightObject.html#bge.types.KX_LightObject" title="bge.types.KX_LightObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">KX_LightObject</span></code></a> methods are available depending on the type of object</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># To get a sensor linked to this controller.</span>
-<span class="c1"># &quot;sensorname&quot; is the name of the sensor as defined in the Blender interface.</span>
+<span class="c1"># "sensorname" is the name of the sensor as defined in the Blender interface.</span>
 <span class="c1"># +---------------------+  +--------+</span>
-<span class="c1"># | Sensor &quot;sensorname&quot; +--+ Python +</span>
+<span class="c1"># | Sensor "sensorname" +--+ Python +</span>
 <span class="c1"># +---------------------+  +--------+</span>
-<span class="n">sens</span> <span class="o">=</span> <span class="n">cont</span><span class="o">.</span><span class="n">sensors</span><span class="p">[</span><span class="s2">&quot;sensorname&quot;</span><span class="p">]</span>
+<span class="n">sens</span> <span class="o">=</span> <span class="n">cont</span><span class="o">.</span><span class="n">sensors</span><span class="p">[</span><span class="s2">"sensorname"</span><span class="p">]</span>
 
 <span class="c1"># To get a sequence of all sensors:</span>
 <span class="n">sensors</span> <span class="o">=</span> <span class="n">co</span><span class="o">.</span><span class="n">sensors</span>
@@ -572,9 +573,9 @@
 <p>You can also access actuators linked to the controller</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># To get an actuator attached to the controller:</span>
 <span class="c1">#                          +--------+  +-------------------------+</span>
-<span class="c1">#                          + Python +--+ Actuator &quot;actuatorname&quot; |</span>
+<span class="c1">#                          + Python +--+ Actuator "actuatorname" |</span>
 <span class="c1">#                          +--------+  +-------------------------+</span>
-<span class="n">actuator</span> <span class="o">=</span> <span class="n">co</span><span class="o">.</span><span class="n">actuators</span><span class="p">[</span><span class="s2">&quot;actuatorname&quot;</span><span class="p">]</span>
+<span class="n">actuator</span> <span class="o">=</span> <span class="n">co</span><span class="o">.</span><span class="n">actuators</span><span class="p">[</span><span class="s2">"actuatorname"</span><span class="p">]</span>
 
 <span class="c1"># Activate an actuator</span>
 <span class="n">controller</span><span class="o">.</span><span class="n">activate</span><span class="p">(</span><span class="n">actuator</span><span class="p">)</span>
@@ -862,7 +863,7 @@ from <cite>getSceneList</cite></p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="bge.logic.sendMessage">
-<span class="sig-prename descclassname"><span class="pre">bge.logic.</span></span><span class="sig-name descname"><span class="pre">sendMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subject</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message_from</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bge.logic.sendMessage" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">bge.logic.</span></span><span class="sig-name descname"><span class="pre">sendMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subject</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message_from</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bge.logic.sendMessage" title="Link to this definition"></a></dt>
 <dd><p>Sends a message to sensors in any active scene.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -870,7 +871,7 @@ from <cite>getSceneList</cite></p>
 <li><p><strong>subject</strong> (<em>string</em>) – The subject of the message</p></li>
 <li><p><strong>body</strong> (<em>string</em>) – The body of the message (optional)</p></li>
 <li><p><strong>to</strong> (<em>string</em>) – The name of the object to send the message to (optional)</p></li>
-<li><p><strong>message_from</strong> (<em>string</em>) – The name of the object that the message is coming from (optional)</p></li>
+<li><p><strong>message_from</strong> (<a class="reference internal" href="bge.types.KX_GameObject.html#bge.types.KX_GameObject" title="bge.types.KX_GameObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">KX_GameObject</span></code></a> or string or None) – The object that the message is coming from (optional)</p></li>
 </ul>
 </dd>
 </dl>
@@ -1205,6 +1206,40 @@ the local file system format.</p>
 <dd class="field-odd"><p>string</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bge.logic.decryptFile">
+<span class="sig-prename descclassname"><span class="pre">bge.logic.</span></span><span class="sig-name descname"><span class="pre">decryptFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bge.logic.decryptFile" title="Link to this definition"></a></dt>
+<dd><p>Reads a whole file, decrypted when UPBGE-BinaryCrypt encrypted it as a data file. A file that
+is not encrypted is returned as it is, so the same script works in Blender and in the
+protected game. Encrypted files can only be decrypted by the player started from the game
+executable; encrypted <code class="docutils literal notranslate"><span class="pre">.blend</span></code> files and Python modules are refused (they are opened by
+<code class="docutils literal notranslate"><span class="pre">LibLoad</span></code> and <code class="docutils literal notranslate"><span class="pre">import</span></code>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bge</span><span class="w"> </span><span class="kn">import</span> <span class="n">logic</span>
+
+<span class="n">level</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">logic</span><span class="o">.</span><span class="n">decryptFile</span><span class="p">(</span><span class="s2">"//data/level1.json"</span><span class="p">))</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>string</em><em>, </em><em>bytes</em><em> or </em><em>path-like object</em>) – The file path; ‘//’ at the start is the directory of the current .blend file.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The content of the file</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>OSError</strong> – when the file cannot be read, is of another kind, or was modified.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only available when UPBGE is built with <code class="docutils literal notranslate"><span class="pre">WITH_GAMEENGINE_BINARYCRYPT</span></code> (the default).</p>
+</div>
 </dd></dl>
 
 <dl class="py function">
@@ -3046,7 +3081,7 @@ it executes automatically once per frame until stopped by a controller</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -3065,7 +3100,7 @@ it executes automatically once per frame until stopped by a controller</p>
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bge.logic.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Fbge.logic.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bge.logic.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Fbge.logic.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

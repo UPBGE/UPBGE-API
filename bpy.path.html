@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/bpy.path.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -70,6 +70,8 @@
 <li class="toctree-l1"><a class="reference internal" href="bpy.types.html">Types (bpy.types)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bpy.utils.html">Utilities (bpy.utils)</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Path Utilities (bpy.path)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#bpy.path.is_autoexec"><code class="docutils literal notranslate"><span class="pre">is_autoexec()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bpy.path.template_escape"><code class="docutils literal notranslate"><span class="pre">template_escape()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#bpy.path.abspath"><code class="docutils literal notranslate"><span class="pre">abspath()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#bpy.path.basename"><code class="docutils literal notranslate"><span class="pre">basename()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#bpy.path.clean_name"><code class="docutils literal notranslate"><span class="pre">clean_name()</span></code></a></li>
@@ -122,7 +124,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -143,6 +145,56 @@
 <span id="path-utilities-bpy-path"></span><h1>Path Utilities (bpy.path)<a class="headerlink" href="#module-bpy.path" title="Link to this heading"></a></h1>
 <p>This module has a similar scope to os.path, containing utility
 functions for dealing with paths in Blender.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.path.is_autoexec">
+<span class="sig-prename descclassname"><span class="pre">bpy.path.</span></span><span class="sig-name descname"><span class="pre">is_autoexec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_overrides</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">canonicalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strip_filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.path.is_autoexec" title="Link to this definition"></a></dt>
+<dd><p>Return false when a directory is excluded from running scripts automatically,
+see <code class="xref py py-class docutils literal notranslate"><span class="pre">bpy.types.PreferencesFilePaths.autoexec_paths</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The preference to enable automatic script execution &amp; any command line
+override are checked unless <code class="docutils literal notranslate"><span class="pre">skip_overrides</span></code> is set,
+see <a class="reference internal" href="bpy.types.PreferencesFilePaths.html#bpy.types.PreferencesFilePaths.use_scripts_auto_execute" title="bpy.types.PreferencesFilePaths.use_scripts_auto_execute"><code class="xref py py-class docutils literal notranslate"><span class="pre">bpy.types.PreferencesFilePaths.use_scripts_auto_execute</span></code></a>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>str</em><em> | </em><em>bytes</em>) – The directory to check, expected to end with a path separator,
+must not be empty.</p></li>
+<li><p><strong>skip_overrides</strong> (<em>bool</em>) – Only check the excluded paths, skipping the preference to enable
+automatic script execution &amp; any command line override.
+When false, the result is the default for “Trusted Source” when opening the path.</p></li>
+<li><p><strong>canonicalize</strong> (<em>bool</em>) – Resolve the path first,
+disable when it’s known to be resolved.</p></li>
+<li><p><strong>strip_filename</strong> (<em>bool</em>) – Use the directory of <cite>path</cite>, otherwise it is a directory already.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True when blend-files in the directory are trusted to run scripts.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.path.template_escape">
+<span class="sig-prename descclassname"><span class="pre">bpy.path.</span></span><span class="sig-name descname"><span class="pre">template_escape</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.path.template_escape" title="Link to this definition"></a></dt>
+<dd><p>Escape <code class="docutils literal notranslate"><span class="pre">{</span></code> and <code class="docutils literal notranslate"><span class="pre">}</span></code> in a path, so they are not treated as path templates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> | </em><em>bytes</em>) – The path to escape.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The escaped path, matching the type of <code class="docutils literal notranslate"><span class="pre">path</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str | bytes</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.path.abspath">
 <span class="sig-prename descclassname"><span class="pre">bpy.path.</span></span><span class="sig-name descname"><span class="pre">abspath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">library</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.path.abspath" title="Link to this definition"></a></dt>
@@ -420,7 +472,7 @@ returning a string with the path if found else return the original path.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -439,7 +491,7 @@ returning a string with the path if found else return the original path.</p>
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bpy.path.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Fbpy.path.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bpy.path.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Fbpy.path.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

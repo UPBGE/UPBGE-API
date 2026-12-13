@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/info_quickstart.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -26,7 +26,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="API Overview" href="info_overview.html" />
-    <link rel="prev" title="UPBGE 0.5+ + Blender 5.3 Python API Documentation" href="index.html" /> 
+    <link rel="prev" title="UPBGE 0.5+ + Blender 5.4 Python API Documentation" href="index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -141,7 +141,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -186,9 +186,9 @@ but some areas are still being extended and improved.</p>
 but not to fully cover each topic.</p>
 <p>A quick list of helpful things to know before starting:</p>
 <ul>
-<li><p>Enable <a class="reference external" href="https://docs.blender.org/manual/en/dev/editors/preferences/interface.html#bpy-types-preferencesview-show-developer-ui" title="(in Blender 5.3 Manual v5.3)"><span class="xref std std-ref">Developer Extra</span></a>
-and <a class="reference external" href="https://docs.blender.org/manual/en/dev/editors/preferences/interface.html#bpy-types-preferencesview-show-tooltips-python" title="(in Blender 5.3 Manual v5.3)"><span class="xref std std-ref">Python Tooltips</span></a>.</p></li>
-<li><p>The <a class="reference external" href="https://docs.blender.org/manual/en/dev/editors/python_console.html#bpy-types-spaceconsole" title="(in Blender 5.3 Manual v5.3)"><span class="xref std std-ref">Python Console</span></a>
+<li><p>Enable <a class="reference external" href="https://docs.blender.org/manual/en/dev/editors/preferences/interface.html#bpy-types-preferencesview-show-developer-ui" title="(in Blender 5.4 Manual v5.4)"><span class="xref std std-ref">Developer Extras</span></a>
+and <a class="reference external" href="https://docs.blender.org/manual/en/dev/editors/preferences/interface.html#bpy-types-preferencesview-show-tooltips-python" title="(in Blender 5.4 Manual v5.4)"><span class="xref std std-ref">Python Tooltips</span></a>.</p></li>
+<li><p>The <a class="reference external" href="https://docs.blender.org/manual/en/dev/editors/python_console.html#bpy-types-spaceconsole" title="(in Blender 5.4 Manual v5.4)"><span class="xref std std-ref">Python Console</span></a>
 is great for testing one-liners; it has autocompletion so you can inspect the API quickly.</p></li>
 <li><p>Button tooltips show Python attributes and operator names (when enabled see above).</p></li>
 <li><p>The context menu of buttons directly links to this API documentation (when enabled see above).</p></li>
@@ -199,7 +199,7 @@ is great for testing one-liners; it has autocompletion so you can inspect the AP
 <li><p><code class="docutils literal notranslate"><span class="pre">scripts/startup/bl_operators</span></code> for operators.</p></li>
 </ul>
 <p>Exact location depends on platform, see:
-<a class="reference external" href="https://docs.blender.org/manual/en/dev/advanced/blender_directory_layout.html#blender-directory-layout" title="(in Blender 5.3 Manual v5.3)"><span class="xref std std-ref">directory layout docs</span></a>.</p>
+<a class="reference external" href="https://docs.blender.org/manual/en/dev/advanced/blender_directory_layout.html#blender-directory-layout" title="(in Blender 5.4 Manual v5.4)"><span class="xref std std-ref">directory layout docs</span></a>.</p>
 </li>
 </ul>
 <section id="running-scripts">
@@ -244,15 +244,15 @@ It gives access to library data, for example:</p>
 Unlike Python dictionaries, both methods are available;
 however, the index of a member may change while running Blender.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">objects</span><span class="p">)</span>
-<span class="go">[bpy.data.objects[&quot;Cube&quot;], bpy.data.objects[&quot;Plane&quot;]]</span>
+<span class="go">[bpy.data.objects["Cube"], bpy.data.objects["Plane"]]</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="s1">&#39;Cube&#39;</span><span class="p">]</span>
-<span class="go">bpy.data.objects[&quot;Cube&quot;]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="s1">'Cube'</span><span class="p">]</span>
+<span class="go">bpy.data.objects["Cube"]</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="go">bpy.data.objects[&quot;Cube&quot;]</span>
+<span class="go">bpy.data.objects["Cube"]</span>
 </pre></div>
 </div>
 </section>
@@ -263,15 +263,15 @@ its attributes can be accessed much like you would change a setting using the gr
 In fact, the tooltip for each button also displays the Python attribute
 which can help in finding what settings to change in a script.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span>
-<span class="go">&#39;Camera&#39;</span>
+<span class="go">'Camera'</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">scenes</span><span class="p">[</span><span class="s2">&quot;Scene&quot;</span><span class="p">]</span>
-<span class="go">bpy.data.scenes[&#39;Scene&#39;]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">scenes</span><span class="p">[</span><span class="s2">"Scene"</span><span class="p">]</span>
+<span class="go">bpy.data.scenes['Scene']</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">materials</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">&quot;MyMaterial&quot;</span><span class="p">)</span>
-<span class="go">bpy.data.materials[&#39;MyMaterial&#39;]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">materials</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"MyMaterial"</span><span class="p">)</span>
+<span class="go">bpy.data.materials['MyMaterial']</span>
 </pre></div>
 </div>
 <p>For testing what data to access it’s useful to use the Python Console, which is its own space type.
@@ -279,7 +279,7 @@ This supports auto-complete, giving you a fast way to explore the data in your f
 <p>Example of a data path that can be quickly found via the console:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">scenes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">render</span><span class="o">.</span><span class="n">resolution_percentage</span>
 <span class="go">100</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">scenes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="s2">&quot;Torus&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">co</span><span class="o">.</span><span class="n">x</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">scenes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="s2">"Torus"</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">co</span><span class="o">.</span><span class="n">x</span>
 <span class="go">1.0</span>
 </pre></div>
 </div>
@@ -290,7 +290,7 @@ This supports auto-complete, giving you a fast way to explore the data in your f
 new data-blocks in the bpy API cannot be created by calling the class:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Mesh</span><span class="p">()</span>
 <span class="gt">Traceback (most recent call last):</span>
-  File <span class="nb">&quot;&lt;blender_console&gt;&quot;</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+  File <span class="nb">"&lt;blender_console&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
 <span class="gr">TypeError</span>: <span class="n">bpy_struct.__new__(type): expected a single argument</span>
 </pre></div>
 </div>
@@ -298,9 +298,9 @@ new data-blocks in the bpy API cannot be created by calling the class:</p>
 The Blender Python API can’t create Blender data that exists outside the main Blender database
 (accessed through <a class="reference internal" href="bpy.data.html#module-bpy.data" title="bpy.data"><code class="xref py py-mod docutils literal notranslate"><span class="pre">bpy.data</span></code></a>), because this data is managed by Blender (save, load, undo, append, etc).</p>
 <p>Data is added and removed via methods on the collections in <a class="reference internal" href="bpy.data.html#module-bpy.data" title="bpy.data"><code class="xref py py-mod docutils literal notranslate"><span class="pre">bpy.data</span></code></a>, e.g:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">mesh</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">meshes</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;MyMesh&quot;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">mesh</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">meshes</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"MyMesh"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
-<span class="go">&lt;bpy_struct, Mesh(&quot;MyMesh.001&quot;)&gt;</span>
+<span class="go">&lt;bpy_struct, Mesh("MyMesh.001")&gt;</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">meshes</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
@@ -314,20 +314,20 @@ The Blender Python API can’t create Blender data that exists outside the main 
 When assigning a property, you can pick your own names,
 these will be created when needed or overwritten if they already exist.</p>
 <p>This data is saved with the blend-file and copied with objects, for example:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span><span class="p">[</span><span class="s2">&quot;MyOwnProperty&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">42</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span><span class="p">[</span><span class="s2">"MyOwnProperty"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">42</span>
 
-<span class="k">if</span> <span class="s2">&quot;SomeProp&quot;</span> <span class="ow">in</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Property found&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="s2">"SomeProp"</span> <span class="ow">in</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Property found"</span><span class="p">)</span>
 
 <span class="c1"># Use the get function like a Python dictionary</span>
 <span class="c1"># which can have a fallback value.</span>
-<span class="n">value</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">scenes</span><span class="p">[</span><span class="s2">&quot;Scene&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;test_prop&quot;</span><span class="p">,</span> <span class="s2">&quot;fallback value&quot;</span><span class="p">)</span>
+<span class="n">value</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">scenes</span><span class="p">[</span><span class="s2">"Scene"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"test_prop"</span><span class="p">,</span> <span class="s2">"fallback value"</span><span class="p">)</span>
 
 <span class="c1"># Dictionaries can be assigned as long as they only use basic types.</span>
-<span class="n">collection</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">collections</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">&quot;MyTestCollection&quot;</span><span class="p">)</span>
-<span class="n">collection</span><span class="p">[</span><span class="s2">&quot;MySettings&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;foo&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">&quot;bar&quot;</span><span class="p">:</span> <span class="s2">&quot;spam&quot;</span><span class="p">,</span> <span class="s2">&quot;baz&quot;</span><span class="p">:</span> <span class="p">{}}</span>
+<span class="n">collection</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">collections</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"MyTestCollection"</span><span class="p">)</span>
+<span class="n">collection</span><span class="p">[</span><span class="s2">"MySettings"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"foo"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="s2">"spam"</span><span class="p">,</span> <span class="s2">"baz"</span><span class="p">:</span> <span class="p">{}}</span>
 
-<span class="k">del</span> <span class="n">collection</span><span class="p">[</span><span class="s2">&quot;MySettings&quot;</span><span class="p">]</span>
+<span class="k">del</span> <span class="n">collection</span><span class="p">[</span><span class="s2">"MySettings"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Note that these properties can only be assigned basic Python types:</p>
@@ -375,16 +375,16 @@ From the user perspective they are a tool but Python can run these with its own 
 through the <a class="reference internal" href="bpy.ops.html#module-bpy.ops" title="bpy.ops"><code class="xref py py-mod docutils literal notranslate"><span class="pre">bpy.ops</span></code></a> module.</p>
 <p>Examples:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">flip_normals</span><span class="p">()</span>
-<span class="go">{&#39;FINISHED&#39;}</span>
+<span class="go">{'FINISHED'}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">unselected</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">{&#39;FINISHED&#39;}</span>
+<span class="go">{'FINISHED'}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">transform_apply</span><span class="p">()</span>
-<span class="go">{&#39;FINISHED&#39;}</span>
+<span class="go">{'FINISHED'}</span>
 </pre></div>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>The <a class="reference external" href="https://docs.blender.org/manual/en/dev/advanced/operators.html#bpy-ops-wm-operator-cheat-sheet" title="(in Blender 5.3 Manual v5.3)"><span class="xref std std-ref">Operator Cheat Sheet</span></a>
+<p>The <a class="reference external" href="https://docs.blender.org/manual/en/dev/advanced/operators.html#bpy-ops-wm-operator-cheat-sheet" title="(in Blender 5.4 Manual v5.4)"><span class="xref std std-ref">Operator Cheat Sheet</span></a>
 gives a list of all operators and their default values in Python syntax, along with the generated docs.
 This is a good way to get an overview of all Blender’s operators.</p>
 </div>
@@ -428,9 +428,9 @@ own <code class="docutils literal notranslate"><span class="pre">poll()</span></
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SimpleOperator</span><span class="p">(</span><span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Operator</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Tooltip&quot;&quot;&quot;</span>
-    <span class="n">bl_idname</span> <span class="o">=</span> <span class="s2">&quot;object.simple_operator&quot;</span>
-    <span class="n">bl_label</span> <span class="o">=</span> <span class="s2">&quot;Simple Object Operator&quot;</span>
+<span class="w">    </span><span class="sd">"""Tooltip"""</span>
+    <span class="n">bl_idname</span> <span class="o">=</span> <span class="s2">"object.simple_operator"</span>
+    <span class="n">bl_label</span> <span class="o">=</span> <span class="s2">"Simple Object Operator"</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">poll</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
@@ -438,14 +438,14 @@ own <code class="docutils literal notranslate"><span class="pre">poll()</span></
 
     <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
         <span class="n">main</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;FINISHED&#39;</span><span class="p">}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">'FINISHED'</span><span class="p">}</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">menu_func</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">operator</span><span class="p">(</span><span class="n">SimpleOperator</span><span class="o">.</span><span class="n">bl_idname</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="n">SimpleOperator</span><span class="o">.</span><span class="n">bl_label</span><span class="p">)</span>
 
 
-<span class="c1"># Register and add to the &quot;object&quot; menu (required to also use F3 search &quot;Simple Object Operator&quot; for quick access).</span>
+<span class="c1"># Register and add to the "object" menu (required to also use F3 search "Simple Object Operator" for quick access).</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">():</span>
     <span class="n">bpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">register_class</span><span class="p">(</span><span class="n">SimpleOperator</span><span class="p">)</span>
     <span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">VIEW3D_MT_object</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">menu_func</span><span class="p">)</span>
@@ -456,7 +456,7 @@ own <code class="docutils literal notranslate"><span class="pre">poll()</span></
     <span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">VIEW3D_MT_object</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">menu_func</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">register</span><span class="p">()</span>
 
     <span class="c1"># Test call.</span>
@@ -472,7 +472,7 @@ and can be called from Operator Search or added to the toolbar.</p>
 <li><p>Copy the code from above and paste it into the text editor.</p></li>
 <li><p>Click on the <em>Run Script</em> button.</p></li>
 <li><p>Move your cursor into the 3D Viewport,
-open the <a class="reference external" href="https://docs.blender.org/manual/en/dev/interface/operators.html#bpy-ops-wm-search-menu" title="(in Blender 5.3 Manual v5.3)"><span class="xref std std-ref">Operator Search menu</span></a>,
+open the <a class="reference external" href="https://docs.blender.org/manual/en/dev/interface/operators.html#bpy-ops-wm-search-menu" title="(in Blender 5.4 Manual v5.4)"><span class="xref std std-ref">Operator Search menu</span></a>,
 and type “Simple”.</p></li>
 <li><p>Click on the “Simple Operator” item found in search.</p></li>
 </ol>
@@ -494,12 +494,12 @@ Notice the extra <code class="docutils literal notranslate"><span class="pre">bl
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">HelloWorldPanel</span><span class="p">(</span><span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Panel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Creates a Panel in the Object properties window&quot;&quot;&quot;</span>
-    <span class="n">bl_label</span> <span class="o">=</span> <span class="s2">&quot;Hello World Panel&quot;</span>
-    <span class="n">bl_idname</span> <span class="o">=</span> <span class="s2">&quot;OBJECT_PT_hello&quot;</span>
-    <span class="n">bl_space_type</span> <span class="o">=</span> <span class="s1">&#39;PROPERTIES&#39;</span>
-    <span class="n">bl_region_type</span> <span class="o">=</span> <span class="s1">&#39;WINDOW&#39;</span>
-    <span class="n">bl_context</span> <span class="o">=</span> <span class="s2">&quot;object&quot;</span>
+<span class="w">    </span><span class="sd">"""Creates a Panel in the Object properties window"""</span>
+    <span class="n">bl_label</span> <span class="o">=</span> <span class="s2">"Hello World Panel"</span>
+    <span class="n">bl_idname</span> <span class="o">=</span> <span class="s2">"OBJECT_PT_hello"</span>
+    <span class="n">bl_space_type</span> <span class="o">=</span> <span class="s1">'PROPERTIES'</span>
+    <span class="n">bl_region_type</span> <span class="o">=</span> <span class="s1">'WINDOW'</span>
+    <span class="n">bl_context</span> <span class="o">=</span> <span class="s2">"object"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
         <span class="n">layout</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span>
@@ -507,15 +507,15 @@ Notice the extra <code class="docutils literal notranslate"><span class="pre">bl
         <span class="n">obj</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">object</span>
 
         <span class="n">row</span> <span class="o">=</span> <span class="n">layout</span><span class="o">.</span><span class="n">row</span><span class="p">()</span>
-        <span class="n">row</span><span class="o">.</span><span class="n">label</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">&quot;Hello world!&quot;</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="s1">&#39;WORLD_DATA&#39;</span><span class="p">)</span>
+        <span class="n">row</span><span class="o">.</span><span class="n">label</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Hello world!"</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="s1">'WORLD_DATA'</span><span class="p">)</span>
 
         <span class="n">row</span> <span class="o">=</span> <span class="n">layout</span><span class="o">.</span><span class="n">row</span><span class="p">()</span>
-        <span class="n">row</span><span class="o">.</span><span class="n">label</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">&quot;Active object is: &quot;</span> <span class="o">+</span> <span class="n">obj</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">row</span><span class="o">.</span><span class="n">label</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Active object is: "</span> <span class="o">+</span> <span class="n">obj</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
         <span class="n">row</span> <span class="o">=</span> <span class="n">layout</span><span class="o">.</span><span class="n">row</span><span class="p">()</span>
-        <span class="n">row</span><span class="o">.</span><span class="n">prop</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">)</span>
+        <span class="n">row</span><span class="o">.</span><span class="n">prop</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">)</span>
 
         <span class="n">row</span> <span class="o">=</span> <span class="n">layout</span><span class="o">.</span><span class="n">row</span><span class="p">()</span>
-        <span class="n">row</span><span class="o">.</span><span class="n">operator</span><span class="p">(</span><span class="s2">&quot;mesh.primitive_cube_add&quot;</span><span class="p">)</span>
+        <span class="n">row</span><span class="o">.</span><span class="n">operator</span><span class="p">(</span><span class="s2">"mesh.primitive_cube_add"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">():</span>
@@ -526,7 +526,7 @@ Notice the extra <code class="docutils literal notranslate"><span class="pre">bl
     <span class="n">bpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">unregister_class</span><span class="p">(</span><span class="n">HelloWorldPanel</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">register</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -562,16 +562,16 @@ so these are accessed as normal Python types.</p>
 <ul>
 <li><p>Blender float, int, boolean -&gt; float, int, boolean</p></li>
 <li><p>Blender enumerator -&gt; string</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">rotation_mode</span> <span class="o">=</span> <span class="s1">&#39;AXIS_ANGLE&#39;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">rotation_mode</span> <span class="o">=</span> <span class="s1">'AXIS_ANGLE'</span>
 </pre></div>
 </div>
 </li>
 <li><p>Blender enumerator (multiple) -&gt; set of strings</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setting multiple snap targets.</span>
-<span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">tool_settings</span><span class="o">.</span><span class="n">snap_elements_base</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;VERTEX&#39;</span><span class="p">,</span> <span class="s1">&#39;EDGE&#39;</span><span class="p">}</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">tool_settings</span><span class="o">.</span><span class="n">snap_elements_base</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'VERTEX'</span><span class="p">,</span> <span class="s1">'EDGE'</span><span class="p">}</span>
 
 <span class="c1"># Passing as an operator argument for report types.</span>
-<span class="bp">self</span><span class="o">.</span><span class="n">report</span><span class="p">({</span><span class="s1">&#39;WARNING&#39;</span><span class="p">,</span> <span class="s1">&#39;INFO&#39;</span><span class="p">},</span> <span class="s2">&quot;Some message!&quot;</span><span class="p">)</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">report</span><span class="p">({</span><span class="s1">'WARNING'</span><span class="p">,</span> <span class="s1">'INFO'</span><span class="p">},</span> <span class="s2">"Some message!"</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
@@ -584,11 +584,11 @@ Also for data that contains its own attributes: collections, meshes, bones, scen
 <p>There are two main types that wrap Blender’s data, one for data-blocks
 (known internally as <code class="docutils literal notranslate"><span class="pre">bpy_struct</span></code>), another for properties.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span>
-<span class="go">bpy.data.objects[&#39;Cube&#39;]</span>
+<span class="go">bpy.data.objects['Cube']</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">objects</span>
-<span class="go">bpy.data.scenes[&#39;Scene&#39;].objects</span>
+<span class="go">bpy.data.scenes['Scene'].objects</span>
 </pre></div>
 </div>
 <p>Note that these types reference Blender’s data so modifying them is visible immediately.</p>
@@ -632,24 +632,24 @@ Here are examples of both methods. Both insert a keyframe on the active object�
 <p>Simple example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">obj</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span>
 <span class="n">obj</span><span class="o">.</span><span class="n">location</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
-<span class="n">obj</span><span class="o">.</span><span class="n">keyframe_insert</span><span class="p">(</span><span class="n">data_path</span><span class="o">=</span><span class="s2">&quot;location&quot;</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">obj</span><span class="o">.</span><span class="n">keyframe_insert</span><span class="p">(</span><span class="n">data_path</span><span class="o">=</span><span class="s2">"location"</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">obj</span><span class="o">.</span><span class="n">location</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
-<span class="n">obj</span><span class="o">.</span><span class="n">keyframe_insert</span><span class="p">(</span><span class="n">data_path</span><span class="o">=</span><span class="s2">&quot;location&quot;</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">obj</span><span class="o">.</span><span class="n">keyframe_insert</span><span class="p">(</span><span class="n">data_path</span><span class="o">=</span><span class="s2">"location"</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Using low-level functions:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">obj</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span>
 
 <span class="c1"># Create the action, with a slot for the object, a layer, and a keyframe strip:</span>
-<span class="n">action</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;MyAction&quot;</span><span class="p">)</span>
+<span class="n">action</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"MyAction"</span><span class="p">)</span>
 <span class="n">slot</span> <span class="o">=</span> <span class="n">action</span><span class="o">.</span><span class="n">slots</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">id_type</span><span class="p">,</span> <span class="n">obj</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-<span class="n">strip</span> <span class="o">=</span> <span class="n">action</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">&quot;MyLayer&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strips</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s1">&#39;KEYFRAME&#39;</span><span class="p">)</span>
+<span class="n">strip</span> <span class="o">=</span> <span class="n">action</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"MyLayer"</span><span class="p">)</span><span class="o">.</span><span class="n">strips</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s1">'KEYFRAME'</span><span class="p">)</span>
 
 <span class="c1"># Create a channelbag to hold the F-Curves for the slot:</span>
 <span class="n">channelbag</span> <span class="o">=</span> <span class="n">strip</span><span class="o">.</span><span class="n">channelbag</span><span class="p">(</span><span class="n">slot</span><span class="p">,</span> <span class="n">ensure</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># Create the F-Curve with two keyframes:</span>
-<span class="n">fcu_z</span> <span class="o">=</span> <span class="n">channelbag</span><span class="o">.</span><span class="n">fcurves</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">data_path</span><span class="o">=</span><span class="s2">&quot;location&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">fcu_z</span> <span class="o">=</span> <span class="n">channelbag</span><span class="o">.</span><span class="n">fcurves</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">data_path</span><span class="o">=</span><span class="s2">"location"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">fcu_z</span><span class="o">.</span><span class="n">keyframe_points</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">fcu_z</span><span class="o">.</span><span class="n">keyframe_points</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">co</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.0</span>
 <span class="n">fcu_z</span><span class="o">.</span><span class="n">keyframe_points</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">co</span> <span class="o">=</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">1.0</span>
@@ -667,7 +667,7 @@ Here are examples of both methods. Both insert a keyframe on the active object�
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="UPBGE 0.5+ + Blender 5.3 Python API Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="index.html" class="btn btn-neutral float-left" title="UPBGE 0.5+ + Blender 5.4 Python API Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="info_overview.html" class="btn btn-neutral float-right" title="API Overview" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
@@ -675,7 +675,7 @@ Here are examples of both methods. Both insert a keyframe on the active object�
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -694,7 +694,7 @@ Here are examples of both methods. Both insert a keyframe on the active object�
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60info_quickstart.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Finfo_quickstart.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60info_quickstart.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Finfo_quickstart.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

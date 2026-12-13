@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/mathutils.kdtree.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -103,12 +103,12 @@
 <li class="toctree-l2"><a class="reference internal" href="mathutils.bvhtree.html">BVHTree Utilities (mathutils.bvhtree)</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">KDTree Utilities (mathutils.kdtree)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#mathutils.kdtree.KDTree"><code class="docutils literal notranslate"><span class="pre">KDTree</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#mathutils.kdtree.KDTree.balance"><code class="docutils literal notranslate"><span class="pre">KDTree.balance()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#mathutils.kdtree.KDTree.find"><code class="docutils literal notranslate"><span class="pre">KDTree.find()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#mathutils.kdtree.KDTree.find_n"><code class="docutils literal notranslate"><span class="pre">KDTree.find_n()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#mathutils.kdtree.KDTree.find_range"><code class="docutils literal notranslate"><span class="pre">KDTree.find_range()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#mathutils.kdtree.KDTree.insert"><code class="docutils literal notranslate"><span class="pre">KDTree.insert()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#mathutils.kdtree.KDTree.dimensions"><code class="docutils literal notranslate"><span class="pre">KDTree.dimensions</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mathutils.kdtree.KDTree.balance"><code class="docutils literal notranslate"><span class="pre">balance()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mathutils.kdtree.KDTree.find"><code class="docutils literal notranslate"><span class="pre">find()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mathutils.kdtree.KDTree.find_n"><code class="docutils literal notranslate"><span class="pre">find_n()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mathutils.kdtree.KDTree.find_range"><code class="docutils literal notranslate"><span class="pre">find_range()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mathutils.kdtree.KDTree.insert"><code class="docutils literal notranslate"><span class="pre">insert()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mathutils.kdtree.KDTree.dimensions"><code class="docutils literal notranslate"><span class="pre">dimensions</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -131,7 +131,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -171,21 +171,21 @@
 <span class="c1"># Find the closest point to the center.</span>
 <span class="n">co_find</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
 <span class="n">co</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">dist</span> <span class="o">=</span> <span class="n">kd</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">co_find</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Close to center:&quot;</span><span class="p">,</span> <span class="n">co</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">dist</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Close to center:"</span><span class="p">,</span> <span class="n">co</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">dist</span><span class="p">)</span>
 
 <span class="c1"># 3D cursor relative to the object data.</span>
 <span class="n">co_find</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">matrix_world</span><span class="o">.</span><span class="n">inverted</span><span class="p">()</span> <span class="o">@</span> <span class="n">context</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">cursor</span><span class="o">.</span><span class="n">location</span>
 
 <span class="c1"># Find the closest 10 points to the 3D cursor.</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Close 10 points&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Close 10 points"</span><span class="p">)</span>
 <span class="k">for</span> <span class="p">(</span><span class="n">co</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">dist</span><span class="p">)</span> <span class="ow">in</span> <span class="n">kd</span><span class="o">.</span><span class="n">find_n</span><span class="p">(</span><span class="n">co_find</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    &quot;</span><span class="p">,</span> <span class="n">co</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">dist</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"    "</span><span class="p">,</span> <span class="n">co</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">dist</span><span class="p">)</span>
 
 
 <span class="c1"># Find points within a radius of the 3D cursor.</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Close points within 0.5 distance&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Close points within 0.5 distance"</span><span class="p">)</span>
 <span class="k">for</span> <span class="p">(</span><span class="n">co</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">dist</span><span class="p">)</span> <span class="ow">in</span> <span class="n">kd</span><span class="o">.</span><span class="n">find_range</span><span class="p">(</span><span class="n">co_find</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    &quot;</span><span class="p">,</span> <span class="n">co</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">dist</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"    "</span><span class="p">,</span> <span class="n">co</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">dist</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="py class">
@@ -316,7 +316,7 @@ or (None, None, None) when no match is found.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -335,7 +335,7 @@ or (None, None, None) when no match is found.</p>
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60mathutils.kdtree.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Fmathutils.kdtree.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60mathutils.kdtree.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Fmathutils.kdtree.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

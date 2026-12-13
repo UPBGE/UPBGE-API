@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/blf.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -144,7 +144,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -179,38 +179,38 @@ need to use the GPU module <a class="reference internal" href="gpu.html#module-g
 <span class="kn">import</span><span class="w"> </span><span class="nn">bpy</span>
 
 <span class="n">font_info</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;font_id&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-    <span class="s2">&quot;handler&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="s2">"font_id"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"handler"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">}</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">init</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;init function - runs once&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""init function - runs once"""</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
     <span class="c1"># Create a new font object, use external TTF file.</span>
-    <span class="n">font_path</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s1">&#39;//Zeyada.ttf&#39;</span><span class="p">)</span>
+    <span class="n">font_path</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s1">'//Zeyada.ttf'</span><span class="p">)</span>
     <span class="c1"># Store the font index - to use later.</span>
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">font_path</span><span class="p">):</span>
-        <span class="n">font_info</span><span class="p">[</span><span class="s2">&quot;font_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">blf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">font_path</span><span class="p">)</span>
+        <span class="n">font_info</span><span class="p">[</span><span class="s2">"font_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">blf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">font_path</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="c1"># Default font.</span>
-        <span class="n">font_info</span><span class="p">[</span><span class="s2">&quot;font_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">font_info</span><span class="p">[</span><span class="s2">"font_id"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
 
     <span class="c1"># Set the font drawing routine to run every frame.</span>
-    <span class="n">font_info</span><span class="p">[</span><span class="s2">&quot;handler&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span>
-        <span class="n">draw_callback_px</span><span class="p">,</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s1">&#39;WINDOW&#39;</span><span class="p">,</span> <span class="s1">&#39;POST_PIXEL&#39;</span><span class="p">)</span>
+    <span class="n">font_info</span><span class="p">[</span><span class="s2">"handler"</span><span class="p">]</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span>
+        <span class="n">draw_callback_px</span><span class="p">,</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s1">'WINDOW'</span><span class="p">,</span> <span class="s1">'POST_PIXEL'</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">draw_callback_px</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Draw on the viewports&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Draw on the viewports"""</span>
     <span class="c1"># BLF drawing routine.</span>
-    <span class="n">font_id</span> <span class="o">=</span> <span class="n">font_info</span><span class="p">[</span><span class="s2">&quot;font_id&quot;</span><span class="p">]</span>
+    <span class="n">font_id</span> <span class="o">=</span> <span class="n">font_info</span><span class="p">[</span><span class="s2">"font_id"</span><span class="p">]</span>
     <span class="n">blf</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="n">font_id</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
     <span class="n">blf</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="n">font_id</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">)</span>
-    <span class="n">blf</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">font_id</span><span class="p">,</span> <span class="s2">&quot;Hello World&quot;</span><span class="p">)</span>
+    <span class="n">blf</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">font_id</span><span class="p">,</span> <span class="s2">"Hello World"</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
     <span class="n">init</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -227,7 +227,7 @@ This can be done by binding an image buffer (<a class="reference internal" href=
 
 <span class="n">ibuf</span> <span class="o">=</span> <span class="n">imbuf</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">image_size</span><span class="p">)</span>
 
-<span class="n">font_id</span> <span class="o">=</span> <span class="n">blf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;/path/to/font.ttf&quot;</span><span class="p">)</span>
+<span class="n">font_id</span> <span class="o">=</span> <span class="n">blf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"/path/to/font.ttf"</span><span class="p">)</span>
 
 <span class="n">blf</span><span class="o">.</span><span class="n">color</span><span class="p">(</span><span class="n">font_id</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
 <span class="n">blf</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="n">font_id</span><span class="p">,</span> <span class="n">font_size</span><span class="p">)</span>
@@ -236,10 +236,10 @@ This can be done by binding an image buffer (<a class="reference internal" href=
 <span class="n">blf</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="n">font_id</span><span class="p">,</span> <span class="n">blf</span><span class="o">.</span><span class="n">WORD_WRAP</span><span class="p">)</span>
 <span class="n">blf</span><span class="o">.</span><span class="n">word_wrap</span><span class="p">(</span><span class="n">font_id</span><span class="p">,</span> <span class="n">image_size</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 
-<span class="k">with</span> <span class="n">blf</span><span class="o">.</span><span class="n">bind_imbuf</span><span class="p">(</span><span class="n">font_id</span><span class="p">,</span> <span class="n">ibuf</span><span class="p">,</span> <span class="n">display_name</span><span class="o">=</span><span class="s2">&quot;sRGB&quot;</span><span class="p">):</span>
-    <span class="n">blf</span><span class="o">.</span><span class="n">draw_buffer</span><span class="p">(</span><span class="n">font_id</span><span class="p">,</span> <span class="s2">&quot;Lots of wrapped text. &quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">blf</span><span class="o">.</span><span class="n">bind_imbuf</span><span class="p">(</span><span class="n">font_id</span><span class="p">,</span> <span class="n">ibuf</span><span class="p">,</span> <span class="n">display_name</span><span class="o">=</span><span class="s2">"sRGB"</span><span class="p">):</span>
+    <span class="n">blf</span><span class="o">.</span><span class="n">draw_buffer</span><span class="p">(</span><span class="n">font_id</span><span class="p">,</span> <span class="s2">"Lots of wrapped text. "</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
 
-<span class="n">imbuf</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">ibuf</span><span class="p">,</span> <span class="n">filepath</span><span class="o">=</span><span class="s2">&quot;/path/to/image.png&quot;</span><span class="p">)</span>
+<span class="n">imbuf</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">ibuf</span><span class="p">,</span> <span class="n">filepath</span><span class="o">=</span><span class="s2">"/path/to/image.png"</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="py function">
@@ -712,7 +712,7 @@ This can be done by binding an image buffer (<a class="reference internal" href=
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -731,7 +731,7 @@ This can be done by binding an image buffer (<a class="reference internal" href=
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60blf.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Fblf.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60blf.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Fblf.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

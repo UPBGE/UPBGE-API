@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/bpy.utils.previews.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -74,11 +74,11 @@
 <li class="toctree-l4"><a class="reference internal" href="#bpy.utils.previews.new"><code class="docutils literal notranslate"><span class="pre">new()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.utils.previews.remove"><code class="docutils literal notranslate"><span class="pre">remove()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.utils.previews.ImagePreviewCollection"><code class="docutils literal notranslate"><span class="pre">ImagePreviewCollection</span></code></a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#bpy.utils.previews.ImagePreviewCollection.clear"><code class="docutils literal notranslate"><span class="pre">ImagePreviewCollection.clear()</span></code></a></li>
-<li class="toctree-l5"><a class="reference internal" href="#bpy.utils.previews.ImagePreviewCollection.close"><code class="docutils literal notranslate"><span class="pre">ImagePreviewCollection.close()</span></code></a></li>
-<li class="toctree-l5"><a class="reference internal" href="#bpy.utils.previews.ImagePreviewCollection.load"><code class="docutils literal notranslate"><span class="pre">ImagePreviewCollection.load()</span></code></a></li>
-<li class="toctree-l5"><a class="reference internal" href="#bpy.utils.previews.ImagePreviewCollection.new"><code class="docutils literal notranslate"><span class="pre">ImagePreviewCollection.new()</span></code></a></li>
-<li class="toctree-l5"><a class="reference internal" href="#bpy.utils.previews.ImagePreviewCollection.__repr__"><code class="docutils literal notranslate"><span class="pre">ImagePreviewCollection.__repr__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bpy.utils.previews.ImagePreviewCollection.clear"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bpy.utils.previews.ImagePreviewCollection.close"><code class="docutils literal notranslate"><span class="pre">close()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bpy.utils.previews.ImagePreviewCollection.load"><code class="docutils literal notranslate"><span class="pre">load()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bpy.utils.previews.ImagePreviewCollection.new"><code class="docutils literal notranslate"><span class="pre">new()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bpy.utils.previews.ImagePreviewCollection.__repr__"><code class="docutils literal notranslate"><span class="pre">__repr__()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -163,7 +163,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -210,28 +210,28 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">PreviewsExamplePanel</span><span class="p">(</span><span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Panel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Creates a Panel in the Object properties window&quot;&quot;&quot;</span>
-    <span class="n">bl_label</span> <span class="o">=</span> <span class="s2">&quot;Previews Example Panel&quot;</span>
-    <span class="n">bl_idname</span> <span class="o">=</span> <span class="s2">&quot;OBJECT_PT_previews&quot;</span>
-    <span class="n">bl_space_type</span> <span class="o">=</span> <span class="s1">&#39;PROPERTIES&#39;</span>
-    <span class="n">bl_region_type</span> <span class="o">=</span> <span class="s1">&#39;WINDOW&#39;</span>
-    <span class="n">bl_context</span> <span class="o">=</span> <span class="s2">&quot;object&quot;</span>
+<span class="w">    </span><span class="sd">"""Creates a Panel in the Object properties window"""</span>
+    <span class="n">bl_label</span> <span class="o">=</span> <span class="s2">"Previews Example Panel"</span>
+    <span class="n">bl_idname</span> <span class="o">=</span> <span class="s2">"OBJECT_PT_previews"</span>
+    <span class="n">bl_space_type</span> <span class="o">=</span> <span class="s1">'PROPERTIES'</span>
+    <span class="n">bl_region_type</span> <span class="o">=</span> <span class="s1">'WINDOW'</span>
+    <span class="n">bl_context</span> <span class="o">=</span> <span class="s2">"object"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
         <span class="n">layout</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span>
-        <span class="n">pcoll</span> <span class="o">=</span> <span class="n">preview_collections</span><span class="p">[</span><span class="s2">&quot;main&quot;</span><span class="p">]</span>
+        <span class="n">pcoll</span> <span class="o">=</span> <span class="n">preview_collections</span><span class="p">[</span><span class="s2">"main"</span><span class="p">]</span>
 
         <span class="n">row</span> <span class="o">=</span> <span class="n">layout</span><span class="o">.</span><span class="n">row</span><span class="p">()</span>
-        <span class="n">my_icon</span> <span class="o">=</span> <span class="n">pcoll</span><span class="p">[</span><span class="s2">&quot;my_icon&quot;</span><span class="p">]</span>
-        <span class="n">row</span><span class="o">.</span><span class="n">operator</span><span class="p">(</span><span class="s2">&quot;render.render&quot;</span><span class="p">,</span> <span class="n">icon_value</span><span class="o">=</span><span class="n">my_icon</span><span class="o">.</span><span class="n">icon_id</span><span class="p">)</span>
+        <span class="n">my_icon</span> <span class="o">=</span> <span class="n">pcoll</span><span class="p">[</span><span class="s2">"my_icon"</span><span class="p">]</span>
+        <span class="n">row</span><span class="o">.</span><span class="n">operator</span><span class="p">(</span><span class="s2">"render.render"</span><span class="p">,</span> <span class="n">icon_value</span><span class="o">=</span><span class="n">my_icon</span><span class="o">.</span><span class="n">icon_id</span><span class="p">)</span>
 
         <span class="c1"># my_icon.icon_id can be used in any UI function that accepts</span>
-        <span class="c1"># icon_value # try also setting text=&quot;&quot;</span>
+        <span class="c1"># icon_value # try also setting text=""</span>
         <span class="c1"># to get an icon only operator button</span>
 
 
 <span class="c1"># We can store multiple preview collections here,</span>
-<span class="c1"># however in this example we only store &quot;main&quot;</span>
+<span class="c1"># however in this example we only store "main"</span>
 <span class="n">preview_collections</span> <span class="o">=</span> <span class="p">{}</span>
 
 
@@ -244,12 +244,12 @@
 
     <span class="c1"># path to the folder where the icon is</span>
     <span class="c1"># the path is calculated relative to this py file inside the addon folder</span>
-    <span class="n">my_icons_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s2">&quot;icons&quot;</span><span class="p">)</span>
+    <span class="n">my_icons_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s2">"icons"</span><span class="p">)</span>
 
     <span class="c1"># load a preview thumbnail of a file and store in the previews collection</span>
-    <span class="n">pcoll</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;my_icon&quot;</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">my_icons_dir</span><span class="p">,</span> <span class="s2">&quot;icon-image.png&quot;</span><span class="p">),</span> <span class="s1">&#39;IMAGE&#39;</span><span class="p">)</span>
+    <span class="n">pcoll</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"my_icon"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">my_icons_dir</span><span class="p">,</span> <span class="s2">"icon-image.png"</span><span class="p">),</span> <span class="s1">'IMAGE'</span><span class="p">)</span>
 
-    <span class="n">preview_collections</span><span class="p">[</span><span class="s2">&quot;main&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pcoll</span>
+    <span class="n">preview_collections</span><span class="p">[</span><span class="s2">"main"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pcoll</span>
 
     <span class="n">bpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">register_class</span><span class="p">(</span><span class="n">PreviewsExamplePanel</span><span class="p">)</span>
 
@@ -263,7 +263,7 @@
     <span class="n">bpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">unregister_class</span><span class="p">(</span><span class="n">PreviewsExamplePanel</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">register</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -389,7 +389,7 @@ used to store multiple image previews.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -408,7 +408,7 @@ used to store multiple image previews.</p>
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bpy.utils.previews.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Fbpy.utils.previews.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bpy.utils.previews.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Fbpy.utils.previews.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

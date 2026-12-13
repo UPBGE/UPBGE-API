@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/bpy.ops.grease_pencil.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -89,7 +89,9 @@
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.constraint.html">Constraint Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.curve.html">Curve Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.curves.html">Curves Operators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.ops.cycles.html">Cycles Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.dpaint.html">Dpaint Operators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.ops.dynamic_override.html">Dynamic Override Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.ed.html">Ed Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.export_anim.html">Export Anim Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.export_scene.html">Export Scene Operators</a></li>
@@ -179,6 +181,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.select_fill"><code class="docutils literal notranslate"><span class="pre">select_fill()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.select_less"><code class="docutils literal notranslate"><span class="pre">select_less()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.select_linked"><code class="docutils literal notranslate"><span class="pre">select_linked()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.select_linked_pick"><code class="docutils literal notranslate"><span class="pre">select_linked_pick()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.select_more"><code class="docutils literal notranslate"><span class="pre">select_more()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.select_random"><code class="docutils literal notranslate"><span class="pre">select_random()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.select_similar"><code class="docutils literal notranslate"><span class="pre">select_similar()</span></code></a></li>
@@ -198,6 +201,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.snap_cursor_to_selected"><code class="docutils literal notranslate"><span class="pre">snap_cursor_to_selected()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.snap_to_cursor"><code class="docutils literal notranslate"><span class="pre">snap_to_cursor()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.snap_to_grid"><code class="docutils literal notranslate"><span class="pre">snap_to_grid()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.stroke_carver"><code class="docutils literal notranslate"><span class="pre">stroke_carver()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.stroke_material_set"><code class="docutils literal notranslate"><span class="pre">stroke_material_set()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.stroke_merge_by_distance"><code class="docutils literal notranslate"><span class="pre">stroke_merge_by_distance()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.grease_pencil.stroke_reset_vertex_color"><code class="docutils literal notranslate"><span class="pre">stroke_reset_vertex_color()</span></code></a></li>
@@ -321,7 +325,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -399,12 +403,12 @@ Cursor – Reproject the strokes using the orientation of 3D cursor.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.grease_pencil.brush_stroke">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">brush_stroke</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'NORMAL'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">brush_toggle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_flip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.brush_stroke" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">brush_stroke</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'NORMAL'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">brush_toggle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_flip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.brush_stroke" title="Link to this definition"></a></dt>
 <dd><p>Draw a new stroke in the active Grease Pencil object</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>stroke</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bpy_prop_collection</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">OperatorStrokeElement</span></code>] | None) – Stroke, (optional)</p></li>
+<li><p><strong>stroke</strong> (<em>Sequence</em><em>[</em><em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – Stroke, (optional, <a class="reference internal" href="bpy.types.OperatorStrokeElement.html#bpy.types.OperatorStrokeElement" title="bpy.types.OperatorStrokeElement"><code class="xref py py-class docutils literal notranslate"><span class="pre">bpy.types.OperatorStrokeElement</span></code></a> properties)</p></li>
 <li><p><strong>mode</strong> (<em>Literal</em><em>[</em><em>'NORMAL'</em><em>, </em><em>'INVERT'</em><em>]</em>) – <p>Stroke Mode, Action taken when a paint stroke is made (optional)</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">NORMAL</span></code>
@@ -685,12 +689,12 @@ Dissolve Unselect – Dissolve all unselected points.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.grease_pencil.erase_lasso">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">erase_lasso</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_smooth_stroke</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth_stroke_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.75</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth_stroke_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">35</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.erase_lasso" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">erase_lasso</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_smooth_stroke</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth_stroke_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.75</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth_stroke_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">35</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.erase_lasso" title="Link to this definition"></a></dt>
 <dd><p>Erase points in the lasso region</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bpy_prop_collection</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">OperatorMousePath</span></code>] | None) – Path, (optional)</p></li>
+<li><p><strong>path</strong> (<em>Sequence</em><em>[</em><em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – Path, (optional, <a class="reference internal" href="bpy.types.OperatorMousePath.html#bpy.types.OperatorMousePath" title="bpy.types.OperatorMousePath"><code class="xref py py-class docutils literal notranslate"><span class="pre">bpy.types.OperatorMousePath</span></code></a> properties)</p></li>
 <li><p><strong>use_smooth_stroke</strong> (<em>bool</em>) – Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)</p></li>
 <li><p><strong>smooth_stroke_factor</strong> (<em>float</em>) – Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)</p></li>
 <li><p><strong>smooth_stroke_radius</strong> (<em>int</em>) – Smooth Stroke Radius, Minimum distance from last point before selection continues (in [10, 200], optional)</p></li>
@@ -801,7 +805,7 @@ Dissolve Unselect – Dissolve all unselected points.</p></li>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>all_layers</strong> (<em>bool</em>) – All Layers, Insert a blank frame in all editable layers (optional)</p></li>
-<li><p><strong>duration</strong> (<em>int</em>) – Duration, (in [0, 1048574], optional)</p></li>
+<li><p><strong>duration</strong> (<em>int</em>) – Duration, WARNING: Has no effect currently, always behaves as if its value was <cite>0</cite> (in [0, 1048574], optional)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1704,12 +1708,12 @@ Cursor – Reproject the strokes using the orientation of 3D cursor.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.grease_pencil.sculpt_paint">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">sculpt_paint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'NORMAL'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">brush_toggle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_flip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.sculpt_paint" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">sculpt_paint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'NORMAL'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">brush_toggle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_flip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.sculpt_paint" title="Link to this definition"></a></dt>
 <dd><p>Sculpt strokes in the active Grease Pencil object</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>stroke</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bpy_prop_collection</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">OperatorStrokeElement</span></code>] | None) – Stroke, (optional)</p></li>
+<li><p><strong>stroke</strong> (<em>Sequence</em><em>[</em><em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – Stroke, (optional, <a class="reference internal" href="bpy.types.OperatorStrokeElement.html#bpy.types.OperatorStrokeElement" title="bpy.types.OperatorStrokeElement"><code class="xref py py-class docutils literal notranslate"><span class="pre">bpy.types.OperatorStrokeElement</span></code></a> properties)</p></li>
 <li><p><strong>mode</strong> (<em>Literal</em><em>[</em><em>'NORMAL'</em><em>, </em><em>'INVERT'</em><em>]</em>) – <p>Stroke Mode, Action taken when a paint stroke is made (optional)</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">NORMAL</span></code>
@@ -1879,6 +1883,23 @@ Invert – Invert selection of all elements.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>deselect</strong> (<em>bool</em>) – Deselect linked, Deselect linked strokes (optional)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.grease_pencil.select_linked_pick">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">select_linked_pick</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">deselect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.select_linked_pick" title="Link to this definition"></a></dt>
+<dd><p>Select all points in the stroke under the cursor</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>deselect</strong> (<em>bool</em>) – Deselect, Deselect stroke points rather than selecting them (optional)</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Result of the operator call.</p>
@@ -2243,6 +2264,28 @@ Toggle Free/Align – Replace Free handles with Align, and all Align with Free h
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.grease_pencil.stroke_carver">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">stroke_carver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_smooth_stroke</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth_stroke_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.75</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth_stroke_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">35</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.stroke_carver" title="Link to this definition"></a></dt>
+<dd><p>Cuts stroke point in the intersect lasso</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Sequence</em><em>[</em><em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – Path, (optional, <a class="reference internal" href="bpy.types.OperatorMousePath.html#bpy.types.OperatorMousePath" title="bpy.types.OperatorMousePath"><code class="xref py py-class docutils literal notranslate"><span class="pre">bpy.types.OperatorMousePath</span></code></a> properties)</p></li>
+<li><p><strong>use_smooth_stroke</strong> (<em>bool</em>) – Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)</p></li>
+<li><p><strong>smooth_stroke_factor</strong> (<em>float</em>) – Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)</p></li>
+<li><p><strong>smooth_stroke_radius</strong> (<em>int</em>) – Smooth Stroke Radius, Minimum distance from last point before selection continues (in [10, 200], optional)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.grease_pencil.stroke_material_set">
 <span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">stroke_material_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">material</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.stroke_material_set" title="Link to this definition"></a></dt>
 <dd><p>Assign the active material slot to the selected strokes</p>
@@ -2425,12 +2468,12 @@ Merge – Simplify the stroke by merging vertices closer than a given distance.<
 
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.grease_pencil.stroke_trim">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">stroke_trim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_smooth_stroke</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth_stroke_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.75</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth_stroke_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">35</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.stroke_trim" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">stroke_trim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_smooth_stroke</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth_stroke_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.75</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth_stroke_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">35</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.stroke_trim" title="Link to this definition"></a></dt>
 <dd><p>Delete stroke points in between intersecting strokes</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bpy_prop_collection</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">OperatorMousePath</span></code>] | None) – Path, (optional)</p></li>
+<li><p><strong>path</strong> (<em>Sequence</em><em>[</em><em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – Path, (optional, <a class="reference internal" href="bpy.types.OperatorMousePath.html#bpy.types.OperatorMousePath" title="bpy.types.OperatorMousePath"><code class="xref py py-class docutils literal notranslate"><span class="pre">bpy.types.OperatorMousePath</span></code></a> properties)</p></li>
 <li><p><strong>use_smooth_stroke</strong> (<em>bool</em>) – Stabilize Stroke, Selection lags behind mouse and follows a smoother path (optional)</p></li>
 <li><p><strong>smooth_stroke_factor</strong> (<em>float</em>) – Smooth Stroke Factor, Higher values give a smoother stroke (in [0.5, 0.99], optional)</p></li>
 <li><p><strong>smooth_stroke_radius</strong> (<em>int</em>) – Smooth Stroke Radius, Minimum distance from last point before selection continues (in [10, 200], optional)</p></li>
@@ -2519,12 +2562,12 @@ Sequence – Trace full sequence.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.grease_pencil.vertex_brush_stroke">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">vertex_brush_stroke</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'NORMAL'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">brush_toggle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_flip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.vertex_brush_stroke" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">vertex_brush_stroke</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'NORMAL'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">brush_toggle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_flip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.vertex_brush_stroke" title="Link to this definition"></a></dt>
 <dd><p>Draw on vertex colors in the active Grease Pencil object</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>stroke</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bpy_prop_collection</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">OperatorStrokeElement</span></code>] | None) – Stroke, (optional)</p></li>
+<li><p><strong>stroke</strong> (<em>Sequence</em><em>[</em><em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – Stroke, (optional, <a class="reference internal" href="bpy.types.OperatorStrokeElement.html#bpy.types.OperatorStrokeElement" title="bpy.types.OperatorStrokeElement"><code class="xref py py-class docutils literal notranslate"><span class="pre">bpy.types.OperatorStrokeElement</span></code></a> properties)</p></li>
 <li><p><strong>mode</strong> (<em>Literal</em><em>[</em><em>'NORMAL'</em><em>, </em><em>'INVERT'</em><em>]</em>) – <p>Stroke Mode, Action taken when a paint stroke is made (optional)</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">NORMAL</span></code>
@@ -2728,12 +2771,12 @@ Mask – Switch to mask brush for duration of stroke.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.grease_pencil.weight_brush_stroke">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">weight_brush_stroke</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'NORMAL'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">brush_toggle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_flip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.weight_brush_stroke" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.grease_pencil.</span></span><span class="sig-name descname"><span class="pre">weight_brush_stroke</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'NORMAL'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">brush_toggle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_flip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.grease_pencil.weight_brush_stroke" title="Link to this definition"></a></dt>
 <dd><p>Draw weight on stroke points in the active Grease Pencil object</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>stroke</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bpy_prop_collection</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">OperatorStrokeElement</span></code>] | None) – Stroke, (optional)</p></li>
+<li><p><strong>stroke</strong> (<em>Sequence</em><em>[</em><em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – Stroke, (optional, <a class="reference internal" href="bpy.types.OperatorStrokeElement.html#bpy.types.OperatorStrokeElement" title="bpy.types.OperatorStrokeElement"><code class="xref py py-class docutils literal notranslate"><span class="pre">bpy.types.OperatorStrokeElement</span></code></a> properties)</p></li>
 <li><p><strong>mode</strong> (<em>Literal</em><em>[</em><em>'NORMAL'</em><em>, </em><em>'INVERT'</em><em>]</em>) – <p>Stroke Mode, Action taken when a paint stroke is made (optional)</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">NORMAL</span></code>
@@ -2839,7 +2882,7 @@ Mask – Switch to mask brush for duration of stroke.</p></li>
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -2858,7 +2901,7 @@ Mask – Switch to mask brush for duration of stroke.</p></li>
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bpy.ops.grease_pencil.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Fbpy.ops.grease_pencil.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bpy.ops.grease_pencil.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Fbpy.ops.grease_pencil.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/info_gotchas_crashes.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -136,7 +136,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -216,7 +216,7 @@ in any possible way.</p>
 
 <span class="c1"># This is likely to crash, as internal code may re-allocate</span>
 <span class="c1"># the whole container (the collection) memory at some point.</span>
-<span class="n">first_item</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;foobar&quot;</span>
+<span class="n">first_item</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"foobar"</span>
 </pre></div>
 </div>
 <p class="rubric">Do:</p>
@@ -233,7 +233,7 @@ in any possible way.</p>
 <span class="c1"># This is safe, we are getting again desired data *after*</span>
 <span class="c1"># all modifications to its container are done.</span>
 <span class="n">first_item</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">test_items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="n">first_item</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;foobar&quot;</span>
+<span class="n">first_item</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"foobar"</span>
 </pre></div>
 </div>
 <section id="undo-redo">
@@ -299,8 +299,8 @@ curves points, etc. cannot be accessed after switching mode.</p>
 <p>Only the reference to the data itself can be re-accessed, the following example will crash.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mesh</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">active_object</span><span class="o">.</span><span class="n">data</span>
 <span class="n">polygons</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">polygons</span>
-<span class="n">bpy</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">mode_set</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;EDIT&#39;</span><span class="p">)</span>
-<span class="n">bpy</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">mode_set</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;OBJECT&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">mode_set</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">'EDIT'</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">mode_set</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">'OBJECT'</span><span class="p">)</span>
 
 <span class="c1"># This will crash!</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">polygons</span><span class="p">)</span>
@@ -310,8 +310,8 @@ curves points, etc. cannot be accessed after switching mode.</p>
 the following example shows how to avoid the crash above.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mesh</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">active_object</span><span class="o">.</span><span class="n">data</span>
 <span class="n">polygons</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">polygons</span>
-<span class="n">bpy</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">mode_set</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;EDIT&#39;</span><span class="p">)</span>
-<span class="n">bpy</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">mode_set</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;OBJECT&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">mode_set</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">'EDIT'</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">mode_set</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">'OBJECT'</span><span class="p">)</span>
 
 <span class="c1"># Polygons have been re-allocated.</span>
 <span class="n">polygons</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">polygons</span>
@@ -346,7 +346,7 @@ this includes: F-Curves, drivers, render layers, timeline markers, modifiers, co
 along with objects, scenes, collections, bones, etc.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">remove()</span></code> API calls will invalidate the data they free to prevent common mistakes.
 The following example shows how this precaution works:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mesh</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">meshes</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;MyMesh&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mesh</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">meshes</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"MyMesh"</span><span class="p">)</span>
 <span class="c1"># Normally the script would use the mesh here.</span>
 <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">meshes</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># &lt;- Give an exception rather than crashing:</span>
@@ -356,7 +356,7 @@ The following example shows how this precaution works:</p>
 </div>
 <p>But take care because this is limited to scripts accessing the variable which is removed,
 the next example will still crash:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mesh</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">meshes</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;MyMesh&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mesh</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">meshes</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"MyMesh"</span><span class="p">)</span>
 <span class="n">vertices</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span>
 <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">meshes</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">vertices</span><span class="p">)</span>  <span class="c1"># &lt;- This may crash.</span>
@@ -375,14 +375,14 @@ will trigger a rebuild of Collection caches, thus breaking any current iteration
 <div><p class="rubric">Do not:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># `all_objects` is an iterator. Using it directly while performing operations on its members that will update</span>
 <span class="c1"># the memory accessed by the `all_objects` iterator will lead to invalid memory accesses and crashes.</span>
-<span class="k">for</span> <span class="nb">object</span> <span class="ow">in</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">collections</span><span class="p">[</span><span class="s2">&quot;Collection&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">all_objects</span><span class="p">:</span>
+<span class="k">for</span> <span class="nb">object</span> <span class="ow">in</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">collections</span><span class="p">[</span><span class="s2">"Collection"</span><span class="p">]</span><span class="o">.</span><span class="n">all_objects</span><span class="p">:</span>
      <span class="nb">object</span><span class="o">.</span><span class="n">hide_viewport</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
 </div>
 <p class="rubric">Do:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># `all_objects[:]` is an independent list generated from the iterator. As long as no objects are deleted,</span>
 <span class="c1"># its content will remain valid even if the data accessed by the `all_objects` iterator is modified.</span>
-<span class="k">for</span> <span class="nb">object</span> <span class="ow">in</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">collections</span><span class="p">[</span><span class="s2">&quot;Collection&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">all_objects</span><span class="p">[:]:</span>
+<span class="k">for</span> <span class="nb">object</span> <span class="ow">in</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">collections</span><span class="p">[</span><span class="s2">"Collection"</span><span class="p">]</span><span class="o">.</span><span class="n">all_objects</span><span class="p">[:]:</span>
      <span class="nb">object</span><span class="o">.</span><span class="n">hide_viewport</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
 </div>
@@ -420,7 +420,7 @@ you could of course replace <code class="docutils literal notranslate"><span cla
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -439,7 +439,7 @@ you could of course replace <code class="docutils literal notranslate"><span cla
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60info_gotchas_crashes.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Finfo_gotchas_crashes.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60info_gotchas_crashes.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Finfo_gotchas_crashes.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

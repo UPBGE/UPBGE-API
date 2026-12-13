@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/gpu.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -152,7 +152,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -213,12 +213,12 @@ For each vertex 2 attributes will be stored: The position and the normal.</p>
 <span class="n">vertex_normals</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="o">...</span><span class="p">]</span>
 
 <span class="n">fmt</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUVertFormat</span><span class="p">()</span>
-<span class="n">fmt</span><span class="o">.</span><span class="n">attr_add</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">&quot;pos&quot;</span><span class="p">,</span> <span class="n">comp_type</span><span class="o">=</span><span class="s1">&#39;F32&#39;</span><span class="p">,</span> <span class="nb">len</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fetch_mode</span><span class="o">=</span><span class="s1">&#39;FLOAT&#39;</span><span class="p">)</span>
-<span class="n">fmt</span><span class="o">.</span><span class="n">attr_add</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">comp_type</span><span class="o">=</span><span class="s1">&#39;F32&#39;</span><span class="p">,</span> <span class="nb">len</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fetch_mode</span><span class="o">=</span><span class="s1">&#39;FLOAT&#39;</span><span class="p">)</span>
+<span class="n">fmt</span><span class="o">.</span><span class="n">attr_add</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"pos"</span><span class="p">,</span> <span class="n">comp_type</span><span class="o">=</span><span class="s1">'F32'</span><span class="p">,</span> <span class="nb">len</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fetch_mode</span><span class="o">=</span><span class="s1">'FLOAT'</span><span class="p">)</span>
+<span class="n">fmt</span><span class="o">.</span><span class="n">attr_add</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"normal"</span><span class="p">,</span> <span class="n">comp_type</span><span class="o">=</span><span class="s1">'F32'</span><span class="p">,</span> <span class="nb">len</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fetch_mode</span><span class="o">=</span><span class="s1">'FLOAT'</span><span class="p">)</span>
 
 <span class="n">vbo</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUVertBuf</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="n">fmt</span><span class="p">)</span>
-<span class="n">vbo</span><span class="o">.</span><span class="n">attr_fill</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">&quot;pos&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">vertex_positions</span><span class="p">)</span>
-<span class="n">vbo</span><span class="o">.</span><span class="n">attr_fill</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">vertex_normals</span><span class="p">)</span>
+<span class="n">vbo</span><span class="o">.</span><span class="n">attr_fill</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"pos"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">vertex_positions</span><span class="p">)</span>
+<span class="n">vbo</span><span class="o">.</span><span class="n">attr_fill</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"normal"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">vertex_normals</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This vertex buffer could be used to draw 6 points, 3 separate lines, 5 consecutive lines, 2 separate triangles, …
@@ -240,7 +240,7 @@ An <em>Index Buffer</em> is an array that references vertices based on their ind
 
 <span class="n">indices</span> <span class="o">=</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 
-<span class="n">ibo</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUIndexBuf</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s1">&#39;TRIS&#39;</span><span class="p">,</span> <span class="n">seq</span><span class="o">=</span><span class="n">indices</span><span class="p">)</span>
+<span class="n">ibo</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUIndexBuf</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s1">'TRIS'</span><span class="p">,</span> <span class="n">seq</span><span class="o">=</span><span class="n">indices</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Here the first tuple in <code class="docutils literal notranslate"><span class="pre">indices</span></code> describes which vertices should be used for the first triangle
@@ -323,42 +323,42 @@ Blender has to be restarted in order to delete the draw handlers.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">gpu_extras.batch</span><span class="w"> </span><span class="kn">import</span> <span class="n">batch_for_shader</span>
 
 <span class="n">coords</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
-<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">&#39;POINT_UNIFORM_COLOR&#39;</span><span class="p">)</span>
-<span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="s1">&#39;POINTS&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;pos&quot;</span><span class="p">:</span> <span class="n">coords</span><span class="p">})</span>
+<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">'POINT_UNIFORM_COLOR'</span><span class="p">)</span>
+<span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="s1">'POINTS'</span><span class="p">,</span> <span class="p">{</span><span class="s2">"pos"</span><span class="p">:</span> <span class="n">coords</span><span class="p">})</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">():</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;color&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"color"</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
     <span class="n">gpu</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">point_size_set</span><span class="p">(</span><span class="mf">4.5</span><span class="p">)</span>
     <span class="n">batch</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">shader</span><span class="p">)</span>
 
 
-<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">&#39;WINDOW&#39;</span><span class="p">,</span> <span class="s1">&#39;POST_VIEW&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">'WINDOW'</span><span class="p">,</span> <span class="s1">'POST_VIEW'</span><span class="p">)</span>
 
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="sd">3D Lines with Single Color</span>
 <span class="sd">--------------------------</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">bpy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">gpu</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">gpu_extras.batch</span><span class="w"> </span><span class="kn">import</span> <span class="n">batch_for_shader</span>
 
 <span class="n">coords</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
-<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">&#39;POLYLINE_UNIFORM_COLOR&#39;</span><span class="p">)</span>
-<span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="s1">&#39;LINES&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;pos&quot;</span><span class="p">:</span> <span class="n">coords</span><span class="p">})</span>
+<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">'POLYLINE_UNIFORM_COLOR'</span><span class="p">)</span>
+<span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="s1">'LINES'</span><span class="p">,</span> <span class="p">{</span><span class="s2">"pos"</span><span class="p">:</span> <span class="n">coords</span><span class="p">})</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">():</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;viewportSize&quot;</span><span class="p">,</span> <span class="n">gpu</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">viewport_get</span><span class="p">()[</span><span class="mi">2</span><span class="p">:])</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;lineWidth&quot;</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">)</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;color&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"viewportSize"</span><span class="p">,</span> <span class="n">gpu</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">viewport_get</span><span class="p">()[</span><span class="mi">2</span><span class="p">:])</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"lineWidth"</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">)</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"color"</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
     <span class="n">batch</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">shader</span><span class="p">)</span>
 
 
-<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">&#39;WINDOW&#39;</span><span class="p">,</span> <span class="s1">&#39;POST_VIEW&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">'WINDOW'</span><span class="p">,</span> <span class="s1">'POST_VIEW'</span><span class="p">)</span>
 </pre></div>
 </div>
 <section id="triangle-with-custom-shader">
@@ -368,29 +368,29 @@ Blender has to be restarted in order to delete the draw handlers.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">gpu_extras.batch</span><span class="w"> </span><span class="kn">import</span> <span class="n">batch_for_shader</span>
 
 
-<span class="n">vert_out</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUStageInterfaceInfo</span><span class="p">(</span><span class="s2">&quot;my_interface&quot;</span><span class="p">)</span>
-<span class="n">vert_out</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="s1">&#39;VEC3&#39;</span><span class="p">,</span> <span class="s2">&quot;pos&quot;</span><span class="p">)</span>
+<span class="n">vert_out</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUStageInterfaceInfo</span><span class="p">(</span><span class="s2">"my_interface"</span><span class="p">)</span>
+<span class="n">vert_out</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="s1">'VEC3'</span><span class="p">,</span> <span class="s2">"pos"</span><span class="p">)</span>
 
 <span class="n">shader_info</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUShaderCreateInfo</span><span class="p">()</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">&#39;MAT4&#39;</span><span class="p">,</span> <span class="s2">&quot;viewProjectionMatrix&quot;</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">&#39;FLOAT&#39;</span><span class="p">,</span> <span class="s2">&quot;brightness&quot;</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;VEC3&#39;</span><span class="p">,</span> <span class="s2">&quot;position&quot;</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">'MAT4'</span><span class="p">,</span> <span class="s2">"viewProjectionMatrix"</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">'FLOAT'</span><span class="p">,</span> <span class="s2">"brightness"</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">'VEC3'</span><span class="p">,</span> <span class="s2">"position"</span><span class="p">)</span>
 <span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_out</span><span class="p">(</span><span class="n">vert_out</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">fragment_out</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;VEC4&#39;</span><span class="p">,</span> <span class="s2">&quot;FragColor&quot;</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">fragment_out</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">'VEC4'</span><span class="p">,</span> <span class="s2">"FragColor"</span><span class="p">)</span>
 
 <span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_source</span><span class="p">(</span>
-    <span class="s2">&quot;void main()&quot;</span>
-    <span class="s2">&quot;{&quot;</span>
-    <span class="s2">&quot;  pos = position;&quot;</span>
-    <span class="s2">&quot;  gl_Position = viewProjectionMatrix * vec4(position, 1.0f);&quot;</span>
-    <span class="s2">&quot;}&quot;</span>
+    <span class="s2">"void main()"</span>
+    <span class="s2">"{"</span>
+    <span class="s2">"  pos = position;"</span>
+    <span class="s2">"  gl_Position = viewProjectionMatrix * vec4(position, 1.0f);"</span>
+    <span class="s2">"}"</span>
 <span class="p">)</span>
 
 <span class="n">shader_info</span><span class="o">.</span><span class="n">fragment_source</span><span class="p">(</span>
-    <span class="s2">&quot;void main()&quot;</span>
-    <span class="s2">&quot;{&quot;</span>
-    <span class="s2">&quot;  FragColor = vec4(pos * brightness, 1.0);&quot;</span>
-    <span class="s2">&quot;}&quot;</span>
+    <span class="s2">"void main()"</span>
+    <span class="s2">"{"</span>
+    <span class="s2">"  FragColor = vec4(pos * brightness, 1.0);"</span>
+    <span class="s2">"}"</span>
 <span class="p">)</span>
 
 <span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">create_from_info</span><span class="p">(</span><span class="n">shader_info</span><span class="p">)</span>
@@ -398,17 +398,17 @@ Blender has to be restarted in order to delete the draw handlers.</p>
 <span class="k">del</span> <span class="n">shader_info</span>
 
 <span class="n">coords</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)]</span>
-<span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="s1">&#39;TRIS&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="n">coords</span><span class="p">})</span>
+<span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="s1">'TRIS'</span><span class="p">,</span> <span class="p">{</span><span class="s2">"position"</span><span class="p">:</span> <span class="n">coords</span><span class="p">})</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">():</span>
     <span class="n">matrix</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">region_data</span><span class="o">.</span><span class="n">perspective_matrix</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;viewProjectionMatrix&quot;</span><span class="p">,</span> <span class="n">matrix</span><span class="p">)</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;brightness&quot;</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"viewProjectionMatrix"</span><span class="p">,</span> <span class="n">matrix</span><span class="p">)</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"brightness"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
     <span class="n">batch</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">shader</span><span class="p">)</span>
 
 
-<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">&#39;WINDOW&#39;</span><span class="p">,</span> <span class="s1">&#39;POST_VIEW&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">'WINDOW'</span><span class="p">,</span> <span class="s1">'POST_VIEW'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -429,18 +429,18 @@ Blender has to be restarted in order to delete the draw handlers.</p>
     <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span>
     <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
 
-<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">&#39;POLYLINE_UNIFORM_COLOR&#39;</span><span class="p">)</span>
-<span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="s1">&#39;LINES&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;pos&quot;</span><span class="p">:</span> <span class="n">coords</span><span class="p">},</span> <span class="n">indices</span><span class="o">=</span><span class="n">indices</span><span class="p">)</span>
+<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">'POLYLINE_UNIFORM_COLOR'</span><span class="p">)</span>
+<span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="s1">'LINES'</span><span class="p">,</span> <span class="p">{</span><span class="s2">"pos"</span><span class="p">:</span> <span class="n">coords</span><span class="p">},</span> <span class="n">indices</span><span class="o">=</span><span class="n">indices</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">():</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;viewportSize&quot;</span><span class="p">,</span> <span class="n">gpu</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">viewport_get</span><span class="p">()[</span><span class="mi">2</span><span class="p">:])</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;lineWidth&quot;</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">)</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;color&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"viewportSize"</span><span class="p">,</span> <span class="n">gpu</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">viewport_get</span><span class="p">()[</span><span class="mi">2</span><span class="p">:])</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"lineWidth"</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">)</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"color"</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
     <span class="n">batch</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">shader</span><span class="p">)</span>
 
 
-<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">&#39;WINDOW&#39;</span><span class="p">,</span> <span class="s1">&#39;POST_VIEW&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">'WINDOW'</span><span class="p">,</span> <span class="s1">'POST_VIEW'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -455,32 +455,32 @@ Blender has to be restarted in order to delete the draw handlers.</p>
 <span class="n">mesh</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">active_object</span><span class="o">.</span><span class="n">data</span>
 <span class="n">mesh</span><span class="o">.</span><span class="n">calc_loop_triangles</span><span class="p">()</span>
 
-<span class="n">vertices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">&#39;f&#39;</span><span class="p">)</span>
-<span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">loop_triangles</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">&#39;i&#39;</span><span class="p">)</span>
+<span class="n">vertices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">'f'</span><span class="p">)</span>
+<span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">loop_triangles</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">'i'</span><span class="p">)</span>
 
 <span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="o">.</span><span class="n">foreach_get</span><span class="p">(</span>
-    <span class="s2">&quot;co&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">vertices</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span> <span class="o">*</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="s2">"co"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">vertices</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span> <span class="o">*</span> <span class="mi">3</span><span class="p">))</span>
 <span class="n">mesh</span><span class="o">.</span><span class="n">loop_triangles</span><span class="o">.</span><span class="n">foreach_get</span><span class="p">(</span>
-    <span class="s2">&quot;vertices&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">loop_triangles</span><span class="p">)</span> <span class="o">*</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="s2">"vertices"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">loop_triangles</span><span class="p">)</span> <span class="o">*</span> <span class="mi">3</span><span class="p">))</span>
 
 <span class="n">vertex_colors</span> <span class="o">=</span> <span class="p">[(</span><span class="n">random</span><span class="p">(),</span> <span class="n">random</span><span class="p">(),</span> <span class="n">random</span><span class="p">(),</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">))]</span>
 
-<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">&#39;SMOOTH_COLOR&#39;</span><span class="p">)</span>
+<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">'SMOOTH_COLOR'</span><span class="p">)</span>
 <span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span>
-    <span class="n">shader</span><span class="p">,</span> <span class="s1">&#39;TRIS&#39;</span><span class="p">,</span>
-    <span class="p">{</span><span class="s2">&quot;pos&quot;</span><span class="p">:</span> <span class="n">vertices</span><span class="p">,</span> <span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="n">vertex_colors</span><span class="p">},</span>
+    <span class="n">shader</span><span class="p">,</span> <span class="s1">'TRIS'</span><span class="p">,</span>
+    <span class="p">{</span><span class="s2">"pos"</span><span class="p">:</span> <span class="n">vertices</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">:</span> <span class="n">vertex_colors</span><span class="p">},</span>
     <span class="n">indices</span><span class="o">=</span><span class="n">indices</span><span class="p">,</span>
 <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">():</span>
-    <span class="n">gpu</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">depth_test_set</span><span class="p">(</span><span class="s1">&#39;LESS_EQUAL&#39;</span><span class="p">)</span>
+    <span class="n">gpu</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">depth_test_set</span><span class="p">(</span><span class="s1">'LESS_EQUAL'</span><span class="p">)</span>
     <span class="n">gpu</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">depth_mask_set</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">batch</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">shader</span><span class="p">)</span>
     <span class="n">gpu</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">depth_mask_set</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
 
 
-<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">&#39;WINDOW&#39;</span><span class="p">,</span> <span class="s1">&#39;POST_VIEW&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">'WINDOW'</span><span class="p">,</span> <span class="s1">'POST_VIEW'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -497,16 +497,16 @@ Blender has to be restarted in order to delete the draw handlers.</p>
 <span class="n">indices</span> <span class="o">=</span> <span class="p">(</span>
     <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 
-<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">&#39;UNIFORM_COLOR&#39;</span><span class="p">)</span>
-<span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="s1">&#39;TRIS&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;pos&quot;</span><span class="p">:</span> <span class="n">vertices</span><span class="p">},</span> <span class="n">indices</span><span class="o">=</span><span class="n">indices</span><span class="p">)</span>
+<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">'UNIFORM_COLOR'</span><span class="p">)</span>
+<span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="s1">'TRIS'</span><span class="p">,</span> <span class="p">{</span><span class="s2">"pos"</span><span class="p">:</span> <span class="n">vertices</span><span class="p">},</span> <span class="n">indices</span><span class="o">=</span><span class="n">indices</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">():</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;color&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"color"</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
     <span class="n">batch</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">shader</span><span class="p">)</span>
 
 
-<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">&#39;WINDOW&#39;</span><span class="p">,</span> <span class="s1">&#39;POST_PIXEL&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">'WINDOW'</span><span class="p">,</span> <span class="s1">'POST_PIXEL'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -517,59 +517,59 @@ Blender has to be restarted in order to delete the draw handlers.</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">gpu</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">gpu_extras.batch</span><span class="w"> </span><span class="kn">import</span> <span class="n">batch_for_shader</span>
 
-<span class="n">IMAGE_NAME</span> <span class="o">=</span> <span class="s2">&quot;Untitled&quot;</span>
+<span class="n">IMAGE_NAME</span> <span class="o">=</span> <span class="s2">"Untitled"</span>
 <span class="n">image</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="n">IMAGE_NAME</span><span class="p">]</span>
 <span class="n">texture</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">texture</span><span class="o">.</span><span class="n">from_image</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
 
-<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">&#39;IMAGE_SCENE_LINEAR_TO_REC709_SRGB&#39;</span><span class="p">)</span>
+<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">'IMAGE_SCENE_LINEAR_TO_REC709_SRGB'</span><span class="p">)</span>
 <span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span>
-    <span class="n">shader</span><span class="p">,</span> <span class="s1">&#39;TRI_STRIP&#39;</span><span class="p">,</span>
+    <span class="n">shader</span><span class="p">,</span> <span class="s1">'TRI_STRIP'</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;pos&quot;</span><span class="p">:</span> <span class="p">((</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">),</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">)),</span>
-        <span class="s2">&quot;texCoord&quot;</span><span class="p">:</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+        <span class="s2">"pos"</span><span class="p">:</span> <span class="p">((</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">),</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">)),</span>
+        <span class="s2">"texCoord"</span><span class="p">:</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
     <span class="p">},</span>
 <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">():</span>
     <span class="n">shader</span><span class="o">.</span><span class="n">bind</span><span class="p">()</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_sampler</span><span class="p">(</span><span class="s2">&quot;image&quot;</span><span class="p">,</span> <span class="n">texture</span><span class="p">)</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_sampler</span><span class="p">(</span><span class="s2">"image"</span><span class="p">,</span> <span class="n">texture</span><span class="p">)</span>
     <span class="n">batch</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">shader</span><span class="p">)</span>
 
 
-<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">&#39;WINDOW&#39;</span><span class="p">,</span> <span class="s1">&#39;POST_PIXEL&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">'WINDOW'</span><span class="p">,</span> <span class="s1">'POST_PIXEL'</span><span class="p">)</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">3D Image</span>
 <span class="sd">--------</span>
 
 <span class="sd">Similar to the 2D Image shader, but works with 3D positions for the image vertices.</span>
 <span class="sd">To use this example you have to provide an image that should be displayed.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">bpy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">gpu</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">gpu_extras.batch</span><span class="w"> </span><span class="kn">import</span> <span class="n">batch_for_shader</span>
 
-<span class="n">IMAGE_NAME</span> <span class="o">=</span> <span class="s2">&quot;Untitled&quot;</span>
+<span class="n">IMAGE_NAME</span> <span class="o">=</span> <span class="s2">"Untitled"</span>
 <span class="n">image</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="n">IMAGE_NAME</span><span class="p">]</span>
 <span class="n">texture</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">texture</span><span class="o">.</span><span class="n">from_image</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
 
-<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">&#39;IMAGE_SCENE_LINEAR_TO_REC709_SRGB&#39;</span><span class="p">)</span>
+<span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">from_builtin</span><span class="p">(</span><span class="s1">'IMAGE_SCENE_LINEAR_TO_REC709_SRGB'</span><span class="p">)</span>
 <span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span>
-    <span class="n">shader</span><span class="p">,</span> <span class="s1">&#39;TRIS&#39;</span><span class="p">,</span>
+    <span class="n">shader</span><span class="p">,</span> <span class="s1">'TRIS'</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;pos&quot;</span><span class="p">:</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span>
-        <span class="s2">&quot;texCoord&quot;</span><span class="p">:</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span>
+        <span class="s2">"pos"</span><span class="p">:</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span>
+        <span class="s2">"texCoord"</span><span class="p">:</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span>
     <span class="p">},</span>
 <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">():</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_sampler</span><span class="p">(</span><span class="s2">&quot;image&quot;</span><span class="p">,</span> <span class="n">texture</span><span class="p">)</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_sampler</span><span class="p">(</span><span class="s2">"image"</span><span class="p">,</span> <span class="n">texture</span><span class="p">)</span>
     <span class="n">batch</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">shader</span><span class="p">)</span>
 
 
-<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">&#39;WINDOW&#39;</span><span class="p">,</span> <span class="s1">&#39;POST_VIEW&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">'WINDOW'</span><span class="p">,</span> <span class="s1">'POST_VIEW'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -609,31 +609,31 @@ Blender has to be restarted in order to delete the draw handlers.</p>
 <span class="c1"># Drawing the generated texture in 3D space</span>
 <span class="c1">#############################################</span>
 
-<span class="n">vert_out</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUStageInterfaceInfo</span><span class="p">(</span><span class="s2">&quot;my_interface&quot;</span><span class="p">)</span>
-<span class="n">vert_out</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="s1">&#39;VEC2&#39;</span><span class="p">,</span> <span class="s2">&quot;uvInterp&quot;</span><span class="p">)</span>
+<span class="n">vert_out</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUStageInterfaceInfo</span><span class="p">(</span><span class="s2">"my_interface"</span><span class="p">)</span>
+<span class="n">vert_out</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="s1">'VEC2'</span><span class="p">,</span> <span class="s2">"uvInterp"</span><span class="p">)</span>
 
 <span class="n">shader_info</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUShaderCreateInfo</span><span class="p">()</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">&#39;MAT4&#39;</span><span class="p">,</span> <span class="s2">&quot;viewProjectionMatrix&quot;</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">&#39;MAT4&#39;</span><span class="p">,</span> <span class="s2">&quot;modelMatrix&quot;</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">sampler</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;FLOAT_2D&#39;</span><span class="p">,</span> <span class="s2">&quot;image&quot;</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;VEC2&#39;</span><span class="p">,</span> <span class="s2">&quot;position&quot;</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;VEC2&#39;</span><span class="p">,</span> <span class="s2">&quot;uv&quot;</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">'MAT4'</span><span class="p">,</span> <span class="s2">"viewProjectionMatrix"</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">'MAT4'</span><span class="p">,</span> <span class="s2">"modelMatrix"</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">sampler</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">'FLOAT_2D'</span><span class="p">,</span> <span class="s2">"image"</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">'VEC2'</span><span class="p">,</span> <span class="s2">"position"</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'VEC2'</span><span class="p">,</span> <span class="s2">"uv"</span><span class="p">)</span>
 <span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_out</span><span class="p">(</span><span class="n">vert_out</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">fragment_out</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;VEC4&#39;</span><span class="p">,</span> <span class="s2">&quot;FragColor&quot;</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">fragment_out</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">'VEC4'</span><span class="p">,</span> <span class="s2">"FragColor"</span><span class="p">)</span>
 
 <span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_source</span><span class="p">(</span>
-    <span class="s2">&quot;void main()&quot;</span>
-    <span class="s2">&quot;{&quot;</span>
-    <span class="s2">&quot;  uvInterp = uv;&quot;</span>
-    <span class="s2">&quot;  gl_Position = viewProjectionMatrix * modelMatrix * vec4(position, 0.0, 1.0);&quot;</span>
-    <span class="s2">&quot;}&quot;</span>
+    <span class="s2">"void main()"</span>
+    <span class="s2">"{"</span>
+    <span class="s2">"  uvInterp = uv;"</span>
+    <span class="s2">"  gl_Position = viewProjectionMatrix * modelMatrix * vec4(position, 0.0, 1.0);"</span>
+    <span class="s2">"}"</span>
 <span class="p">)</span>
 
 <span class="n">shader_info</span><span class="o">.</span><span class="n">fragment_source</span><span class="p">(</span>
-    <span class="s2">&quot;void main()&quot;</span>
-    <span class="s2">&quot;{&quot;</span>
-    <span class="s2">&quot;  FragColor = texture(image, uvInterp);&quot;</span>
-    <span class="s2">&quot;}&quot;</span>
+    <span class="s2">"void main()"</span>
+    <span class="s2">"{"</span>
+    <span class="s2">"  FragColor = texture(image, uvInterp);"</span>
+    <span class="s2">"}"</span>
 <span class="p">)</span>
 
 <span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">create_from_info</span><span class="p">(</span><span class="n">shader_info</span><span class="p">)</span>
@@ -641,22 +641,22 @@ Blender has to be restarted in order to delete the draw handlers.</p>
 <span class="k">del</span> <span class="n">shader_info</span>
 
 <span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span>
-    <span class="n">shader</span><span class="p">,</span> <span class="s1">&#39;TRI_STRIP&#39;</span><span class="p">,</span>
+    <span class="n">shader</span><span class="p">,</span> <span class="s1">'TRI_STRIP'</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
-        <span class="s2">&quot;uv&quot;</span><span class="p">:</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+        <span class="s2">"position"</span><span class="p">:</span> <span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+        <span class="s2">"uv"</span><span class="p">:</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
     <span class="p">},</span>
 <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">():</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;modelMatrix&quot;</span><span class="p">,</span> <span class="n">Matrix</span><span class="o">.</span><span class="n">Translation</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span> <span class="o">@</span> <span class="n">Matrix</span><span class="o">.</span><span class="n">Scale</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;viewProjectionMatrix&quot;</span><span class="p">,</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">region_data</span><span class="o">.</span><span class="n">perspective_matrix</span><span class="p">)</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_sampler</span><span class="p">(</span><span class="s2">&quot;image&quot;</span><span class="p">,</span> <span class="n">offscreen</span><span class="o">.</span><span class="n">texture_color</span><span class="p">)</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"modelMatrix"</span><span class="p">,</span> <span class="n">Matrix</span><span class="o">.</span><span class="n">Translation</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span> <span class="o">@</span> <span class="n">Matrix</span><span class="o">.</span><span class="n">Scale</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"viewProjectionMatrix"</span><span class="p">,</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">region_data</span><span class="o">.</span><span class="n">perspective_matrix</span><span class="p">)</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_sampler</span><span class="p">(</span><span class="s2">"image"</span><span class="p">,</span> <span class="n">offscreen</span><span class="o">.</span><span class="n">texture_color</span><span class="p">)</span>
     <span class="n">batch</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">shader</span><span class="p">)</span>
 
 
-<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">&#39;WINDOW&#39;</span><span class="p">,</span> <span class="s1">&#39;POST_VIEW&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">'WINDOW'</span><span class="p">,</span> <span class="s1">'POST_VIEW'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -664,16 +664,13 @@ Blender has to be restarted in order to delete the draw handlers.</p>
 <h3>Copy Off-screen Rendering result back to RAM<a class="headerlink" href="#copy-off-screen-rendering-result-back-to-ram" title="Link to this heading"></a></h3>
 <p>This will create a new image with the given name.
 If it already exists, it will override the existing one.</p>
-<p>Currently almost all of the execution time is spent in the last line.
-In the future this will hopefully be solved by implementing the Python buffer protocol
-for <a class="reference internal" href="gpu.types.html#gpu.types.Buffer" title="gpu.types.Buffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">gpu.types.Buffer</span></code></a> and <a class="reference internal" href="bpy.types.Image.html#bpy.types.Image.pixels" title="bpy.types.Image.pixels"><code class="xref py py-class docutils literal notranslate"><span class="pre">bpy.types.Image.pixels</span></code></a> (aka <code class="docutils literal notranslate"><span class="pre">bpy_prop_array</span></code>).</p>
 <div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">bpy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">gpu</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mathutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">gpu_extras.presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">draw_circle_2d</span>
 
-<span class="n">IMAGE_NAME</span> <span class="o">=</span> <span class="s2">&quot;Generated Image&quot;</span>
+<span class="n">IMAGE_NAME</span> <span class="o">=</span> <span class="s2">"Generated Image"</span>
 <span class="n">WIDTH</span> <span class="o">=</span> <span class="mi">512</span>
 <span class="n">HEIGHT</span> <span class="o">=</span> <span class="mi">512</span>
 <span class="n">RING_AMOUNT</span> <span class="o">=</span> <span class="mi">10</span>
@@ -696,7 +693,7 @@ for <a class="reference internal" href="gpu.types.html#gpu.types.Buffer" title="
                 <span class="n">segments</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
             <span class="p">)</span>
 
-    <span class="n">buffer</span> <span class="o">=</span> <span class="n">fb</span><span class="o">.</span><span class="n">read_color</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;UBYTE&#39;</span><span class="p">)</span>
+    <span class="n">buffer</span> <span class="o">=</span> <span class="n">fb</span><span class="o">.</span><span class="n">read_color</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'FLOAT'</span><span class="p">)</span>
 
 <span class="n">offscreen</span><span class="o">.</span><span class="n">free</span><span class="p">()</span>
 
@@ -707,7 +704,7 @@ for <a class="reference internal" href="gpu.types.html#gpu.types.Buffer" title="
 <span class="n">image</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
 
 <span class="n">buffer</span><span class="o">.</span><span class="n">dimensions</span> <span class="o">=</span> <span class="n">WIDTH</span> <span class="o">*</span> <span class="n">HEIGHT</span> <span class="o">*</span> <span class="mi">4</span>
-<span class="n">image</span><span class="o">.</span><span class="n">pixels</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="o">/</span> <span class="mi">255</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">buffer</span><span class="p">]</span>
+<span class="n">image</span><span class="o">.</span><span class="n">pixels</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">buffer</span>
 </pre></div>
 </div>
 </section>
@@ -748,7 +745,7 @@ but Blender does not expose good functions to create view and projection matrice
     <span class="n">draw_texture_2d</span><span class="p">(</span><span class="n">offscreen</span><span class="o">.</span><span class="n">texture_color</span><span class="p">,</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
 
 
-<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">&#39;WINDOW&#39;</span><span class="p">,</span> <span class="s1">&#39;POST_PIXEL&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">'WINDOW'</span><span class="p">,</span> <span class="s1">'POST_PIXEL'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -765,31 +762,31 @@ Based on the result a decision is made on whether the fragment should be drawn o
 <span class="kn">from</span><span class="w"> </span><span class="nn">mathutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vector</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">gpu_extras.batch</span><span class="w"> </span><span class="kn">import</span> <span class="n">batch_for_shader</span>
 
-<span class="n">vert_out</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUStageInterfaceInfo</span><span class="p">(</span><span class="s2">&quot;my_interface&quot;</span><span class="p">)</span>
-<span class="n">vert_out</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="s1">&#39;FLOAT&#39;</span><span class="p">,</span> <span class="s2">&quot;v_ArcLength&quot;</span><span class="p">)</span>
+<span class="n">vert_out</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUStageInterfaceInfo</span><span class="p">(</span><span class="s2">"my_interface"</span><span class="p">)</span>
+<span class="n">vert_out</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="s1">'FLOAT'</span><span class="p">,</span> <span class="s2">"v_ArcLength"</span><span class="p">)</span>
 
 <span class="n">shader_info</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUShaderCreateInfo</span><span class="p">()</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">&#39;MAT4&#39;</span><span class="p">,</span> <span class="s2">&quot;u_ViewProjectionMatrix&quot;</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">&#39;FLOAT&#39;</span><span class="p">,</span> <span class="s2">&quot;u_Scale&quot;</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;VEC3&#39;</span><span class="p">,</span> <span class="s2">&quot;position&quot;</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;FLOAT&#39;</span><span class="p">,</span> <span class="s2">&quot;arcLength&quot;</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">'MAT4'</span><span class="p">,</span> <span class="s2">"u_ViewProjectionMatrix"</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">'FLOAT'</span><span class="p">,</span> <span class="s2">"u_Scale"</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">'VEC3'</span><span class="p">,</span> <span class="s2">"position"</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'FLOAT'</span><span class="p">,</span> <span class="s2">"arcLength"</span><span class="p">)</span>
 <span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_out</span><span class="p">(</span><span class="n">vert_out</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">fragment_out</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;VEC4&#39;</span><span class="p">,</span> <span class="s2">&quot;FragColor&quot;</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">fragment_out</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">'VEC4'</span><span class="p">,</span> <span class="s2">"FragColor"</span><span class="p">)</span>
 
 <span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_source</span><span class="p">(</span>
-    <span class="s2">&quot;void main()&quot;</span>
-    <span class="s2">&quot;{&quot;</span>
-    <span class="s2">&quot;  v_ArcLength = arcLength;&quot;</span>
-    <span class="s2">&quot;  gl_Position = u_ViewProjectionMatrix * vec4(position, 1.0f);&quot;</span>
-    <span class="s2">&quot;}&quot;</span>
+    <span class="s2">"void main()"</span>
+    <span class="s2">"{"</span>
+    <span class="s2">"  v_ArcLength = arcLength;"</span>
+    <span class="s2">"  gl_Position = u_ViewProjectionMatrix * vec4(position, 1.0f);"</span>
+    <span class="s2">"}"</span>
 <span class="p">)</span>
 
 <span class="n">shader_info</span><span class="o">.</span><span class="n">fragment_source</span><span class="p">(</span>
-    <span class="s2">&quot;void main()&quot;</span>
-    <span class="s2">&quot;{&quot;</span>
-    <span class="s2">&quot;  if (step(sin(v_ArcLength * u_Scale), 0.5) == 1) discard;&quot;</span>
-    <span class="s2">&quot;  FragColor = vec4(1.0);&quot;</span>
-    <span class="s2">&quot;}&quot;</span>
+    <span class="s2">"void main()"</span>
+    <span class="s2">"{"</span>
+    <span class="s2">"  if (step(sin(v_ArcLength * u_Scale), 0.5) == 1) discard;"</span>
+    <span class="s2">"  FragColor = vec4(1.0);"</span>
+    <span class="s2">"}"</span>
 <span class="p">)</span>
 
 <span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">create_from_info</span><span class="p">(</span><span class="n">shader_info</span><span class="p">)</span>
@@ -803,19 +800,19 @@ Based on the result a decision is made on whether the fragment should be drawn o
     <span class="n">arc_lengths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">arc_lengths</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">length</span><span class="p">)</span>
 
 <span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span>
-    <span class="n">shader</span><span class="p">,</span> <span class="s1">&#39;LINE_STRIP&#39;</span><span class="p">,</span>
-    <span class="p">{</span><span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="n">coords</span><span class="p">,</span> <span class="s2">&quot;arcLength&quot;</span><span class="p">:</span> <span class="n">arc_lengths</span><span class="p">},</span>
+    <span class="n">shader</span><span class="p">,</span> <span class="s1">'LINE_STRIP'</span><span class="p">,</span>
+    <span class="p">{</span><span class="s2">"position"</span><span class="p">:</span> <span class="n">coords</span><span class="p">,</span> <span class="s2">"arcLength"</span><span class="p">:</span> <span class="n">arc_lengths</span><span class="p">},</span>
 <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">():</span>
     <span class="n">matrix</span> <span class="o">=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">region_data</span><span class="o">.</span><span class="n">perspective_matrix</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;u_ViewProjectionMatrix&quot;</span><span class="p">,</span> <span class="n">matrix</span><span class="p">)</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;u_Scale&quot;</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"u_ViewProjectionMatrix"</span><span class="p">,</span> <span class="n">matrix</span><span class="p">)</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"u_Scale"</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
     <span class="n">batch</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">shader</span><span class="p">)</span>
 
 
-<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">&#39;WINDOW&#39;</span><span class="p">,</span> <span class="s1">&#39;POST_VIEW&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">'WINDOW'</span><span class="p">,</span> <span class="s1">'POST_VIEW'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -835,12 +832,12 @@ based on current time.</p>
 <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
 
 <span class="n">size</span> <span class="o">=</span> <span class="mi">128</span>
-<span class="n">texture</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUTexture</span><span class="p">((</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;RGBA32F&#39;</span><span class="p">)</span>
+<span class="n">texture</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUTexture</span><span class="p">((</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'RGBA32F'</span><span class="p">)</span>
 
 <span class="c1"># Create the compute shader to write to the texture.</span>
 <span class="n">compute_shader_info</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUShaderCreateInfo</span><span class="p">()</span>
-<span class="n">compute_shader_info</span><span class="o">.</span><span class="n">image</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;RGBA32F&#39;</span><span class="p">,</span> <span class="s2">&quot;FLOAT_2D&quot;</span><span class="p">,</span> <span class="s2">&quot;img_output&quot;</span><span class="p">,</span> <span class="n">qualifiers</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;WRITE&quot;</span><span class="p">})</span>
-<span class="n">compute_shader_info</span><span class="o">.</span><span class="n">compute_source</span><span class="p">(</span><span class="s1">&#39;&#39;&#39;</span>
+<span class="n">compute_shader_info</span><span class="o">.</span><span class="n">image</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">'RGBA32F'</span><span class="p">,</span> <span class="s2">"FLOAT_2D"</span><span class="p">,</span> <span class="s2">"img_output"</span><span class="p">,</span> <span class="n">qualifiers</span><span class="o">=</span><span class="p">{</span><span class="s2">"WRITE"</span><span class="p">})</span>
+<span class="n">compute_shader_info</span><span class="o">.</span><span class="n">compute_source</span><span class="p">(</span><span class="s1">'''</span>
 <span class="s1">void main()</span>
 <span class="s1">{</span>
 <span class="s1">  vec4 pixel = vec4(</span>
@@ -850,68 +847,68 @@ based on current time.</p>
 <span class="s1">    1.0</span>
 <span class="s1">  );</span>
 <span class="s1">  imageStore(img_output, ivec2(gl_GlobalInvocationID.xy), pixel);</span>
-<span class="s1">}&#39;&#39;&#39;</span><span class="p">)</span>
-<span class="n">compute_shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">&#39;FLOAT&#39;</span><span class="p">,</span> <span class="s2">&quot;time&quot;</span><span class="p">)</span>
+<span class="s1">}'''</span><span class="p">)</span>
+<span class="n">compute_shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">'FLOAT'</span><span class="p">,</span> <span class="s2">"time"</span><span class="p">)</span>
 <span class="n">compute_shader_info</span><span class="o">.</span><span class="n">local_group_size</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="n">compute_shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">create_from_info</span><span class="p">(</span><span class="n">compute_shader_info</span><span class="p">)</span>
 
 <span class="c1"># Create the shader to draw the texture.</span>
-<span class="n">vert_out</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUStageInterfaceInfo</span><span class="p">(</span><span class="s2">&quot;my_interface&quot;</span><span class="p">)</span>
-<span class="n">vert_out</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="s1">&#39;VEC2&#39;</span><span class="p">,</span> <span class="s2">&quot;uvInterp&quot;</span><span class="p">)</span>
+<span class="n">vert_out</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUStageInterfaceInfo</span><span class="p">(</span><span class="s2">"my_interface"</span><span class="p">)</span>
+<span class="n">vert_out</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="s1">'VEC2'</span><span class="p">,</span> <span class="s2">"uvInterp"</span><span class="p">)</span>
 <span class="n">shader_info</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">GPUShaderCreateInfo</span><span class="p">()</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">&#39;MAT4&#39;</span><span class="p">,</span> <span class="s2">&quot;viewProjectionMatrix&quot;</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">&#39;MAT4&#39;</span><span class="p">,</span> <span class="s2">&quot;modelMatrix&quot;</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">sampler</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;FLOAT_2D&#39;</span><span class="p">,</span> <span class="s2">&quot;img_input&quot;</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;VEC2&#39;</span><span class="p">,</span> <span class="s2">&quot;position&quot;</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;VEC2&#39;</span><span class="p">,</span> <span class="s2">&quot;uv&quot;</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">'MAT4'</span><span class="p">,</span> <span class="s2">"viewProjectionMatrix"</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">push_constant</span><span class="p">(</span><span class="s1">'MAT4'</span><span class="p">,</span> <span class="s2">"modelMatrix"</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">sampler</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">'FLOAT_2D'</span><span class="p">,</span> <span class="s2">"img_input"</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">'VEC2'</span><span class="p">,</span> <span class="s2">"position"</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_in</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'VEC2'</span><span class="p">,</span> <span class="s2">"uv"</span><span class="p">)</span>
 <span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_out</span><span class="p">(</span><span class="n">vert_out</span><span class="p">)</span>
-<span class="n">shader_info</span><span class="o">.</span><span class="n">fragment_out</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;VEC4&#39;</span><span class="p">,</span> <span class="s2">&quot;FragColor&quot;</span><span class="p">)</span>
+<span class="n">shader_info</span><span class="o">.</span><span class="n">fragment_out</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">'VEC4'</span><span class="p">,</span> <span class="s2">"FragColor"</span><span class="p">)</span>
 
 <span class="n">shader_info</span><span class="o">.</span><span class="n">vertex_source</span><span class="p">(</span>
-    <span class="s2">&quot;void main()&quot;</span>
-    <span class="s2">&quot;{&quot;</span>
-    <span class="s2">&quot;  uvInterp = uv;&quot;</span>
-    <span class="s2">&quot;  gl_Position = viewProjectionMatrix * modelMatrix * vec4(position, 0.0, 1.0);&quot;</span>
-    <span class="s2">&quot;}&quot;</span>
+    <span class="s2">"void main()"</span>
+    <span class="s2">"{"</span>
+    <span class="s2">"  uvInterp = uv;"</span>
+    <span class="s2">"  gl_Position = viewProjectionMatrix * modelMatrix * vec4(position, 0.0, 1.0);"</span>
+    <span class="s2">"}"</span>
 <span class="p">)</span>
 
 <span class="n">shader_info</span><span class="o">.</span><span class="n">fragment_source</span><span class="p">(</span>
-    <span class="s2">&quot;void main()&quot;</span>
-    <span class="s2">&quot;{&quot;</span>
-    <span class="s2">&quot;  FragColor = texture(img_input, uvInterp);&quot;</span>
-    <span class="s2">&quot;}&quot;</span>
+    <span class="s2">"void main()"</span>
+    <span class="s2">"{"</span>
+    <span class="s2">"  FragColor = texture(img_input, uvInterp);"</span>
+    <span class="s2">"}"</span>
 <span class="p">)</span>
 
 <span class="n">shader</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">create_from_info</span><span class="p">(</span><span class="n">shader_info</span><span class="p">)</span>
 
 <span class="n">batch</span> <span class="o">=</span> <span class="n">batch_for_shader</span><span class="p">(</span>
-    <span class="n">shader</span><span class="p">,</span> <span class="s1">&#39;TRI_STRIP&#39;</span><span class="p">,</span>
+    <span class="n">shader</span><span class="p">,</span> <span class="s1">'TRI_STRIP'</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
-        <span class="s2">&quot;uv&quot;</span><span class="p">:</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+        <span class="s2">"position"</span><span class="p">:</span> <span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+        <span class="s2">"uv"</span><span class="p">:</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
     <span class="p">},</span>
 <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">():</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;modelMatrix&quot;</span><span class="p">,</span> <span class="n">Matrix</span><span class="o">.</span><span class="n">Translation</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="o">@</span> <span class="n">Matrix</span><span class="o">.</span><span class="n">Scale</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;viewProjectionMatrix&quot;</span><span class="p">,</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">region_data</span><span class="o">.</span><span class="n">perspective_matrix</span><span class="p">)</span>
-    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_sampler</span><span class="p">(</span><span class="s2">&quot;img_input&quot;</span><span class="p">,</span> <span class="n">texture</span><span class="p">)</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"modelMatrix"</span><span class="p">,</span> <span class="n">Matrix</span><span class="o">.</span><span class="n">Translation</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="o">@</span> <span class="n">Matrix</span><span class="o">.</span><span class="n">Scale</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"viewProjectionMatrix"</span><span class="p">,</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">region_data</span><span class="o">.</span><span class="n">perspective_matrix</span><span class="p">)</span>
+    <span class="n">shader</span><span class="o">.</span><span class="n">uniform_sampler</span><span class="p">(</span><span class="s2">"img_input"</span><span class="p">,</span> <span class="n">texture</span><span class="p">)</span>
     <span class="n">batch</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">shader</span><span class="p">)</span>
-    <span class="n">compute_shader</span><span class="o">.</span><span class="n">image</span><span class="p">(</span><span class="s1">&#39;img_output&#39;</span><span class="p">,</span> <span class="n">texture</span><span class="p">)</span>
-    <span class="n">compute_shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span><span class="p">)</span>
+    <span class="n">compute_shader</span><span class="o">.</span><span class="n">image</span><span class="p">(</span><span class="s1">'img_output'</span><span class="p">,</span> <span class="n">texture</span><span class="p">)</span>
+    <span class="n">compute_shader</span><span class="o">.</span><span class="n">uniform_float</span><span class="p">(</span><span class="s2">"time"</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span><span class="p">)</span>
     <span class="n">gpu</span><span class="o">.</span><span class="n">compute</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span><span class="n">compute_shader</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">drawTimer</span><span class="p">():</span>
     <span class="k">for</span> <span class="n">area</span> <span class="ow">in</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">screen</span><span class="o">.</span><span class="n">areas</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">area</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s1">&#39;VIEW_3D&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">area</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s1">'VIEW_3D'</span><span class="p">:</span>
             <span class="n">area</span><span class="o">.</span><span class="n">tag_redraw</span><span class="p">()</span>
     <span class="k">return</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">60.0</span>
 
 
 <span class="n">bpy</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">timers</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">drawTimer</span><span class="p">)</span>
-<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">&#39;WINDOW&#39;</span><span class="p">,</span> <span class="s1">&#39;POST_VIEW&#39;</span><span class="p">)</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">SpaceView3D</span><span class="o">.</span><span class="n">draw_handler_add</span><span class="p">(</span><span class="n">draw</span><span class="p">,</span> <span class="p">(),</span> <span class="s1">'WINDOW'</span><span class="p">,</span> <span class="s1">'POST_VIEW'</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="py function">
@@ -1058,7 +1055,7 @@ If the initialization fails, a SystemError will be raised.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -1077,7 +1074,7 @@ If the initialization fails, a SystemError will be raised.</p>
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60gpu.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Fgpu.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60gpu.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Fgpu.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

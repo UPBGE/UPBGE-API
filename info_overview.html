@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/info_overview.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -129,7 +129,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -163,7 +163,7 @@ be imported into a script and give access to Blender’s data, classes, and func
 Scripts that deal with Blender data will need to import the modules to work.</p>
 <p>Here is a simple example which moves a vertex attached to an object named “Cube”:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">bpy</span>
-<span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="s2">&quot;Cube&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">co</span><span class="o">.</span><span class="n">x</span> <span class="o">+=</span> <span class="mf">1.0</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="s2">"Cube"</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">co</span><span class="o">.</span><span class="n">x</span> <span class="o">+=</span> <span class="mf">1.0</span>
 </pre></div>
 </div>
 <p>This modifies Blender’s internal data directly.
@@ -178,7 +178,7 @@ Typical usage for scripts include: user interface, import/export,
 scene manipulation, automation, defining your own tool set and customization.</p>
 <p>On startup Blender scans the <code class="docutils literal notranslate"><span class="pre">scripts/startup/</span></code> directory for Python modules and imports them.
 The exact location of this directory depends on your installation.
-See the <a class="reference external" href="https://docs.blender.org/manual/en/dev/advanced/blender_directory_layout.html#blender-directory-layout" title="(in Blender 5.3 Manual v5.3)"><span class="xref std std-ref">directory layout docs</span></a>.</p>
+See the <a class="reference external" href="https://docs.blender.org/manual/en/dev/advanced/blender_directory_layout.html#blender-directory-layout" title="(in Blender 5.4 Manual v5.4)"><span class="xref std std-ref">directory layout docs</span></a>.</p>
 </section>
 <section id="script-loading">
 <h2>Script Loading<a class="headerlink" href="#script-loading" title="Link to this heading"></a></h2>
@@ -216,7 +216,7 @@ if enabled from the user preferences. Add-ons are typically distributed as exten
 <p>The only difference between add-on extensions and built-in Python modules is that add-ons must include a
 <code class="docutils literal notranslate"><span class="pre">blender_manifest.toml</span></code> which Blender uses to read metadata such as name, author, tags and project link.
 The User Preferences add-on listing uses this to display information about each add-on.
-See <a class="reference external" href="https://docs.blender.org/manual/en/dev/advanced/extensions/index.html#extensions-index" title="(in Blender 5.3 Manual v5.3)"><span class="xref std std-ref">Creating Extensions</span></a> for details.</p>
+See <a class="reference external" href="https://docs.blender.org/manual/en/dev/advanced/extensions/index.html#extensions-index" title="(in Blender 5.4 Manual v5.4)"><span class="xref std std-ref">Creating Extensions</span></a> for details.</p>
 </section>
 </section>
 <section id="integration-through-classes">
@@ -240,12 +240,12 @@ specified by the parent class which are predefined to interface with Blender.</p
 <p>For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">bpy</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">SimpleOperator</span><span class="p">(</span><span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Operator</span><span class="p">):</span>
-    <span class="n">bl_idname</span> <span class="o">=</span> <span class="s2">&quot;object.simple_operator&quot;</span>
-    <span class="n">bl_label</span> <span class="o">=</span> <span class="s2">&quot;Tool Name&quot;</span>
+    <span class="n">bl_idname</span> <span class="o">=</span> <span class="s2">"object.simple_operator"</span>
+    <span class="n">bl_label</span> <span class="o">=</span> <span class="s2">"Tool Name"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello World&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;FINISHED&#39;</span><span class="p">}</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello World"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">'FINISHED'</span><span class="p">}</span>
 
 <span class="n">bpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">register_class</span><span class="p">(</span><span class="n">SimpleOperator</span><span class="p">)</span>
 </pre></div>
@@ -264,12 +264,12 @@ the registration checks will use attributes and functions defined in parent clas
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">bpy</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">BaseOperator</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello World BaseClass&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;FINISHED&#39;</span><span class="p">}</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello World BaseClass"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">'FINISHED'</span><span class="p">}</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SimpleOperator</span><span class="p">(</span><span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Operator</span><span class="p">,</span> <span class="n">BaseOperator</span><span class="p">):</span>
-    <span class="n">bl_idname</span> <span class="o">=</span> <span class="s2">&quot;object.simple_operator&quot;</span>
-    <span class="n">bl_label</span> <span class="o">=</span> <span class="s2">&quot;Tool Name&quot;</span>
+    <span class="n">bl_idname</span> <span class="o">=</span> <span class="s2">"object.simple_operator"</span>
+    <span class="n">bl_label</span> <span class="o">=</span> <span class="s2">"Tool Name"</span>
 
 <span class="n">bpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">register_class</span><span class="p">(</span><span class="n">SimpleOperator</span><span class="p">)</span>
 </pre></div>
@@ -379,7 +379,7 @@ These are the <em>only</em> functions that Blender calls from your code, which i
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">bpy</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SimpleOperator</span><span class="p">(</span><span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Operator</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; See example above &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">""" See example above """</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">():</span>
     <span class="n">bpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">register_class</span><span class="p">(</span><span class="n">SimpleOperator</span><span class="p">)</span>
@@ -387,7 +387,7 @@ These are the <em>only</em> functions that Blender calls from your code, which i
 <span class="k">def</span><span class="w"> </span><span class="nf">unregister</span><span class="p">():</span>
     <span class="n">bpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">unregister_class</span><span class="p">(</span><span class="n">SimpleOperator</span><span class="p">)</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">register</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -400,7 +400,7 @@ meaning there would be no distinction between importing a module or loading its 
 This becomes problematic when a script imports classes from another module
 making it difficult to manage which classes are being loaded and when.</p>
 <p>The last two lines are only for testing:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">register</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -451,7 +451,7 @@ you can’t avoid having to deal with the order of registration/unregistration.<
     <span class="k">del</span> <span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Material</span><span class="o">.</span><span class="n">my_custom_props</span>
     <span class="n">bpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">unregister_class</span><span class="p">(</span><span class="n">MyMaterialProps</span><span class="p">)</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">register</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -480,7 +480,7 @@ you can’t avoid having to deal with the order of registration/unregistration.<
     <span class="n">bpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">unregister_class</span><span class="p">(</span><span class="n">MyMaterialGroupProps</span><span class="p">)</span>
     <span class="n">bpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">unregister_class</span><span class="p">(</span><span class="n">MyMaterialSubProps</span><span class="p">)</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">register</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -518,16 +518,16 @@ it may be useful to modify types as the script runs.</p>
 <p>In some cases the specifier for data may not be in Blender, for example an external render engine’s shader definitions,
 and it may be useful to define them as types and remove them on the fly.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
-    <span class="n">idname</span> <span class="o">=</span> <span class="s2">&quot;object.operator_</span><span class="si">{:d}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">idname</span> <span class="o">=</span> <span class="s2">"object.operator_</span><span class="si">{:d}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">func</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello World&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bl_idname</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;FINISHED&#39;</span><span class="p">}</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello World"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bl_idname</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">'FINISHED'</span><span class="p">}</span>
 
     <span class="n">op_class</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span>
-        <span class="s2">&quot;DynOp</span><span class="si">{:d}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">),</span>
+        <span class="s2">"DynOp</span><span class="si">{:d}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">),</span>
         <span class="p">(</span><span class="n">bpy</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Operator</span><span class="p">,</span> <span class="p">),</span>
-        <span class="p">{</span><span class="s2">&quot;bl_idname&quot;</span><span class="p">:</span> <span class="n">idname</span><span class="p">,</span> <span class="s2">&quot;bl_label&quot;</span><span class="p">:</span> <span class="s2">&quot;Test&quot;</span><span class="p">,</span> <span class="s2">&quot;execute&quot;</span><span class="p">:</span> <span class="n">func</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"bl_idname"</span><span class="p">:</span> <span class="n">idname</span><span class="p">,</span> <span class="s2">"bl_label"</span><span class="p">:</span> <span class="s2">"Test"</span><span class="p">,</span> <span class="s2">"execute"</span><span class="p">:</span> <span class="n">func</span><span class="p">},</span>
     <span class="p">)</span>
     <span class="n">bpy</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">register_class</span><span class="p">(</span><span class="n">op_class</span><span class="p">)</span>
 </pre></div>
@@ -540,12 +540,12 @@ This is an alternative syntax for class creation in Python, better suited to con
 <p>To call the operators from the previous example:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">operator_1</span><span class="p">()</span>
 <span class="go">Hello World OBJECT_OT_operator_1</span>
-<span class="go">{&#39;FINISHED&#39;}</span>
+<span class="go">{'FINISHED'}</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">operator_2</span><span class="p">()</span>
 <span class="go">Hello World OBJECT_OT_operator_2</span>
-<span class="go">{&#39;FINISHED&#39;}</span>
+<span class="go">{'FINISHED'}</span>
 </pre></div>
 </div>
 </section>
@@ -565,7 +565,7 @@ This is an alternative syntax for class creation in Python, better suited to con
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -584,7 +584,7 @@ This is an alternative syntax for class creation in Python, better suited to con
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60info_overview.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Finfo_overview.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60info_overview.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Finfo_overview.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

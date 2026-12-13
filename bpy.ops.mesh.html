@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/bpy.ops.mesh.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -89,7 +89,9 @@
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.constraint.html">Constraint Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.curve.html">Curve Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.curves.html">Curves Operators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.ops.cycles.html">Cycles Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.dpaint.html">Dpaint Operators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.ops.dynamic_override.html">Dynamic Override Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.ed.html">Ed Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.export_anim.html">Export Anim Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.export_scene.html">Export Scene Operators</a></li>
@@ -126,6 +128,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.colors_reverse"><code class="docutils literal notranslate"><span class="pre">colors_reverse()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.colors_rotate"><code class="docutils literal notranslate"><span class="pre">colors_rotate()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.convex_hull"><code class="docutils literal notranslate"><span class="pre">convex_hull()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.curve_edge_loops_between_selected"><code class="docutils literal notranslate"><span class="pre">curve_edge_loops_between_selected()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.customdata_custom_splitnormals_add"><code class="docutils literal notranslate"><span class="pre">customdata_custom_splitnormals_add()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.customdata_custom_splitnormals_clear"><code class="docutils literal notranslate"><span class="pre">customdata_custom_splitnormals_clear()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.customdata_face_sets_clear"><code class="docutils literal notranslate"><span class="pre">customdata_face_sets_clear()</span></code></a></li>
@@ -172,6 +175,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.fill"><code class="docutils literal notranslate"><span class="pre">fill()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.fill_grid"><code class="docutils literal notranslate"><span class="pre">fill_grid()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.fill_holes"><code class="docutils literal notranslate"><span class="pre">fill_holes()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.fit_edge_loops_to_annotation"><code class="docutils literal notranslate"><span class="pre">fit_edge_loops_to_annotation()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.flatten"><code class="docutils literal notranslate"><span class="pre">flatten()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.flip_normals"><code class="docutils literal notranslate"><span class="pre">flip_normals()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.flip_quad_tessellation"><code class="docutils literal notranslate"><span class="pre">flip_quad_tessellation()</span></code></a></li>
@@ -221,6 +225,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.primitive_ico_sphere_add"><code class="docutils literal notranslate"><span class="pre">primitive_ico_sphere_add()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.primitive_monkey_add"><code class="docutils literal notranslate"><span class="pre">primitive_monkey_add()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.primitive_plane_add"><code class="docutils literal notranslate"><span class="pre">primitive_plane_add()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.primitive_quad_sphere_add"><code class="docutils literal notranslate"><span class="pre">primitive_quad_sphere_add()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.primitive_torus_add"><code class="docutils literal notranslate"><span class="pre">primitive_torus_add()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.primitive_uv_sphere_add"><code class="docutils literal notranslate"><span class="pre">primitive_uv_sphere_add()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.mesh.quads_convert_to_tris"><code class="docutils literal notranslate"><span class="pre">quads_convert_to_tris()</span></code></a></li>
@@ -371,7 +376,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -642,7 +647,7 @@ Cutoff – A cutoff at each profile’s end before the intersection.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.mesh.circularize">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.mesh.</span></span><span class="sig-name descname"><span class="pre">circularize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fit_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'LEAST_SQUARE'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_custom_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">custom_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regular</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flatten</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(False,</span> <span class="pre">False,</span> <span class="pre">False)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.mesh.circularize" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.mesh.</span></span><span class="sig-name descname"><span class="pre">circularize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fit_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'LEAST_SQUARE'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_custom_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">custom_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regular</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inner_strength</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inner_falloff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flatten</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(False,</span> <span class="pre">False,</span> <span class="pre">False)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.mesh.circularize" title="Link to this definition"></a></dt>
 <dd><p>Shape selected geometry into a circle</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -660,6 +665,8 @@ Interior Fit – Only move vertices towards the center.</p></li>
 <li><p><strong>use_custom_radius</strong> (<em>bool</em>) – Use Custom Radius, Enable custom radius (optional)</p></li>
 <li><p><strong>custom_radius</strong> (<em>float</em>) – Radius, Radius of the circle (in [0, inf], optional)</p></li>
 <li><p><strong>regular</strong> (<em>bool</em>) – Space Evenly, Distribute vertices at constant distances along the circle, otherwise preserves original spacing (optional)</p></li>
+<li><p><strong>inner_strength</strong> (<em>float</em>) – Inner Strength, Circularization factor for inner edge loops (in [0, 1], optional)</p></li>
+<li><p><strong>inner_falloff</strong> (<em>float</em>) – Inner Falloff, Falloff curve for inner edge loops based on distance to the center (in [0, 1], optional)</p></li>
 <li><p><strong>flatten</strong> (<em>float</em>) – Flatten, Flatten the circle, instead of projecting it on the mesh (in [0, 1], optional)</p></li>
 <li><p><strong>lock</strong> (<em>Sequence</em><em>[</em><em>bool</em><em>]</em>) – Lock, Lock editing of the axis (array of 3 items, optional)</p></li>
 </ul>
@@ -724,6 +731,46 @@ Interior Fit – Only move vertices towards the center.</p></li>
 <li><p><strong>sharp</strong> (<em>bool</em>) – Compare Sharp, (optional)</p></li>
 <li><p><strong>materials</strong> (<em>bool</em>) – Compare Materials, (optional)</p></li>
 <li><p><strong>deselect_joined</strong> (<em>bool</em>) – Deselect Joined, Only select remaining triangles that were not merged (optional)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.mesh.curve_edge_loops_between_selected">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.mesh.</span></span><span class="sig-name descname"><span class="pre">curve_edge_loops_between_selected</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clamp_elevation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'NONE'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extend_loop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regular</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(False,</span> <span class="pre">False,</span> <span class="pre">False)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interpolation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'CUBIC'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.mesh.curve_edge_loops_between_selected" title="Link to this definition"></a></dt>
+<dd><p>Fits the unselected edge loops to a curve defined by the selected vertices</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>factor</strong> (<em>float</em>) – Factor, Curving factor (in [0, 1], optional)</p></li>
+<li><p><strong>clamp_elevation</strong> (<em>Literal</em><em>[</em><em>'NONE'</em><em>, </em><em>'RAISE'</em><em>, </em><em>'LOWER'</em><em>]</em>) – <p>Clamp Elevation, Restrictions on how the vertices can be moved (wire edges are not supported) (optional)</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">NONE</span></code>
+None – No restrictions on vertex movement.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RAISE</span></code>
+Only Raise – Only allow extrusions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LOWER</span></code>
+Only Lower – Only allow indentation.</p></li>
+</ul>
+</p></li>
+<li><p><strong>extend_loop</strong> (<em>bool</em>) – Extend Loop, Extends the tool to work beyond the boundaries of the selected vertices (optional)</p></li>
+<li><p><strong>regular</strong> (<em>bool</em>) – Space Evenly, Distribute vertices at constant distances along the curve (optional)</p></li>
+<li><p><strong>lock</strong> (<em>Sequence</em><em>[</em><em>bool</em><em>]</em>) – Lock, Lock editing of the axis (array of 3 items, optional)</p></li>
+<li><p><strong>interpolation</strong> (<em>Literal</em><em>[</em><em>'CUBIC'</em><em>, </em><em>'LINEAR'</em><em>]</em>) – <p>Interpolation, Algorithm used for interpolation (optional)</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">CUBIC</span></code>
+Cubic – Natural cubic spline, smooth results.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LINEAR</span></code>
+Linear – Simple and fast linear algorithm.</p></li>
+</ul>
+</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1143,12 +1190,13 @@ Faces &amp; Edges by Vertices – Split faces and edges connected to selected ve
 
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.mesh.edgering_select">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.mesh.</span></span><span class="sig-name descname"><span class="pre">edgering_select</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">delimit_edge_ring</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{'NGONS'}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deselect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">toggle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">object_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edge_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vert_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">face_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.mesh.edgering_select" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.mesh.</span></span><span class="sig-name descname"><span class="pre">edgering_select</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">delimit_edge_ring</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{'NGONS'}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delimit_face_loop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">set()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deselect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">toggle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">object_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edge_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vert_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">face_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.mesh.edgering_select" title="Link to this definition"></a></dt>
 <dd><p>Select an edge ring</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>delimit_edge_ring</strong> (set[Literal[<a class="reference internal" href="bpy_types_enum_items/mesh_walk_delimit_edge_ring_items.html#rna-enum-mesh-walk-delimit-edge-ring-items"><span class="std std-ref">Mesh Walk Delimit Edge Ring Items</span></a>]]) – Edge Ring Delimit, Delimit edge ring selection (optional)</p></li>
+<li><p><strong>delimit_face_loop</strong> (set[Literal[<a class="reference internal" href="bpy_types_enum_items/mesh_walk_delimit_face_loop_items.html#rna-enum-mesh-walk-delimit-face-loop-items"><span class="std std-ref">Mesh Walk Delimit Face Loop Items</span></a>]]) – Face Loop Delimit, Delimit face loop selection (optional)</p></li>
 <li><p><strong>extend</strong> (<em>bool</em>) – Extend Select, Extend the selection (optional)</p></li>
 <li><p><strong>deselect</strong> (<em>bool</em>) – Deselect, Remove from the selection (optional)</p></li>
 <li><p><strong>toggle</strong> (<em>bool</em>) – Toggle Select, Toggle the selection (optional)</p></li>
@@ -1565,6 +1613,37 @@ Faces &amp; Edges by Vertices – Split faces and edges connected to selected ve
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>sides</strong> (<em>int</em>) – Sides, Number of sides in hole required to fill (zero fills all holes) (in [0, 1000], optional)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.mesh.fit_edge_loops_to_annotation">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.mesh.</span></span><span class="sig-name descname"><span class="pre">fit_edge_loops_to_annotation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delete_strokes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'SPREAD'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(False,</span> <span class="pre">False,</span> <span class="pre">False)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.mesh.fit_edge_loops_to_annotation" title="Link to this definition"></a></dt>
+<dd><p>Stretch selected vertices to active stroke</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>factor</strong> (<em>float</em>) – Factor, Annotation factor (in [0, 1], optional)</p></li>
+<li><p><strong>delete_strokes</strong> (<em>bool</em>) – Delete Strokes, Remove strokes if they have been used (optional)</p></li>
+<li><p><strong>method</strong> (<em>Literal</em><em>[</em><em>'SPREAD'</em><em>, </em><em>'SPREAD_EVENLY'</em><em>, </em><em>'PROJECT'</em><em>]</em>) – <p>Method, Method of distributing the vertices over the stroke (optional)</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">SPREAD</span></code>
+Spread – Distribute vertices along the full stroke, retaining relative distances between the vertices.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SPREAD_EVENLY</span></code>
+Spread Evenly – Distribute vertices at regular distances along the full stroke .</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PROJECT</span></code>
+Project – Project vertices onto the stroke using vertex normals and connected edges. Requires more exact annotation placement, otherwise it may do nothing.</p></li>
+</ul>
+</p></li>
+<li><p><strong>lock</strong> (<em>Sequence</em><em>[</em><em>bool</em><em>]</em>) – Lock, Lock editing of the axis (array of 3 items, optional)</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Result of the operator call.</p>
@@ -2796,6 +2875,49 @@ View – Align the new object to the view.</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.mesh.primitive_quad_sphere_add">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.mesh.</span></span><span class="sig-name descname"><span class="pre">primitive_quad_sphere_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">segments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'EVEN_AREA'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_uvs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enter_editmode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">align</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'WORLD'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.mesh.primitive_quad_sphere_add" title="Link to this definition"></a></dt>
+<dd><p>Construct a spherical mesh from a subdivided cube, consisting entirely of four-sided faces</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>segments</strong> (<em>int</em>) – Segments, (in [1, 500], optional)</p></li>
+<li><p><strong>method</strong> (<em>Literal</em><em>[</em><em>'EVEN_AREA'</em><em>, </em><em>'EVEN_ANGLE'</em><em>]</em>) – <p>Method, Mapping from the cube onto the sphere (optional)</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">EVEN_AREA</span></code>
+Even Area – Distribute the area evenly between faces.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EVEN_ANGLE</span></code>
+Even Angle – Distribute vertices at an even angle, spacing each axis as an exact circle.</p></li>
+</ul>
+</p></li>
+<li><p><strong>radius</strong> (<em>float</em>) – Radius, (in [0, inf], optional)</p></li>
+<li><p><strong>calc_uvs</strong> (<em>bool</em>) – Generate UVs, Generate a default UV map (optional)</p></li>
+<li><p><strong>enter_editmode</strong> (<em>bool</em>) – Enter Edit Mode, Enter edit mode when adding this object (optional)</p></li>
+<li><p><strong>align</strong> (<em>Literal</em><em>[</em><em>'WORLD'</em><em>, </em><em>'VIEW'</em><em>, </em><em>'CURSOR'</em><em>]</em>) – <p>Align, The alignment of the new object (optional)</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">WORLD</span></code>
+World – Align the new object to the world.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VIEW</span></code>
+View – Align the new object to the view.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CURSOR</span></code>
+3D Cursor – Use the 3D cursor orientation for the new object.</p></li>
+</ul>
+</p></li>
+<li><p><strong>location</strong> (<a class="reference internal" href="mathutils.html#mathutils.Vector" title="mathutils.Vector"><code class="xref py py-class docutils literal notranslate"><span class="pre">mathutils.Vector</span></code></a> | Sequence[float]) – Location, Location for the newly added object (array of 3 items, in [-inf, inf], optional)</p></li>
+<li><p><strong>rotation</strong> (<a class="reference internal" href="mathutils.html#mathutils.Euler" title="mathutils.Euler"><code class="xref py py-class docutils literal notranslate"><span class="pre">mathutils.Euler</span></code></a> | Sequence[float]) – Rotation, Rotation for the newly added object (array of 3 items, in [-inf, inf], optional)</p></li>
+<li><p><strong>scale</strong> (<a class="reference internal" href="mathutils.html#mathutils.Vector" title="mathutils.Vector"><code class="xref py py-class docutils literal notranslate"><span class="pre">mathutils.Vector</span></code></a> | Sequence[float]) – Scale, Scale for the newly added object (array of 3 items, in [-inf, inf], optional)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.mesh.primitive_torus_add">
 <span class="sig-prename descclassname"><span class="pre">bpy.ops.mesh.</span></span><span class="sig-name descname"><span class="pre">primitive_torus_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">align</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'WORLD'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">major_segments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">48</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minor_segments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'MAJOR_MINOR'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">major_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minor_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abso_major_rad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abso_minor_rad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.75</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generate_uvs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.mesh.primitive_torus_add" title="Link to this definition"></a></dt>
 <dd><p>Construct a torus mesh</p>
@@ -2996,20 +3118,14 @@ Linear – Relax edge loops using linear interpolation.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.mesh.rip">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.mesh.</span></span><span class="sig-name descname"><span class="pre">rip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mirror</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_proportional_edit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">proportional_edit_falloff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'SMOOTH'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">proportional_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_proportional_connected</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_proportional_projected</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release_confirm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_accurate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_fill</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.mesh.rip" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.mesh.</span></span><span class="sig-name descname"><span class="pre">rip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_fill</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ray_start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ray_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.mesh.rip" title="Link to this definition"></a></dt>
 <dd><p>Disconnect vertices or edges from connected geometry</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>mirror</strong> (<em>bool</em>) – Mirror Editing, (optional)</p></li>
-<li><p><strong>use_proportional_edit</strong> (<em>bool</em>) – Proportional Editing, (optional)</p></li>
-<li><p><strong>proportional_edit_falloff</strong> (Literal[<a class="reference internal" href="bpy_types_enum_items/proportional_falloff_items.html#rna-enum-proportional-falloff-items"><span class="std std-ref">Proportional Falloff Items</span></a>]) – Proportional Falloff, Falloff type for proportional editing mode (optional)</p></li>
-<li><p><strong>proportional_size</strong> (<em>float</em>) – Proportional Size, (in [1e-06, inf], optional)</p></li>
-<li><p><strong>use_proportional_connected</strong> (<em>bool</em>) – Connected, (optional)</p></li>
-<li><p><strong>use_proportional_projected</strong> (<em>bool</em>) – Projected (2D), (optional)</p></li>
-<li><p><strong>release_confirm</strong> (<em>bool</em>) – Confirm on Release, Always confirm operation when releasing button (optional)</p></li>
-<li><p><strong>use_accurate</strong> (<em>bool</em>) – Accurate, Use accurate transformation (optional)</p></li>
 <li><p><strong>use_fill</strong> (<em>bool</em>) – Fill, Fill the ripped region (optional)</p></li>
+<li><p><strong>ray_start</strong> (<a class="reference internal" href="mathutils.html#mathutils.Vector" title="mathutils.Vector"><code class="xref py py-class docutils literal notranslate"><span class="pre">mathutils.Vector</span></code></a> | Sequence[float]) – Ray Origin, Ray start position in 3D space at invoke time (array of 3 items, in [-inf, inf], optional)</p></li>
+<li><p><strong>ray_dir</strong> (<a class="reference internal" href="mathutils.html#mathutils.Vector" title="mathutils.Vector"><code class="xref py py-class docutils literal notranslate"><span class="pre">mathutils.Vector</span></code></a> | Sequence[float]) – Ray Direction, Ray direction in 3D space at invoke time (array of 3 items, in [-inf, inf], optional)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -4194,7 +4310,7 @@ Linear – Vertices are projected on existing edges.</p></li>
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -4213,7 +4329,7 @@ Linear – Vertices are projected on existing edges.</p></li>
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bpy.ops.mesh.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Fbpy.ops.mesh.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bpy.ops.mesh.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Fbpy.ops.mesh.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

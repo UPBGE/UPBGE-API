@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/gpu.texture.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -102,7 +102,9 @@
 <li class="toctree-l2"><a class="reference internal" href="gpu.shader.html">GPU Shader Utilities (gpu.shader)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gpu.state.html">GPU State Utilities (gpu.state)</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">GPU Texture Utilities (gpu.texture)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gpu.texture.from_external_memory"><code class="docutils literal notranslate"><span class="pre">from_external_memory()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gpu.texture.from_image"><code class="docutils literal notranslate"><span class="pre">from_image()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gpu.texture.is_image_overridden"><code class="docutils literal notranslate"><span class="pre">is_image_overridden()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gpu.texture.set_image_texture"><code class="docutils literal notranslate"><span class="pre">set_image_texture()</span></code></a></li>
 </ul>
 </li>
@@ -130,7 +132,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -152,6 +154,36 @@
 <span id="gpu-texture-utilities-gpu-texture"></span><h1>GPU Texture Utilities (gpu.texture)<a class="headerlink" href="#module-gpu.texture" title="Link to this heading"></a></h1>
 <p>This module provides utilities for textures.</p>
 <dl class="py function">
+<dt class="sig sig-object py" id="gpu.texture.from_external_memory">
+<span class="sig-prename descclassname"><span class="pre">gpu.texture.</span></span><span class="sig-name descname"><span class="pre">from_external_memory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">handle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">handle_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stride</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gpu.texture.from_external_memory" title="Link to this definition"></a></dt>
+<dd><p>Create a <a class="reference internal" href="gpu.types.html#gpu.types.GPUTexture" title="gpu.types.GPUTexture"><code class="xref py py-class docutils literal notranslate"><span class="pre">gpu.types.GPUTexture</span></code></a> from an externally-owned GPU memory handle.
+Zero-copy Vulkan external memory import. Requires the Vulkan backend and the matching
+device extension (VK_KHR_external_memory_fd on Linux,
+VK_KHR_external_memory_win32 on Windows).
+Returns <code class="docutils literal notranslate"><span class="pre">None</span></code> if the extension is unavailable or import fails.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>handle</strong> (<em>int</em>) – DMA-BUF fd (Linux) or Win32 HANDLE (Windows) cast to int.</p></li>
+<li><p><strong>handle_type</strong> (<em>str</em>) – External memory handle type string.
+<code class="docutils literal notranslate"><span class="pre">'DMA_BUF'</span></code>   – <code class="docutils literal notranslate"><span class="pre">VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT</span></code> (Linux).
+<code class="docutils literal notranslate"><span class="pre">'D3D11_KMT'</span></code> – <code class="docutils literal notranslate"><span class="pre">VK_EXTERNAL_MEMORY_HANDLE_TYPE_D3D11_TEXTURE_KMT_BIT</span></code> (Windows).</p></li>
+<li><p><strong>format</strong> (<em>Literal</em><em>[</em><em>'RGBA8UI'</em><em>, </em><em>'RGBA8I'</em><em>, </em><em>'RGBA8'</em><em>, </em><em>'RGBA32UI'</em><em>, </em><em>'RGBA32I'</em><em>, </em><em>'RGBA32F'</em><em>, </em><em>'RGBA16UI'</em><em>, </em><em>'RGBA16I'</em><em>, </em><em>'RGBA16F'</em><em>, </em><em>'RGBA16'</em><em>, </em><em>'RG8UI'</em><em>, </em><em>'RG8I'</em><em>, </em><em>'RG8'</em><em>, </em><em>'RG32UI'</em><em>, </em><em>'RG32I'</em><em>, </em><em>'RG32F'</em><em>, </em><em>'RG16UI'</em><em>, </em><em>'RG16I'</em><em>, </em><em>'RG16F'</em><em>, </em><em>'RG16'</em><em>, </em><em>'R8UI'</em><em>, </em><em>'R8I'</em><em>, </em><em>'R8'</em><em>, </em><em>'R32UI'</em><em>, </em><em>'R32I'</em><em>, </em><em>'R32F'</em><em>, </em><em>'R16UI'</em><em>, </em><em>'R16I'</em><em>, </em><em>'R16F'</em><em>, </em><em>'R16'</em><em>, </em><em>'R11F_G11F_B10F'</em><em>, </em><em>'DEPTH32F_STENCIL8'</em><em>, </em><em>'DEPTH24_STENCIL8'</em><em>, </em><em>'SRGB8_A8'</em><em>, </em><em>'RGB16F'</em><em>, </em><em>'SRGB8_A8_DXT1'</em><em>, </em><em>'SRGB8_A8_DXT3'</em><em>, </em><em>'SRGB8_A8_DXT5'</em><em>, </em><em>'RGBA8_DXT1'</em><em>, </em><em>'RGBA8_DXT3'</em><em>, </em><em>'RGBA8_DXT5'</em><em>, </em><em>'DEPTH_COMPONENT32F'</em><em>, </em><em>'DEPTH_COMPONENT24'</em><em>, </em><em>'DEPTH_COMPONENT16'</em><em>]</em>) – Internal GPU texture format string.</p></li>
+<li><p><strong>width</strong> (<em>int</em>) – Texture width in pixels.</p></li>
+<li><p><strong>height</strong> (<em>int</em>) – Texture height in pixels.</p></li>
+<li><p><strong>stride</strong> (<em>int</em>) – Row stride in bytes.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The imported texture, or None on failure.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="gpu.types.html#gpu.types.GPUTexture" title="gpu.types.GPUTexture"><code class="xref py py-class docutils literal notranslate"><span class="pre">gpu.types.GPUTexture</span></code></a> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="gpu.texture.from_image">
 <span class="sig-prename descclassname"><span class="pre">gpu.texture.</span></span><span class="sig-name descname"><span class="pre">from_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gpu.texture.from_image" title="Link to this definition"></a></dt>
 <dd><p>Get GPUTexture corresponding to an Image data-block. The GPUTexture memory is shared with Blender.
@@ -165,6 +197,23 @@ Note: Colors read from the texture will be in scene linear color space and have 
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="gpu.types.html#gpu.types.GPUTexture" title="gpu.types.GPUTexture"><code class="xref py py-class docutils literal notranslate"><span class="pre">gpu.types.GPUTexture</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gpu.texture.is_image_overridden">
+<span class="sig-prename descclassname"><span class="pre">gpu.texture.</span></span><span class="sig-name descname"><span class="pre">is_image_overridden</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gpu.texture.is_image_overridden" title="Link to this definition"></a></dt>
+<dd><p>Check if an image has an overridden GPU texture.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>image</strong> (<a class="reference internal" href="bpy.types.Image.html#bpy.types.Image" title="bpy.types.Image"><code class="xref py py-class docutils literal notranslate"><span class="pre">bpy.types.Image</span></code></a>) – The Image data-block.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the image has an overridden GPU texture, False otherwise.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
 </dd>
 </dl>
 </dd></dl>
@@ -206,7 +255,7 @@ and free it manually with <code class="xref py py-meth docutils literal notransl
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -225,7 +274,7 @@ and free it manually with <code class="xref py py-meth docutils literal notransl
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60gpu.texture.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Fgpu.texture.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60gpu.texture.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Fgpu.texture.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>

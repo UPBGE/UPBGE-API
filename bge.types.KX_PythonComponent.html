@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://upbge.org/docs/latest/api/bge.types.KX_PythonComponent.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ceca6c77"></script>
+      <script src="_static/documentation_options.js?v=2bd45bea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -38,7 +38,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            UPBGE 0.5x & Blender 5.3.0 Alpha Python API
+            UPBGE 0.5x & Blender 5.4.0 Alpha Python API
               <img src="_static/upbge_logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -107,13 +107,13 @@
 <li class="toctree-l3"><a class="reference internal" href="bge.types.KX_PolyProxy.html">KX_PolyProxy(SCA_IObject)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">KX_PythonComponent(EXP_Value)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#bge.types.KX_PythonComponent"><code class="docutils literal notranslate"><span class="pre">KX_PythonComponent</span></code></a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.object"><code class="docutils literal notranslate"><span class="pre">KX_PythonComponent.object</span></code></a></li>
-<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.args"><code class="docutils literal notranslate"><span class="pre">KX_PythonComponent.args</span></code></a></li>
-<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.logger"><code class="docutils literal notranslate"><span class="pre">KX_PythonComponent.logger</span></code></a></li>
-<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.loggerName"><code class="docutils literal notranslate"><span class="pre">KX_PythonComponent.loggerName</span></code></a></li>
-<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.start"><code class="docutils literal notranslate"><span class="pre">KX_PythonComponent.start()</span></code></a></li>
-<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.update"><code class="docutils literal notranslate"><span class="pre">KX_PythonComponent.update()</span></code></a></li>
-<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.dispose"><code class="docutils literal notranslate"><span class="pre">KX_PythonComponent.dispose()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.object"><code class="docutils literal notranslate"><span class="pre">object</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.args"><code class="docutils literal notranslate"><span class="pre">args</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.loggerName"><code class="docutils literal notranslate"><span class="pre">loggerName</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.start"><code class="docutils literal notranslate"><span class="pre">start()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.update"><code class="docutils literal notranslate"><span class="pre">update()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bge.types.KX_PythonComponent.dispose"><code class="docutils literal notranslate"><span class="pre">dispose()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -210,7 +210,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">UPBGE 0.5x & Blender 5.3.0 Alpha Python API</a>
+          <a href="index.html">UPBGE 0.5x & Blender 5.4.0 Alpha Python API</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -247,25 +247,25 @@ the goal of this function is to handle and process everything.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderedDict</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ThirdPerson</span><span class="p">(</span><span class="n">bge</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">KX_PythonComponent</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Basic third person controls</span>
+<span class="w">    </span><span class="sd">"""Basic third person controls</span>
 
 <span class="sd">    W: move forward</span>
 <span class="sd">    A: turn left</span>
 <span class="sd">    S: move backward</span>
 <span class="sd">    D: turn right</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1">#</span>
 
     <span class="n">args</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">([</span>
-        <span class="p">(</span><span class="s2">&quot;Move Speed&quot;</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>
-        <span class="p">(</span><span class="s2">&quot;Turn Speed&quot;</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">)</span>
+        <span class="p">(</span><span class="s2">"Move Speed"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"Turn Speed"</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">)</span>
     <span class="p">])</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">move_speed</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="s1">&#39;Move Speed&#39;</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">turn_speed</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="s1">&#39;Turn Speed&#39;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">move_speed</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="s1">'Move Speed'</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">turn_speed</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="s1">'Turn Speed'</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">keyboard</span> <span class="o">=</span> <span class="n">bge</span><span class="o">.</span><span class="n">logic</span><span class="o">.</span><span class="n">keyboard</span><span class="o">.</span><span class="n">events</span>
@@ -297,7 +297,7 @@ use functions from scene and load the component outside the bge by setting globa
 script.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">bge</span>
 
-<span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">bge</span><span class="p">,</span> <span class="s2">&quot;__component__&quot;</span><span class="p">):</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">bge</span><span class="p">,</span> <span class="s2">"__component__"</span><span class="p">):</span>
     <span class="k">global</span> <span class="n">scene</span>
     <span class="n">scene</span> <span class="o">=</span> <span class="n">bge</span><span class="o">.</span><span class="n">logic</span><span class="o">.</span><span class="n">getCurrentScene</span><span class="p">()</span>
 
@@ -305,10 +305,10 @@ script.</p>
     <span class="n">args</span> <span class="o">=</span> <span class="p">{}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
-        <span class="n">scene</span><span class="o">.</span><span class="n">addObject</span><span class="p">(</span><span class="s2">&quot;Cube&quot;</span><span class="p">)</span>
+        <span class="n">scene</span><span class="o">.</span><span class="n">addObject</span><span class="p">(</span><span class="s2">"Cube"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">scene</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="s2">&quot;Cube&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">worldPosition</span><span class="o">.</span><span class="n">x</span> <span class="o">+=</span> <span class="mf">0.1</span>
+        <span class="n">scene</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="s2">"Cube"</span><span class="p">]</span><span class="o">.</span><span class="n">worldPosition</span><span class="o">.</span><span class="n">x</span> <span class="o">+=</span> <span class="mf">0.1</span>
 </pre></div>
 </div>
 <p>The property types supported are float, integer, boolean, string, set (for enumeration) and Vector 2D, 3D and 4D. The following example
@@ -319,14 +319,14 @@ show all of these property types.</p>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">Component</span><span class="p">(</span><span class="n">types</span><span class="o">.</span><span class="n">KX_PythonComponent</span><span class="p">):</span>
      <span class="n">args</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">([</span>
-         <span class="p">(</span><span class="s2">&quot;Float&quot;</span><span class="p">,</span> <span class="mf">58.6</span><span class="p">),</span>
-         <span class="p">(</span><span class="s2">&quot;Integer&quot;</span><span class="p">,</span> <span class="mi">150</span><span class="p">),</span>
-         <span class="p">(</span><span class="s2">&quot;Boolean&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
-         <span class="p">(</span><span class="s2">&quot;String&quot;</span><span class="p">,</span> <span class="s2">&quot;Cube&quot;</span><span class="p">),</span>
-         <span class="p">(</span><span class="s2">&quot;Enum&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;Enum 1&quot;</span><span class="p">,</span> <span class="s2">&quot;Enum 2&quot;</span><span class="p">,</span> <span class="s2">&quot;Enum 3&quot;</span><span class="p">}),</span>
-         <span class="p">(</span><span class="s2">&quot;Vector 2D&quot;</span><span class="p">,</span> <span class="n">Vector</span><span class="p">((</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">))),</span>
-         <span class="p">(</span><span class="s2">&quot;Vector 3D&quot;</span><span class="p">,</span> <span class="n">Vector</span><span class="p">((</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">))),</span>
-         <span class="p">(</span><span class="s2">&quot;Vector 4D&quot;</span><span class="p">,</span> <span class="n">Vector</span><span class="p">((</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)))</span>
+         <span class="p">(</span><span class="s2">"Float"</span><span class="p">,</span> <span class="mf">58.6</span><span class="p">),</span>
+         <span class="p">(</span><span class="s2">"Integer"</span><span class="p">,</span> <span class="mi">150</span><span class="p">),</span>
+         <span class="p">(</span><span class="s2">"Boolean"</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+         <span class="p">(</span><span class="s2">"String"</span><span class="p">,</span> <span class="s2">"Cube"</span><span class="p">),</span>
+         <span class="p">(</span><span class="s2">"Enum"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"Enum 1"</span><span class="p">,</span> <span class="s2">"Enum 2"</span><span class="p">,</span> <span class="s2">"Enum 3"</span><span class="p">}),</span>
+         <span class="p">(</span><span class="s2">"Vector 2D"</span><span class="p">,</span> <span class="n">Vector</span><span class="p">((</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">))),</span>
+         <span class="p">(</span><span class="s2">"Vector 3D"</span><span class="p">,</span> <span class="n">Vector</span><span class="p">((</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">))),</span>
+         <span class="p">(</span><span class="s2">"Vector 4D"</span><span class="p">,</span> <span class="n">Vector</span><span class="p">((</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)))</span>
      <span class="p">])</span>
 
      <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
@@ -376,7 +376,7 @@ show all of these property types.</p>
 and can be optionally overridden as below:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@property</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">loggerName</span><span class="p">():</span>
-   <span class="k">return</span> <span class="s2">&quot;MyObject&quot;</span>
+   <span class="k">return</span> <span class="s2">"MyObject"</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -437,7 +437,7 @@ and can be optionally overridden as below:</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/d6b753578476>d6b753578476</a> - 07/08/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
       </span></p>
   </div>
 
@@ -456,7 +456,7 @@ and can be optionally overridden as below:</p>
 <div class="footer-contribute">
   <ul>
     <li>
-      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bge.types.KX_PythonComponent.rst%60%0D%0ABlender+Version%3A+%605.3%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.3%2Fbge.types.KX_PythonComponent.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
+      <a href="https://projects.blender.org/blender/blender/issues/new?template=.gitea/issue_template/api_docs.yaml&field:body=%2A%2APage+Information%2A%2A%0D%0AFile%3A+%60bge.types.KX_PythonComponent.rst%60%0D%0ABlender+Version%3A+%605.4%60%0D%0A%5BPermanent+Link%5D%28https%3A%2F%2Fdocs.blender.org%2Fapi%2F5.4%2Fbge.types.KX_PythonComponent.html%29%0D%0A%0D%0A%2A%2AShort+description+of+error%2A%2A%0D%0A%5BPlease+fill+out+a+short+description+of+the+error+here%5D%0D%0A" class="fa fa-bug"> Report issue
         on this page</a>
     </li>
   </ul>
