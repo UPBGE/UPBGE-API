@@ -93,6 +93,14 @@
 <li class="toctree-l2"><a class="reference internal" href="#video-classes">Video classes</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#bge.texture.VideoFFmpeg"><code class="docutils literal notranslate"><span class="pre">VideoFFmpeg</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.status"><code class="docutils literal notranslate"><span class="pre">status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.ready"><code class="docutils literal notranslate"><span class="pre">ready</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.hardwareDecode"><code class="docutils literal notranslate"><span class="pre">hardwareDecode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.audio"><code class="docutils literal notranslate"><span class="pre">audio</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.audioVolume"><code class="docutils literal notranslate"><span class="pre">audioVolume</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.audioDelay"><code class="docutils literal notranslate"><span class="pre">audioDelay</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.audioHandle"><code class="docutils literal notranslate"><span class="pre">audioHandle</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.syncMode"><code class="docutils literal notranslate"><span class="pre">syncMode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.onEnd"><code class="docutils literal notranslate"><span class="pre">onEnd</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.range"><code class="docutils literal notranslate"><span class="pre">range</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.repeat"><code class="docutils literal notranslate"><span class="pre">repeat</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.framerate"><code class="docutils literal notranslate"><span class="pre">framerate</span></code></a></li>
@@ -107,7 +115,21 @@
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.play"><code class="docutils literal notranslate"><span class="pre">play()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.pause"><code class="docutils literal notranslate"><span class="pre">pause()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.stop"><code class="docutils literal notranslate"><span class="pre">stop()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.addCue"><code class="docutils literal notranslate"><span class="pre">addCue()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.clearCues"><code class="docutils literal notranslate"><span class="pre">clearCues()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoFFmpeg.refresh"><code class="docutils literal notranslate"><span class="pre">refresh()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#bge.texture.VideoGroup"><code class="docutils literal notranslate"><span class="pre">VideoGroup</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoGroup.time"><code class="docutils literal notranslate"><span class="pre">time</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoGroup.duration"><code class="docutils literal notranslate"><span class="pre">duration</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoGroup.ready"><code class="docutils literal notranslate"><span class="pre">ready</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoGroup.playing"><code class="docutils literal notranslate"><span class="pre">playing</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoGroup.loop"><code class="docutils literal notranslate"><span class="pre">loop</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoGroup.play"><code class="docutils literal notranslate"><span class="pre">play()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoGroup.pause"><code class="docutils literal notranslate"><span class="pre">pause()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoGroup.stop"><code class="docutils literal notranslate"><span class="pre">stop()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.VideoGroup.seek"><code class="docutils literal notranslate"><span class="pre">seek()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -229,6 +251,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.Texture.gpuTexture"><code class="docutils literal notranslate"><span class="pre">gpuTexture</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.Texture.gpuDepthTexture"><code class="docutils literal notranslate"><span class="pre">gpuDepthTexture</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.Texture.close"><code class="docutils literal notranslate"><span class="pre">close()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.Texture.playlist"><code class="docutils literal notranslate"><span class="pre">playlist</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bge.texture.Texture.playlistLoop"><code class="docutils literal notranslate"><span class="pre">playlistLoop</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.Texture.mipmap"><code class="docutils literal notranslate"><span class="pre">mipmap</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.Texture.refresh"><code class="docutils literal notranslate"><span class="pre">refresh()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bge.texture.Texture.source"><code class="docutils literal notranslate"><span class="pre">source</span></code></a></li>
@@ -294,6 +318,12 @@
 <li class="toctree-l2"><a class="reference internal" href="#bge.texture.SOURCE_READY"><code class="docutils literal notranslate"><span class="pre">SOURCE_READY</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#bge.texture.SOURCE_PLAYING"><code class="docutils literal notranslate"><span class="pre">SOURCE_PLAYING</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#bge.texture.SOURCE_STOPPED"><code class="docutils literal notranslate"><span class="pre">SOURCE_STOPPED</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#video-sync-modes">Video Sync Modes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#bge.texture.SYNC_NONE"><code class="docutils literal notranslate"><span class="pre">SYNC_NONE</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bge.texture.SYNC_AUDIO"><code class="docutils literal notranslate"><span class="pre">SYNC_AUDIO</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bge.texture.SYNC_ACTUATOR"><code class="docutils literal notranslate"><span class="pre">SYNC_ACTUATOR</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="#image-blending-modes">Image Blending Modes</a><ul>
@@ -757,8 +787,10 @@ value (look for color.a = ). It’s up to you to add postprocessing to the color
 <h2>Video classes<a class="headerlink" href="#video-classes" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bge.texture.VideoFFmpeg">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">bge.texture.</span></span><span class="sig-name descname"><span class="pre">VideoFFmpeg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capture</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bge.texture.VideoFFmpeg" title="Link to this definition"></a></dt>
-<dd><p>FFmpeg video source, used for video files, video captures, or video streams.</p>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">bge.texture.</span></span><span class="sig-name descname"><span class="pre">VideoFFmpeg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capture</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bge.texture.VideoFFmpeg" title="Link to this definition"></a></dt>
+<dd><p>FFmpeg video source, used for video files, video captures, or video streams.
+Video files are read through Blender’s movie module and decoded on the GPU (Vulkan)
+when possible, with a fallback to the CPU.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -767,6 +799,8 @@ value (look for color.a = ). It’s up to you to add postprocessing to the color
 <li><p><strong>rate</strong> (<em>float</em>) – Capture rate. (optional, used only if capture &gt;= 0)</p></li>
 <li><p><strong>width</strong> (<em>int</em>) – Capture width. (optional, used only if capture &gt;= 0)</p></li>
 <li><p><strong>height</strong> (<em>int</em>) – Capture height. (optional, used only if capture &gt;= 0)</p></li>
+<li><p><strong>background</strong> (<em>bool</em>) – Open the file in a background thread, without blocking the game.
+Check <a class="reference internal" href="#bge.texture.VideoFFmpeg.ready" title="bge.texture.VideoFFmpeg.ready"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ready</span></code></a> before using the video. (optional, only for video files)</p></li>
 </ul>
 </dd>
 </dl>
@@ -780,6 +814,97 @@ value (look for color.a = ). It’s up to you to add postprocessing to the color
 </dd>
 <dt class="field-even">Value<span class="colon">:</span></dt>
 <dd class="field-even"><p>see <a class="reference internal" href="#ffmpeg-video-and-image-status">FFmpeg Video and Image Status</a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.VideoFFmpeg.ready">
+<span class="sig-name descname"><span class="pre">ready</span></span><a class="headerlink" href="#bge.texture.VideoFFmpeg.ready" title="Link to this definition"></a></dt>
+<dd><p>True when the file is open. Useful after creating the video with <code class="docutils literal notranslate"><span class="pre">background=True</span></code>. (readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.VideoFFmpeg.hardwareDecode">
+<span class="sig-name descname"><span class="pre">hardwareDecode</span></span><a class="headerlink" href="#bge.texture.VideoFFmpeg.hardwareDecode" title="Link to this definition"></a></dt>
+<dd><p>True when the video is decoded on the GPU. (readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.VideoFFmpeg.audio">
+<span class="sig-name descname"><span class="pre">audio</span></span><a class="headerlink" href="#bge.texture.VideoFFmpeg.audio" title="Link to this definition"></a></dt>
+<dd><p>Play the sound track of the file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.VideoFFmpeg.audioVolume">
+<span class="sig-name descname"><span class="pre">audioVolume</span></span><a class="headerlink" href="#bge.texture.VideoFFmpeg.audioVolume" title="Link to this definition"></a></dt>
+<dd><p>Volume of the sound, from 0.0 to 1.0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.VideoFFmpeg.audioDelay">
+<span class="sig-name descname"><span class="pre">audioDelay</span></span><a class="headerlink" href="#bge.texture.VideoFFmpeg.audioDelay" title="Link to this definition"></a></dt>
+<dd><p>Seconds the sound is delayed with respect to the picture.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.VideoFFmpeg.audioHandle">
+<span class="sig-name descname"><span class="pre">audioHandle</span></span><a class="headerlink" href="#bge.texture.VideoFFmpeg.audioHandle" title="Link to this definition"></a></dt>
+<dd><p>Sound actuator whose clock the video follows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">KX_SoundActuator</span></code> or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.VideoFFmpeg.syncMode">
+<span class="sig-name descname"><span class="pre">syncMode</span></span><a class="headerlink" href="#bge.texture.VideoFFmpeg.syncMode" title="Link to this definition"></a></dt>
+<dd><p>Clock the video follows. (readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Value<span class="colon">:</span></dt>
+<dd class="field-even"><p>see <a class="reference internal" href="#video-sync-modes">Video Sync Modes</a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.VideoFFmpeg.onEnd">
+<span class="sig-name descname"><span class="pre">onEnd</span></span><a class="headerlink" href="#bge.texture.VideoFFmpeg.onEnd" title="Link to this definition"></a></dt>
+<dd><p>Function called as <code class="docutils literal notranslate"><span class="pre">function(video)</span></code> when the video reaches its end, or None.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>callable or None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -964,6 +1089,26 @@ FFmpeg always delivers the image upside down, so this attribute is set to True b
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="bge.texture.VideoFFmpeg.addCue">
+<span class="sig-name descname"><span class="pre">addCue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seconds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bge.texture.VideoFFmpeg.addCue" title="Link to this definition"></a></dt>
+<dd><p>Call <code class="docutils literal notranslate"><span class="pre">function(video)</span></code> when the video passes that time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>seconds</strong> (<em>float</em>) – Time in seconds from the start of the video.</p></li>
+<li><p><strong>function</strong> (<em>callable</em>) – Function to call.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bge.texture.VideoFFmpeg.clearCues">
+<span class="sig-name descname"><span class="pre">clearCues</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bge.texture.VideoFFmpeg.clearCues" title="Link to this definition"></a></dt>
+<dd><p>Remove all the cues.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="bge.texture.VideoFFmpeg.refresh">
 <span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">buffer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'RGBA'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestamp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bge.texture.VideoFFmpeg.refresh" title="Link to this definition"></a></dt>
 <dd><p>Refresh video - get its status and optionally copy the frame to an external buffer.</p>
@@ -983,6 +1128,101 @@ of the frame to be copied to the buffer.</p></li>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="bge.texture.VideoGroup">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">bge.texture.</span></span><span class="sig-name descname"><span class="pre">VideoGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">videos</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bge.texture.VideoGroup" title="Link to this definition"></a></dt>
+<dd><p>Group of video files that share one clock, so they start and stay together.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>videos</strong> (list of <a class="reference internal" href="#bge.texture.VideoFFmpeg" title="bge.texture.VideoFFmpeg"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoFFmpeg</span></code></a>) – The videos of the group, all of them video files.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.VideoGroup.time">
+<span class="sig-name descname"><span class="pre">time</span></span><a class="headerlink" href="#bge.texture.VideoGroup.time" title="Link to this definition"></a></dt>
+<dd><p>Seconds since the start of the group. (readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.VideoGroup.duration">
+<span class="sig-name descname"><span class="pre">duration</span></span><a class="headerlink" href="#bge.texture.VideoGroup.duration" title="Link to this definition"></a></dt>
+<dd><p>Length of the longest video. (readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.VideoGroup.ready">
+<span class="sig-name descname"><span class="pre">ready</span></span><a class="headerlink" href="#bge.texture.VideoGroup.ready" title="Link to this definition"></a></dt>
+<dd><p>True when all the videos can start. (readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.VideoGroup.playing">
+<span class="sig-name descname"><span class="pre">playing</span></span><a class="headerlink" href="#bge.texture.VideoGroup.playing" title="Link to this definition"></a></dt>
+<dd><p>True when the clock of the group runs. (readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.VideoGroup.loop">
+<span class="sig-name descname"><span class="pre">loop</span></span><a class="headerlink" href="#bge.texture.VideoGroup.loop" title="Link to this definition"></a></dt>
+<dd><p>Start over at the end.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bge.texture.VideoGroup.play">
+<span class="sig-name descname"><span class="pre">play</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bge.texture.VideoGroup.play" title="Link to this definition"></a></dt>
+<dd><p>Start or resume all the videos together.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bge.texture.VideoGroup.pause">
+<span class="sig-name descname"><span class="pre">pause</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bge.texture.VideoGroup.pause" title="Link to this definition"></a></dt>
+<dd><p>Pause all the videos.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bge.texture.VideoGroup.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bge.texture.VideoGroup.stop" title="Link to this definition"></a></dt>
+<dd><p>Stop and go back to the first picture.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bge.texture.VideoGroup.seek">
+<span class="sig-name descname"><span class="pre">seek</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seconds</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bge.texture.VideoGroup.seek" title="Link to this definition"></a></dt>
+<dd><p>Move all the videos to that time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>seconds</strong> (<em>float</em>) – Time in seconds from the start.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2488,6 +2728,30 @@ provide the texture for both materials/textures.(optional)</p></li>
 </dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.Texture.playlist">
+<span class="sig-name descname"><span class="pre">playlist</span></span><a class="headerlink" href="#bge.texture.Texture.playlist" title="Link to this definition"></a></dt>
+<dd><p>Videos played one after another. The next one is prepared in the background
+while the current one plays, so there is no gap between them.
+Setting it makes the first video the source of the texture.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of <a class="reference internal" href="#bge.texture.VideoFFmpeg" title="bge.texture.VideoFFmpeg"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoFFmpeg</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bge.texture.Texture.playlistLoop">
+<span class="sig-name descname"><span class="pre">playlistLoop</span></span><a class="headerlink" href="#bge.texture.Texture.playlistLoop" title="Link to this definition"></a></dt>
+<dd><p>Start the playlist again when the last video ends.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="bge.texture.Texture.mipmap">
 <span class="sig-name descname"><span class="pre">mipmap</span></span><a class="headerlink" href="#bge.texture.Texture.mipmap" title="Link to this definition"></a></dt>
 <dd><p>Mipmap texture.</p>
@@ -3090,6 +3354,28 @@ ordinary runtime time errors are not written.</p>
 <dd></dd></dl>
 
 </section>
+<section id="video-sync-modes">
+<h1>Video Sync Modes<a class="headerlink" href="#video-sync-modes" title="Link to this heading"></a></h1>
+<p>Value of <a class="reference internal" href="#bge.texture.VideoFFmpeg.syncMode" title="bge.texture.VideoFFmpeg.syncMode"><code class="xref py py-attr docutils literal notranslate"><span class="pre">VideoFFmpeg.syncMode</span></code></a>.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="bge.texture.SYNC_NONE">
+<span class="sig-prename descclassname"><span class="pre">bge.texture.</span></span><span class="sig-name descname"><span class="pre">SYNC_NONE</span></span><a class="headerlink" href="#bge.texture.SYNC_NONE" title="Link to this definition"></a></dt>
+<dd><p>The video runs on its own clock.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="bge.texture.SYNC_AUDIO">
+<span class="sig-prename descclassname"><span class="pre">bge.texture.</span></span><span class="sig-name descname"><span class="pre">SYNC_AUDIO</span></span><a class="headerlink" href="#bge.texture.SYNC_AUDIO" title="Link to this definition"></a></dt>
+<dd><p>The video follows the clock of its own sound track.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="bge.texture.SYNC_ACTUATOR">
+<span class="sig-prename descclassname"><span class="pre">bge.texture.</span></span><span class="sig-name descname"><span class="pre">SYNC_ACTUATOR</span></span><a class="headerlink" href="#bge.texture.SYNC_ACTUATOR" title="Link to this definition"></a></dt>
+<dd><p>The video follows a sound actuator, see <a class="reference internal" href="#bge.texture.VideoFFmpeg.audioHandle" title="bge.texture.VideoFFmpeg.audioHandle"><code class="xref py py-attr docutils literal notranslate"><span class="pre">VideoFFmpeg.audioHandle</span></code></a>.</p>
+</dd></dl>
+
+</section>
 <section id="image-blending-modes">
 <h1>Image Blending Modes<a class="headerlink" href="#image-blending-modes" title="Link to this heading"></a></h1>
 <p>See Wikipedia’s <a class="reference external" href="https://en.wikipedia.org/wiki/Blend_modes">Blend Modes</a> for reference.</p>
@@ -3242,7 +3528,7 @@ ordinary runtime time errors are not written.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/52fae934cd8d>52fae934cd8d</a> - 19/12/2026</code>.
       </span></p>
   </div>
 

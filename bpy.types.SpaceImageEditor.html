@@ -620,14 +620,20 @@
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.blend_factor"><code class="docutils literal notranslate"><span class="pre">blend_factor</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.cursor_location"><code class="docutils literal notranslate"><span class="pre">cursor_location</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.display_channels"><code class="docutils literal notranslate"><span class="pre">display_channels</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.has_render_stages"><code class="docutils literal notranslate"><span class="pre">has_render_stages</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.image"><code class="docutils literal notranslate"><span class="pre">image</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.image_user"><code class="docutils literal notranslate"><span class="pre">image_user</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.is_render_viewer"><code class="docutils literal notranslate"><span class="pre">is_render_viewer</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.mask"><code class="docutils literal notranslate"><span class="pre">mask</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.mask_display_type"><code class="docutils literal notranslate"><span class="pre">mask_display_type</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.mask_overlay_mode"><code class="docutils literal notranslate"><span class="pre">mask_overlay_mode</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.mode"><code class="docutils literal notranslate"><span class="pre">mode</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.overlay"><code class="docutils literal notranslate"><span class="pre">overlay</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.pivot_point"><code class="docutils literal notranslate"><span class="pre">pivot_point</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.render_display_compositor"><code class="docutils literal notranslate"><span class="pre">render_display_compositor</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.render_scene"><code class="docutils literal notranslate"><span class="pre">render_scene</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.render_slot"><code class="docutils literal notranslate"><span class="pre">render_slot</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.render_stage"><code class="docutils literal notranslate"><span class="pre">render_stage</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.sample_histogram"><code class="docutils literal notranslate"><span class="pre">sample_histogram</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.scopes"><code class="docutils literal notranslate"><span class="pre">scopes</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.SpaceImageEditor.show_annotation"><code class="docutils literal notranslate"><span class="pre">show_annotation</span></code></a></li>
@@ -854,6 +860,7 @@
 <li class="toctree-l1"><a class="reference internal" href="bge.render.html">Rasterizer (bge.render)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html">Video Texture (bge.texture)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html#ffmpeg-video-and-image-status">FFmpeg Video and Image Status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bge.texture.html#video-sync-modes">Video Sync Modes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html#image-blending-modes">Image Blending Modes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.events.html">Game Keys (bge.events)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.constraints.html">Physics Constraints (bge.constraints)</a></li>
@@ -968,6 +975,17 @@ Blue.</p></li>
 </dl>
 </dd></dl>
 
+<dl class="py data">
+<dt class="sig sig-object py" id="bpy.types.SpaceImageEditor.has_render_stages">
+<span class="sig-name descname"><span class="pre">has_render_stages</span></span><a class="headerlink" href="#bpy.types.SpaceImageEditor.has_render_stages" title="Link to this definition"></a></dt>
+<dd><p>There is compositor or sequencer output to display besides render layers (default False, readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="bpy.types.SpaceImageEditor.image">
 <span class="sig-name descname"><span class="pre">image</span></span><a class="headerlink" href="#bpy.types.SpaceImageEditor.image" title="Link to this definition"></a></dt>
@@ -986,6 +1004,17 @@ Blue.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="bpy.types.ImageUser.html#bpy.types.ImageUser" title="bpy.types.ImageUser"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageUser</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="bpy.types.SpaceImageEditor.is_render_viewer">
+<span class="sig-name descname"><span class="pre">is_render_viewer</span></span><a class="headerlink" href="#bpy.types.SpaceImageEditor.is_render_viewer" title="Link to this definition"></a></dt>
+<dd><p>The editor is a Render Viewer, showing the render result or compositor viewer of the scene (default False, readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1080,6 +1109,56 @@ Active Element – Pivot around active object.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Literal[‘BOUNDING_BOX_CENTER’, ‘CURSOR’, ‘INDIVIDUAL_ORIGINS’, ‘MEDIAN_POINT’, ‘ACTIVE_ELEMENT’]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bpy.types.SpaceImageEditor.render_display_compositor">
+<span class="sig-name descname"><span class="pre">render_display_compositor</span></span><a class="headerlink" href="#bpy.types.SpaceImageEditor.render_display_compositor" title="Link to this definition"></a></dt>
+<dd><p>What to display of the compositor: its output or a viewer node (default <code class="docutils literal notranslate"><span class="pre">'OUTPUT'</span></code>)</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">OUTPUT</span></code>
+Output – Display the output of the compositor, as written by final renders.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ACTIVE_VIEWER</span></code>
+Viewer – Display the active viewer node, or the interactively composited output if there is none.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Literal[‘OUTPUT’, ‘ACTIVE_VIEWER’]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="bpy.types.SpaceImageEditor.render_scene">
+<span class="sig-name descname"><span class="pre">render_scene</span></span><a class="headerlink" href="#bpy.types.SpaceImageEditor.render_scene" title="Link to this definition"></a></dt>
+<dd><p>Scene displayed in the Render Viewer (readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="bpy.types.Scene.html#bpy.types.Scene" title="bpy.types.Scene"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scene</span></code></a> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bpy.types.SpaceImageEditor.render_slot">
+<span class="sig-name descname"><span class="pre">render_slot</span></span><a class="headerlink" href="#bpy.types.SpaceImageEditor.render_slot" title="Link to this definition"></a></dt>
+<dd><p>Render slot to display and composite</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bpy.types.SpaceImageEditor.render_stage">
+<span class="sig-name descname"><span class="pre">render_stage</span></span><a class="headerlink" href="#bpy.types.SpaceImageEditor.render_stage" title="Link to this definition"></a></dt>
+<dd><p>Stage of the render pipeline to display in the Render Viewer (default <code class="docutils literal notranslate"><span class="pre">'COMPOSITOR'</span></code>)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Literal[<a class="reference internal" href="bpy_types_enum_items/space_image_render_stage_items.html#rna-enum-space-image-render-stage-items"><span class="std std-ref">Space Image Render Stage Items</span></a>]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1519,7 +1598,7 @@ It gets the specified arguments as input, it’s return value is ignored.</p></l
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/52fae934cd8d>52fae934cd8d</a> - 19/12/2026</code>.
       </span></p>
   </div>
 

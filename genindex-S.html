@@ -78,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="bge.render.html">Rasterizer (bge.render)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html">Video Texture (bge.texture)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html#ffmpeg-video-and-image-status">FFmpeg Video and Image Status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bge.texture.html#video-sync-modes">Video Sync Modes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html#image-blending-modes">Image Blending Modes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.events.html">Game Keys (bge.events)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.constraints.html">Physics Constraints (bge.constraints)</a></li>
@@ -235,8 +236,6 @@
       <li><a href="bpy.ops.wm.html#bpy.ops.wm.save_as_runtime">save_as_runtime() (in module bpy.ops.wm)</a>
 </li>
       <li><a href="bpy.ops.wm.html#bpy.ops.wm.save_auto_save">save_auto_save() (in module bpy.ops.wm)</a>
-</li>
-      <li><a href="bpy.ops.logic_nodes.html#bpy.ops.logic_nodes.save_custom_node">save_custom_node() (in module bpy.ops.logic_nodes)</a>
 </li>
       <li><a href="bpy.ops.wm.html#bpy.ops.wm.save_homefile">save_homefile() (in module bpy.ops.wm)</a>
 </li>
@@ -536,6 +535,8 @@
 </li>
       <li><a href="bpy.types.Scene.html#bpy.types.Scene.render">Scene.render (in module bpy.types)</a>
 </li>
+      <li><a href="bpy.types.Scene.html#bpy.types.Scene.render_image">Scene.render_image (in module bpy.types)</a>
+</li>
       <li><a href="bpy.types.Scene.html#bpy.types.Scene.rigidbody_world">Scene.rigidbody_world (in module bpy.types)</a>
 </li>
       <li><a href="bpy.types.Scene.html#bpy.types.Scene.safe_areas">Scene.safe_areas (in module bpy.types)</a>
@@ -555,6 +556,8 @@
       <li><a href="bpy.types.Scene.html#bpy.types.Scene.view_layers">Scene.view_layers (in module bpy.types)</a>
 </li>
       <li><a href="bpy.types.Scene.html#bpy.types.Scene.view_settings">Scene.view_settings (in module bpy.types)</a>
+</li>
+      <li><a href="bpy.types.Scene.html#bpy.types.Scene.viewer_image">Scene.viewer_image (in module bpy.types)</a>
 </li>
       <li><a href="freestyle.types.html#freestyle.types.ViewMap.scene_bbox">scene_bbox (freestyle.types.ViewMap attribute)</a>
 </li>
@@ -657,10 +660,6 @@
       <li><a href="bpy.types.Screen.html#bpy.types.Screen.is_temporary">Screen.is_temporary (in module bpy.types)</a>
 </li>
       <li><a href="bpy.types.Screen.html#bpy.types.Screen.show_fullscreen">Screen.show_fullscreen (in module bpy.types)</a>
-</li>
-      <li><a href="bpy.types.Scene.html#bpy.types.Scene.screen_console_key">screen_console_key (bpy.types.Scene attribute)</a>
-</li>
-      <li><a href="bpy.types.Scene.html#bpy.types.Scene.screen_console_open">screen_console_open (bpy.types.Scene attribute)</a>
 </li>
       <li><a href="bpy.ops.screen.html#bpy.ops.screen.screen_full_area">screen_full_area() (in module bpy.ops.screen)</a>
 </li>
@@ -845,6 +844,8 @@
 </li>
       </ul></li>
       <li><a href="mathutils.noise.html#mathutils.noise.seed_set">seed_set() (in module mathutils.noise)</a>
+</li>
+      <li><a href="bge.texture.html#bge.texture.VideoGroup.seek">seek() (bge.texture.VideoGroup method)</a>
 </li>
       <li><a href="bpy.types.GreasePencilDashModifierData.html#bpy.types.GreasePencilDashModifierData.segment_active_index">segment_active_index (bpy.types.GreasePencilDashModifierData attribute)</a>
 
@@ -3280,6 +3281,8 @@
         <li><a href="bpy.types.Object.html#bpy.types.Object.show_in_front">(bpy.types.Object attribute)</a>
 </li>
       </ul></li>
+      <li><a href="bpy.types.SpaceOutliner.html#bpy.types.SpaceOutliner.show_indirect_children_objects">show_indirect_children_objects (bpy.types.SpaceOutliner attribute)</a>
+</li>
       <li><a href="bpy.types.LightProbe.html#bpy.types.LightProbe.show_influence">show_influence (bpy.types.LightProbe attribute)</a>
 </li>
       <li><a href="bpy.types.Object.html#bpy.types.Object.show_instancer_for_render">show_instancer_for_render (bpy.types.Object attribute)</a>
@@ -3310,12 +3313,12 @@
 </li>
       <li><a href="bpy.types.DopeSheet.html#bpy.types.DopeSheet.show_lights">show_lights (bpy.types.DopeSheet attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="bpy.types.Camera.html#bpy.types.Camera.show_limits">show_limits (bpy.types.Camera attribute)</a>
 </li>
       <li><a href="bpy.types.Histogram.html#bpy.types.Histogram.show_line">show_line (bpy.types.Histogram attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="bpy.types.SpaceTextEditor.html#bpy.types.SpaceTextEditor.show_line_highlight">show_line_highlight (bpy.types.SpaceTextEditor attribute)</a>
 </li>
       <li><a href="bpy.types.SpaceTextEditor.html#bpy.types.SpaceTextEditor.show_line_numbers">show_line_numbers (bpy.types.SpaceTextEditor attribute)</a>
@@ -4824,11 +4827,7 @@
 </li>
       <li><a href="bpy.types.Sound.html#bpy.types.Sound.samplerate">Sound.samplerate (in module bpy.types)</a>
 </li>
-      <li><a href="bpy.types.Object.html#bpy.types.Object.sound_blocking">sound_blocking (bpy.types.Object attribute)</a>
-</li>
       <li><a href="bpy.types.PreferencesFilePaths.html#bpy.types.PreferencesFilePaths.sound_directory">sound_directory (bpy.types.PreferencesFilePaths attribute)</a>
-</li>
-      <li><a href="bpy.types.Object.html#bpy.types.Object.sound_occluder">sound_occluder (bpy.types.Object attribute)</a>
 </li>
       <li><a href="bpy.types.SoundStrip.html#bpy.types.SoundStrip.sound_offset">sound_offset (bpy.types.SoundStrip attribute)</a>
 </li>
@@ -4988,9 +4987,15 @@
 </li>
       <li><a href="bpy.types.SpaceImageEditor.html#bpy.types.SpaceImageEditor">SpaceImageEditor (class in bpy.types)</a>
 </li>
+      <li><a href="bpy.types.SpaceImageEditor.html#bpy.types.SpaceImageEditor.has_render_stages">SpaceImageEditor.has_render_stages (in module bpy.types)</a>
+</li>
       <li><a href="bpy.types.SpaceImageEditor.html#bpy.types.SpaceImageEditor.image_user">SpaceImageEditor.image_user (in module bpy.types)</a>
 </li>
+      <li><a href="bpy.types.SpaceImageEditor.html#bpy.types.SpaceImageEditor.is_render_viewer">SpaceImageEditor.is_render_viewer (in module bpy.types)</a>
+</li>
       <li><a href="bpy.types.SpaceImageEditor.html#bpy.types.SpaceImageEditor.overlay">SpaceImageEditor.overlay (in module bpy.types)</a>
+</li>
+      <li><a href="bpy.types.SpaceImageEditor.html#bpy.types.SpaceImageEditor.render_scene">SpaceImageEditor.render_scene (in module bpy.types)</a>
 </li>
       <li><a href="bpy.types.SpaceImageEditor.html#bpy.types.SpaceImageEditor.sample_histogram">SpaceImageEditor.sample_histogram (in module bpy.types)</a>
 </li>
@@ -5444,8 +5449,6 @@
 </li>
       <li><a href="bpy.types.WaveModifier.html#bpy.types.WaveModifier.start_position_y">start_position_y (bpy.types.WaveModifier attribute)</a>
 </li>
-      <li><a href="bpy.ops.logic_nodes.html#bpy.ops.logic_nodes.start_ui_preview">start_ui_preview() (in module bpy.ops.logic_nodes)</a>
-</li>
       <li><a href="bge.logic.html#bge.logic.startGame">startGame() (in module bge.logic)</a>
 </li>
       <li><a href="bge.types.SCA_SoundActuator.html#bge.types.SCA_SoundActuator.startSound">startSound() (bge.types.SCA_SoundActuator method)</a>
@@ -5644,6 +5647,8 @@
         <li><a href="bge.texture.html#bge.texture.VideoDeckLink.stop">(bge.texture.VideoDeckLink method)</a>
 </li>
         <li><a href="bge.texture.html#bge.texture.VideoFFmpeg.stop">(bge.texture.VideoFFmpeg method)</a>
+</li>
+        <li><a href="bge.texture.html#bge.texture.VideoGroup.stop">(bge.texture.VideoGroup method)</a>
 </li>
       </ul></li>
       <li><a href="bge.types.KX_GameObject.html#bge.types.KX_GameObject.stopAction">stopAction() (bge.types.KX_GameObject method)</a>
@@ -6251,6 +6256,8 @@
 </li>
         <li><a href="bpy.types.NodeTreeInterfaceSocketVectorXYZ4D.html#bpy.types.NodeTreeInterfaceSocketVectorXYZ4D.subtype">(bpy.types.NodeTreeInterfaceSocketVectorXYZ4D attribute)</a>
 </li>
+        <li><a href="bpy.types.ProjectVariableFilepath.html#bpy.types.ProjectVariableFilepath.subtype">(bpy.types.ProjectVariableFilepath attribute)</a>
+</li>
         <li><a href="bpy.types.ProjectVariableString.html#bpy.types.ProjectVariableString.subtype">(bpy.types.ProjectVariableString attribute)</a>
 </li>
       </ul></li>
@@ -6410,7 +6417,15 @@
 </li>
       <li><a href="bpy.ops.mesh.html#bpy.ops.mesh.symmetry_snap">symmetry_snap() (in module bpy.ops.mesh)</a>
 </li>
+      <li><a href="bge.texture.html#bge.texture.SYNC_ACTUATOR">SYNC_ACTUATOR (in module bge.texture)</a>
+</li>
+      <li><a href="bge.texture.html#bge.texture.SYNC_AUDIO">SYNC_AUDIO (in module bge.texture)</a>
+</li>
       <li><a href="bpy.types.Scene.html#bpy.types.Scene.sync_mode">sync_mode (bpy.types.Scene attribute)</a>
+</li>
+      <li><a href="bge.texture.html#bge.texture.SYNC_NONE">SYNC_NONE (in module bge.texture)</a>
+</li>
+      <li><a href="bge.texture.html#bge.texture.VideoFFmpeg.syncMode">syncMode (bge.texture.VideoFFmpeg attribute)</a>
 </li>
       <li><a href="bpy.types.ThemeTextEditor.html#bpy.types.ThemeTextEditor.syntax_builtin">syntax_builtin (bpy.types.ThemeTextEditor attribute)</a>
 </li>
@@ -6460,7 +6475,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/52fae934cd8d>52fae934cd8d</a> - 19/12/2026</code>.
       </span></p>
   </div>
 

@@ -78,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="bge.render.html">Rasterizer (bge.render)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html">Video Texture (bge.texture)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html#ffmpeg-video-and-image-status">FFmpeg Video and Image Status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bge.texture.html#video-sync-modes">Video Sync Modes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html#image-blending-modes">Image Blending Modes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.events.html">Game Keys (bge.events)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.constraints.html">Physics Constraints (bge.constraints)</a></li>
@@ -797,6 +798,8 @@
 </li>
         <li><a href="bpy.types.ArmatureConstraintTargets.html#bpy.types.ArmatureConstraintTargets.clear">(bpy.types.ArmatureConstraintTargets method)</a>
 </li>
+        <li><a href="bpy.types.ArmatureEditBones.html#bpy.types.ArmatureEditBones.clear">(bpy.types.ArmatureEditBones method)</a>
+</li>
         <li><a href="bpy.types.BoneCollectionMemberships.html#bpy.types.BoneCollectionMemberships.clear">(bpy.types.BoneCollectionMemberships method)</a>
 </li>
         <li><a href="bpy.types.bpy_prop_collection_idprop.html#bpy.types.bpy_prop_collection_idprop.clear">(bpy.types.bpy_prop_collection_idprop method)</a>
@@ -966,6 +969,8 @@
 </li>
       <li><a href="bpy.ops.node.html#bpy.ops.node.clear_viewer_border">clear_viewer_border() (in module bpy.ops.node)</a>
 </li>
+      <li><a href="bge.texture.html#bge.texture.VideoFFmpeg.clearCues">clearCues() (bge.texture.VideoFFmpeg method)</a>
+</li>
       <li><a href="bge.render.html#bge.render.clearDebugList">clearDebugList() (in module bge.render)</a>
 </li>
       <li><a href="bpy.ops.armature.html#bpy.ops.armature.click_extrude">click_extrude() (in module bpy.ops.armature)</a>
@@ -1078,6 +1083,8 @@
 </li>
       <li><a href="bpy.types.ImagePaint.html#bpy.types.ImagePaint.clone_offset">clone_offset (bpy.types.ImagePaint attribute)</a>
 </li>
+      <li><a href="bpy.ops.paint.html#bpy.ops.paint.clone_source_set">clone_source_set() (in module bpy.ops.paint)</a>
+</li>
       <li><a href="bge.texture.html#bge.texture.DeckLink.close">close() (bge.texture.DeckLink method)</a>
 
       <ul>
@@ -1104,12 +1111,20 @@
 </li>
       <li><a href="bpy.ops.node.html#bpy.ops.node.closure_output_item_remove">closure_output_item_remove() (in module bpy.ops.node)</a>
 </li>
+      <li><a href="bpy.types.NodeEvaluateClosure.html#bpy.types.NodeEvaluateClosure.closure_socket_type">closure_socket_type (bpy.types.NodeEvaluateClosure attribute)</a>
+</li>
       <li><a href="bpy.ops.node.html#bpy.ops.node.closure_to_list_item_add">closure_to_list_item_add() (in module bpy.ops.node)</a>
 </li>
       <li><a href="bpy.ops.node.html#bpy.ops.node.closure_to_list_item_move">closure_to_list_item_move() (in module bpy.ops.node)</a>
 </li>
       <li><a href="bpy.ops.node.html#bpy.ops.node.closure_to_list_item_remove">closure_to_list_item_remove() (in module bpy.ops.node)</a>
 </li>
+      <li><a href="bpy.types.NodeSocketClosure.html#bpy.types.NodeSocketClosure.closure_type">closure_type (bpy.types.NodeSocketClosure attribute)</a>
+
+      <ul>
+        <li><a href="bpy.types.NodeTreeInterfaceSocketClosure.html#bpy.types.NodeTreeInterfaceSocketClosure.closure_type">(bpy.types.NodeTreeInterfaceSocketClosure attribute)</a>
+</li>
+      </ul></li>
       <li><a href="bpy.types.ThemeNodeEditor.html#bpy.types.ThemeNodeEditor.closure_zone">closure_zone (bpy.types.ThemeNodeEditor attribute)</a>
 </li>
       <li><a href="bpy.types.Brush.html#bpy.types.Brush.cloth_constraint_softbody_strength">cloth_constraint_softbody_strength (bpy.types.Brush attribute)</a>
@@ -1790,8 +1805,6 @@
         <li><a href="bpy.types.ShaderNodeBsdfToon.html#bpy.types.ShaderNodeBsdfToon.component">(bpy.types.ShaderNodeBsdfToon attribute)</a>
 </li>
       </ul></li>
-      <li><a href="bpy.types.Scene.html#bpy.types.Scene.componenthelper">componenthelper (bpy.types.Scene attribute)</a>
-</li>
       <li><a href="bge.types.KX_GameObject.html#bge.types.KX_GameObject.components">components (bge.types.KX_GameObject attribute)</a>
 </li>
       <li><a href="bpy.app.handlers.html#bpy.app.handlers.composite_cancel">composite_cancel (in module bpy.app.handlers)</a>
@@ -1856,14 +1869,14 @@
 </li>
       <li><a href="bpy.types.CompositorNodeColorSpill.html#bpy.types.CompositorNodeColorSpill">CompositorNodeColorSpill (class in bpy.types)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="bpy.types.CompositorNodeCombineColor.html#bpy.types.CompositorNodeCombineColor">CompositorNodeCombineColor (class in bpy.types)</a>
 </li>
       <li><a href="bpy.types.CompositorNodeConvertColorSpace.html#bpy.types.CompositorNodeConvertColorSpace">CompositorNodeConvertColorSpace (class in bpy.types)</a>
 </li>
       <li><a href="bpy.types.CompositorNodeConvertToDisplay.html#bpy.types.CompositorNodeConvertToDisplay">CompositorNodeConvertToDisplay (class in bpy.types)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="bpy.types.CompositorNodeConvertToDisplay.html#bpy.types.CompositorNodeConvertToDisplay.display_settings">CompositorNodeConvertToDisplay.display_settings (in module bpy.types)</a>
 </li>
       <li><a href="bpy.types.CompositorNodeConvertToDisplay.html#bpy.types.CompositorNodeConvertToDisplay.view_settings">CompositorNodeConvertToDisplay.view_settings (in module bpy.types)</a>
@@ -3270,15 +3283,7 @@
 </li>
       <li><a href="bpy.types.SpaceUVEditor.html#bpy.types.SpaceUVEditor.custom_grid_subdivisions">custom_grid_subdivisions (bpy.types.SpaceUVEditor attribute)</a>
 </li>
-      <li><a href="bpy.ops.logic_nodes.html#bpy.ops.logic_nodes.custom_mainloop">custom_mainloop() (in module bpy.ops.logic_nodes)</a>
-</li>
-      <li><a href="bpy.types.Scene.html#bpy.types.Scene.custom_mainloop_tree">custom_mainloop_tree (bpy.types.Scene attribute)</a>
-</li>
-      <li><a href="bpy.ops.logic_nodes.html#bpy.ops.logic_nodes.custom_mainloop_tree">custom_mainloop_tree() (in module bpy.ops.logic_nodes)</a>
-</li>
       <li><a href="bpy.types.Camera.html#bpy.types.Camera.custom_mode">custom_mode (bpy.types.Camera attribute)</a>
-</li>
-      <li><a href="bpy.ops.logic_nodes.html#bpy.ops.logic_nodes.custom_node_templates">custom_node_templates() (in module bpy.ops.logic_nodes)</a>
 </li>
       <li><a href="bpy.ops.logic.html#bpy.ops.logic.custom_object_create">custom_object_create() (in module bpy.ops.logic)</a>
 </li>
@@ -3358,7 +3363,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/52fae934cd8d>52fae934cd8d</a> - 19/12/2026</code>.
       </span></p>
   </div>
 

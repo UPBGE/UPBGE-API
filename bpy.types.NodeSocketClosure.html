@@ -485,6 +485,9 @@
 <li class="toctree-l5"><a class="reference internal" href="bpy.types.NodeSocketBundle.html">NodeSocketBundle(NodeSocketStandard)</a></li>
 <li class="toctree-l5 current"><a class="current reference internal" href="#">NodeSocketClosure(NodeSocketStandard)</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="#bpy.types.NodeSocketClosure"><code class="docutils literal notranslate"><span class="pre">NodeSocketClosure</span></code></a><ul>
+<li class="toctree-l7"><a class="reference internal" href="#bpy.types.NodeSocketClosure.closure_type"><code class="docutils literal notranslate"><span class="pre">closure_type</span></code></a></li>
+<li class="toctree-l7"><a class="reference internal" href="#bpy.types.NodeSocketClosure.color_ramp"><code class="docutils literal notranslate"><span class="pre">color_ramp</span></code></a></li>
+<li class="toctree-l7"><a class="reference internal" href="#bpy.types.NodeSocketClosure.curve_mapping"><code class="docutils literal notranslate"><span class="pre">curve_mapping</span></code></a></li>
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.NodeSocketClosure.links"><code class="docutils literal notranslate"><span class="pre">links</span></code></a></li>
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.NodeSocketClosure.bl_rna_get_subclass"><code class="docutils literal notranslate"><span class="pre">bl_rna_get_subclass()</span></code></a></li>
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.NodeSocketClosure.bl_rna_get_subclass_py"><code class="docutils literal notranslate"><span class="pre">bl_rna_get_subclass_py()</span></code></a></li>
@@ -885,6 +888,7 @@
 <li class="toctree-l1"><a class="reference internal" href="bge.render.html">Rasterizer (bge.render)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html">Video Texture (bge.texture)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html#ffmpeg-video-and-image-status">FFmpeg Video and Image Status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bge.texture.html#video-sync-modes">Video Sync Modes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html#image-blending-modes">Image Blending Modes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.events.html">Game Keys (bge.events)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.constraints.html">Physics Constraints (bge.constraints)</a></li>
@@ -940,6 +944,39 @@
 <dt class="sig sig-object py" id="bpy.types.NodeSocketClosure">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">bpy.types.</span></span><span class="sig-name descname"><span class="pre">NodeSocketClosure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">NodeSocketStandard</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.types.NodeSocketClosure" title="Link to this definition"></a></dt>
 <dd><p>Closure socket of a node</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bpy.types.NodeSocketClosure.closure_type">
+<span class="sig-name descname"><span class="pre">closure_type</span></span><a class="headerlink" href="#bpy.types.NodeSocketClosure.closure_type" title="Link to this definition"></a></dt>
+<dd><p>(default <code class="docutils literal notranslate"><span class="pre">'NONE'</span></code>)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Literal[<a class="reference internal" href="bpy_types_enum_items/socket_closure_type_items.html#rna-enum-socket-closure-type-items"><span class="std std-ref">Socket Closure Type Items</span></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="bpy.types.NodeSocketClosure.color_ramp">
+<span class="sig-name descname"><span class="pre">color_ramp</span></span><a class="headerlink" href="#bpy.types.NodeSocketClosure.color_ramp" title="Link to this definition"></a></dt>
+<dd><p>(readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="bpy.types.ColorRamp.html#bpy.types.ColorRamp" title="bpy.types.ColorRamp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColorRamp</span></code></a> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="bpy.types.NodeSocketClosure.curve_mapping">
+<span class="sig-name descname"><span class="pre">curve_mapping</span></span><a class="headerlink" href="#bpy.types.NodeSocketClosure.curve_mapping" title="Link to this definition"></a></dt>
+<dd><p>(readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="bpy.types.CurveMapping.html#bpy.types.CurveMapping" title="bpy.types.CurveMapping"><code class="xref py py-class docutils literal notranslate"><span class="pre">CurveMapping</span></code></a> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py data">
 <dt class="sig sig-object py" id="bpy.types.NodeSocketClosure.links">
 <span class="sig-name descname"><span class="pre">links</span></span><a class="headerlink" href="#bpy.types.NodeSocketClosure.links" title="Link to this definition"></a></dt>
@@ -1088,7 +1125,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/52fae934cd8d>52fae934cd8d</a> - 19/12/2026</code>.
       </span></p>
   </div>
 

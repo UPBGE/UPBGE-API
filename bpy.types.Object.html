@@ -432,8 +432,6 @@
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.particle_systems"><code class="docutils literal notranslate"><span class="pre">particle_systems</span></code></a></li>
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.pass_index"><code class="docutils literal notranslate"><span class="pre">pass_index</span></code></a></li>
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.pose"><code class="docutils literal notranslate"><span class="pre">pose</span></code></a></li>
-<li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.reverb_samples"><code class="docutils literal notranslate"><span class="pre">reverb_samples</span></code></a></li>
-<li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.reverb_volume"><code class="docutils literal notranslate"><span class="pre">reverb_volume</span></code></a></li>
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.rigid_body"><code class="docutils literal notranslate"><span class="pre">rigid_body</span></code></a></li>
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.rigid_body_constraint"><code class="docutils literal notranslate"><span class="pre">rigid_body_constraint</span></code></a></li>
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.rotation_axis_angle"><code class="docutils literal notranslate"><span class="pre">rotation_axis_angle</span></code></a></li>
@@ -461,8 +459,6 @@
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.show_wire"><code class="docutils literal notranslate"><span class="pre">show_wire</span></code></a></li>
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.slow_parent_offset"><code class="docutils literal notranslate"><span class="pre">slow_parent_offset</span></code></a></li>
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.soft_body"><code class="docutils literal notranslate"><span class="pre">soft_body</span></code></a></li>
-<li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.sound_blocking"><code class="docutils literal notranslate"><span class="pre">sound_blocking</span></code></a></li>
-<li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.sound_occluder"><code class="docutils literal notranslate"><span class="pre">sound_occluder</span></code></a></li>
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.track_axis"><code class="docutils literal notranslate"><span class="pre">track_axis</span></code></a></li>
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.type"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
 <li class="toctree-l7"><a class="reference internal" href="#bpy.types.Object.up_axis"><code class="docutils literal notranslate"><span class="pre">up_axis</span></code></a></li>
@@ -1014,6 +1010,7 @@
 <li class="toctree-l1"><a class="reference internal" href="bge.render.html">Rasterizer (bge.render)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html">Video Texture (bge.texture)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html#ffmpeg-video-and-image-status">FFmpeg Video and Image Status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bge.texture.html#video-sync-modes">Video Sync Modes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.texture.html#image-blending-modes">Image Blending Modes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.events.html">Game Keys (bge.events)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bge.constraints.html">Physics Constraints (bge.constraints)</a></li>
@@ -2024,28 +2021,6 @@ Bone – The object is parented to a bone.</p></li>
 </dl>
 </dd></dl>
 
-<dl class="py attribute">
-<dt class="sig sig-object py" id="bpy.types.Object.reverb_samples">
-<span class="sig-name descname"><span class="pre">reverb_samples</span></span><a class="headerlink" href="#bpy.types.Object.reverb_samples" title="Link to this definition"></a></dt>
-<dd><p>Samples used by this reverb volume. More samples mean a longer reverberation (in [0, 30], default 10)</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>int</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="bpy.types.Object.reverb_volume">
-<span class="sig-name descname"><span class="pre">reverb_volume</span></span><a class="headerlink" href="#bpy.types.Object.reverb_volume" title="Link to this definition"></a></dt>
-<dd><p>Whether this volume will cause sound to reverberate (Range Limit: 50m) (default False)</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py data">
 <dt class="sig sig-object py" id="bpy.types.Object.rigid_body">
 <span class="sig-name descname"><span class="pre">rigid_body</span></span><a class="headerlink" href="#bpy.types.Object.rigid_body" title="Link to this definition"></a></dt>
@@ -2339,28 +2314,6 @@ Bone – The object is parented to a bone.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="bpy.types.SoftBodySettings.html#bpy.types.SoftBodySettings" title="bpy.types.SoftBodySettings"><code class="xref py py-class docutils literal notranslate"><span class="pre">SoftBodySettings</span></code></a> | None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="bpy.types.Object.sound_blocking">
-<span class="sig-name descname"><span class="pre">sound_blocking</span></span><a class="headerlink" href="#bpy.types.Object.sound_blocking" title="Link to this definition"></a></dt>
-<dd><p>The amount of sound blocking caused by this wall. A value of 1 will block all sound (in [0, 1], default 0.05)</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="bpy.types.Object.sound_occluder">
-<span class="sig-name descname"><span class="pre">sound_occluder</span></span><a class="headerlink" href="#bpy.types.Object.sound_occluder" title="Link to this definition"></a></dt>
-<dd><p>Whether this object will dampen sound (default True)</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2957,7 +2910,7 @@ Local Space – The local space of an object/bone.</p></li>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>depsgraph</strong> (<a class="reference internal" href="bpy.types.Depsgraph.html#bpy.types.Depsgraph" title="bpy.types.Depsgraph"><code class="xref py py-class docutils literal notranslate"><span class="pre">Depsgraph</span></code></a> | None) – Depsgraph to get evaluated data from</p></li>
-<li><p><strong>coordinates</strong> (<em>Sequence</em><em>[</em><em>float</em><em>]</em>) – Coordinates to fit in (array of 1 items, in [-inf, inf], never None)</p></li>
+<li><p><strong>coordinates</strong> (<em>Sequence</em><em>[</em><em>float</em><em>]</em>) – Coordinates to fit in (array of 1 items, in [-inf, inf])</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -3505,32 +3458,21 @@ objects that contain geometry data like meshes and curves but not e.g. cameras.<
 <li><p><a class="reference internal" href="bpy.types.HookModifier.html#bpy.types.HookModifier.object" title="bpy.types.HookModifier.object"><code class="xref py py-class docutils literal notranslate"><span class="pre">HookModifier.object</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.KinematicConstraint.html#bpy.types.KinematicConstraint.pole_target" title="bpy.types.KinematicConstraint.pole_target"><code class="xref py py-class docutils literal notranslate"><span class="pre">KinematicConstraint.pole_target</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.KinematicConstraint.html#bpy.types.KinematicConstraint.target" title="bpy.types.KinematicConstraint.target"><code class="xref py py-class docutils literal notranslate"><span class="pre">KinematicConstraint.target</span></code></a></p></li>
+</ul>
+</td><td><ul class="simple">
 <li><p><a class="reference internal" href="bpy.types.LatticeModifier.html#bpy.types.LatticeModifier.object" title="bpy.types.LatticeModifier.object"><code class="xref py py-class docutils literal notranslate"><span class="pre">LatticeModifier.object</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.LayerObjects.html#bpy.types.LayerObjects.active" title="bpy.types.LayerObjects.active"><code class="xref py py-class docutils literal notranslate"><span class="pre">LayerObjects.active</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.LayerObjects.html#bpy.types.LayerObjects.selected" title="bpy.types.LayerObjects.selected"><code class="xref py py-class docutils literal notranslate"><span class="pre">LayerObjects.selected</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.LimitDistanceConstraint.html#bpy.types.LimitDistanceConstraint.target" title="bpy.types.LimitDistanceConstraint.target"><code class="xref py py-class docutils literal notranslate"><span class="pre">LimitDistanceConstraint.target</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.LineStyleAlphaModifier_DistanceFromObject.html#bpy.types.LineStyleAlphaModifier_DistanceFromObject.target" title="bpy.types.LineStyleAlphaModifier_DistanceFromObject.target"><code class="xref py py-class docutils literal notranslate"><span class="pre">LineStyleAlphaModifier_DistanceFromObject.target</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.LineStyleColorModifier_DistanceFromObject.html#bpy.types.LineStyleColorModifier_DistanceFromObject.target" title="bpy.types.LineStyleColorModifier_DistanceFromObject.target"><code class="xref py py-class docutils literal notranslate"><span class="pre">LineStyleColorModifier_DistanceFromObject.target</span></code></a></p></li>
-</ul>
-</td><td><ul class="simple">
 <li><p><a class="reference internal" href="bpy.types.LineStyleThicknessModifier_DistanceFromObject.html#bpy.types.LineStyleThicknessModifier_DistanceFromObject.target" title="bpy.types.LineStyleThicknessModifier_DistanceFromObject.target"><code class="xref py py-class docutils literal notranslate"><span class="pre">LineStyleThicknessModifier_DistanceFromObject.target</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.LockedTrackConstraint.html#bpy.types.LockedTrackConstraint.target" title="bpy.types.LockedTrackConstraint.target"><code class="xref py py-class docutils literal notranslate"><span class="pre">LockedTrackConstraint.target</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.LodLevel.html#bpy.types.LodLevel.object" title="bpy.types.LodLevel.object"><code class="xref py py-class docutils literal notranslate"><span class="pre">LodLevel.object</span></code></a></p></li>
-<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">LogicNodesGlobalValue.obj_val</span></code></p></li>
 <li><p><a class="reference internal" href="bpy.types.MaskModifier.html#bpy.types.MaskModifier.armature" title="bpy.types.MaskModifier.armature"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaskModifier.armature</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.MeshDeformModifier.html#bpy.types.MeshDeformModifier.object" title="bpy.types.MeshDeformModifier.object"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeshDeformModifier.object</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.MeshToVolumeModifier.html#bpy.types.MeshToVolumeModifier.object" title="bpy.types.MeshToVolumeModifier.object"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeshToVolumeModifier.object</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.MirrorModifier.html#bpy.types.MirrorModifier.mirror_object" title="bpy.types.MirrorModifier.mirror_object"><code class="xref py py-class docutils literal notranslate"><span class="pre">MirrorModifier.mirror_object</span></code></a></p></li>
-<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">NLCameraSocket.default_value</span></code></p></li>
-<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">NLCameraSocket.value</span></code></p></li>
-<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">NLGameObjectNameSocket.default_value</span></code></p></li>
-<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">NLGameObjectNameSocket.value</span></code></p></li>
-<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">NLGameObjectSocket.default_value</span></code></p></li>
-<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">NLGameObjectSocket.value</span></code></p></li>
-<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">NLNavMeshSocket.default_value</span></code></p></li>
-<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">NLNavMeshSocket.value</span></code></p></li>
-<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">NLSpeakerSocket.default_value</span></code></p></li>
-<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">NLSpeakerSocket.value</span></code></p></li>
 <li><p><a class="reference internal" href="bpy.types.NodeSocketObject.html#bpy.types.NodeSocketObject.default_value" title="bpy.types.NodeSocketObject.default_value"><code class="xref py py-class docutils literal notranslate"><span class="pre">NodeSocketObject.default_value</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.NodeTreeInterfaceSocketObject.html#bpy.types.NodeTreeInterfaceSocketObject.default_value" title="bpy.types.NodeTreeInterfaceSocketObject.default_value"><code class="xref py py-class docutils literal notranslate"><span class="pre">NodeTreeInterfaceSocketObject.default_value</span></code></a></p></li>
 <li><p><a class="reference internal" href="bpy.types.NormalEditModifier.html#bpy.types.NormalEditModifier.target" title="bpy.types.NormalEditModifier.target"><code class="xref py py-class docutils literal notranslate"><span class="pre">NormalEditModifier.target</span></code></a></p></li>
@@ -3628,7 +3570,7 @@ objects that contain geometry data like meshes and curves but not e.g. cameras.<
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/1218c36b2b35>1218c36b2b35</a> - 12/12/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/52fae934cd8d>52fae934cd8d</a> - 19/12/2026</code>.
       </span></p>
   </div>
 
