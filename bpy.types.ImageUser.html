@@ -334,7 +334,9 @@
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.IDPropertyWrapPtr.html">IDPropertyWrapPtr(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.IKParam.html">IKParam(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.ImageFormatSettings.html">ImageFormatSettings(bpy_struct)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.types.ImageLayer.html">ImageLayer(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.ImagePackedFile.html">ImagePackedFile(bpy_struct)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.types.ImagePass.html">ImagePass(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.ImagePreview.html">ImagePreview(bpy_struct)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">ImageUser(bpy_struct)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.types.ImageUser"><code class="docutils literal notranslate"><span class="pre">ImageUser</span></code></a><ul>
@@ -342,9 +344,11 @@
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.ImageUser.frame_duration"><code class="docutils literal notranslate"><span class="pre">frame_duration</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.ImageUser.frame_offset"><code class="docutils literal notranslate"><span class="pre">frame_offset</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.ImageUser.frame_start"><code class="docutils literal notranslate"><span class="pre">frame_start</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bpy.types.ImageUser.layer_name"><code class="docutils literal notranslate"><span class="pre">layer_name</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.ImageUser.multilayer_layer"><code class="docutils literal notranslate"><span class="pre">multilayer_layer</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.ImageUser.multilayer_pass"><code class="docutils literal notranslate"><span class="pre">multilayer_pass</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.ImageUser.multilayer_view"><code class="docutils literal notranslate"><span class="pre">multilayer_view</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bpy.types.ImageUser.pass_name"><code class="docutils literal notranslate"><span class="pre">pass_name</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.ImageUser.tile"><code class="docutils literal notranslate"><span class="pre">tile</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.ImageUser.use_auto_refresh"><code class="docutils literal notranslate"><span class="pre">use_auto_refresh</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.ImageUser.use_cyclic"><code class="docutils literal notranslate"><span class="pre">use_cyclic</span></code></a></li>
@@ -899,10 +903,25 @@
 </dl>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bpy.types.ImageUser.layer_name">
+<span class="sig-name descname"><span class="pre">layer_name</span></span><a class="headerlink" href="#bpy.types.ImageUser.layer_name" title="Link to this definition"></a></dt>
+<dd><p>Name of the selected layer in a multilayer image, the first layer if empty (default “”, never None)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py data">
 <dt class="sig sig-object py" id="bpy.types.ImageUser.multilayer_layer">
 <span class="sig-name descname"><span class="pre">multilayer_layer</span></span><a class="headerlink" href="#bpy.types.ImageUser.multilayer_layer" title="Link to this definition"></a></dt>
 <dd><p>Layer in multilayer image (in [0, 32767], default 0, readonly)</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 5.4: </span>removal planned in version 6.0</p>
+<p>Use layer_name instead, this is no longer updated</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
@@ -914,6 +933,10 @@
 <dt class="sig sig-object py" id="bpy.types.ImageUser.multilayer_pass">
 <span class="sig-name descname"><span class="pre">multilayer_pass</span></span><a class="headerlink" href="#bpy.types.ImageUser.multilayer_pass" title="Link to this definition"></a></dt>
 <dd><p>Pass in multilayer image (in [0, 32767], default 0, readonly)</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 5.4: </span>removal planned in version 6.0</p>
+<p>Use pass_name instead, this index is no longer updated</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
@@ -928,6 +951,17 @@
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="bpy.types.ImageUser.pass_name">
+<span class="sig-name descname"><span class="pre">pass_name</span></span><a class="headerlink" href="#bpy.types.ImageUser.pass_name" title="Link to this definition"></a></dt>
+<dd><p>Name of the selected pass in a multilayer image, the default pass if empty (default “”, never None)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1081,7 +1115,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/52fae934cd8d>52fae934cd8d</a> - 19/12/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/e109bfad5fdc>e109bfad5fdc</a> - 27/12/2026</code>.
       </span></p>
   </div>
 

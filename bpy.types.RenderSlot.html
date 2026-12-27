@@ -334,7 +334,9 @@
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.IDPropertyWrapPtr.html">IDPropertyWrapPtr(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.IKParam.html">IKParam(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.ImageFormatSettings.html">ImageFormatSettings(bpy_struct)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.types.ImageLayer.html">ImageLayer(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.ImagePackedFile.html">ImagePackedFile(bpy_struct)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bpy.types.ImagePass.html">ImagePass(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.ImagePreview.html">ImagePreview(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.ImageUser.html">ImageUser(bpy_struct)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.IndexSwitchItem.html">IndexSwitchItem(bpy_struct)</a></li>
@@ -564,6 +566,9 @@
 <li class="toctree-l3"><a class="reference internal" href="bpy.types.RenderSettings.html">RenderSettings(bpy_struct)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">RenderSlot(bpy_struct)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.types.RenderSlot"><code class="docutils literal notranslate"><span class="pre">RenderSlot</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#bpy.types.RenderSlot.has_result"><code class="docutils literal notranslate"><span class="pre">has_result</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bpy.types.RenderSlot.is_animation"><code class="docutils literal notranslate"><span class="pre">is_animation</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#bpy.types.RenderSlot.is_snapshot"><code class="docutils literal notranslate"><span class="pre">is_snapshot</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.RenderSlot.name"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.RenderSlot.clear"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#bpy.types.RenderSlot.bl_rna_get_subclass"><code class="docutils literal notranslate"><span class="pre">bl_rna_get_subclass()</span></code></a></li>
@@ -847,10 +852,43 @@
 <dt class="sig sig-object py" id="bpy.types.RenderSlot">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">bpy.types.</span></span><span class="sig-name descname"><span class="pre">RenderSlot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bpy_struct</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.types.RenderSlot" title="Link to this definition"></a></dt>
 <dd><p>Parameters defining the render slot</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="bpy.types.RenderSlot.has_result">
+<span class="sig-name descname"><span class="pre">has_result</span></span><a class="headerlink" href="#bpy.types.RenderSlot.has_result" title="Link to this definition"></a></dt>
+<dd><p>The slot has a render result, or for the animation slot, output files to look up (default False, readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="bpy.types.RenderSlot.is_animation">
+<span class="sig-name descname"><span class="pre">is_animation</span></span><a class="headerlink" href="#bpy.types.RenderSlot.is_animation" title="Link to this definition"></a></dt>
+<dd><p>Show animation rendering output (default False, readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="bpy.types.RenderSlot.is_snapshot">
+<span class="sig-name descname"><span class="pre">is_snapshot</span></span><a class="headerlink" href="#bpy.types.RenderSlot.is_snapshot" title="Link to this definition"></a></dt>
+<dd><p>Render kept regardless of the number of previous renders to keep (default False, readonly)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="bpy.types.RenderSlot.name">
 <span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#bpy.types.RenderSlot.name" title="Link to this definition"></a></dt>
-<dd><p>Render slot name (default “”, never None)</p>
+<dd><p>Render slot name, editable for snapshots (default “”, never None)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
@@ -975,7 +1013,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/52fae934cd8d>52fae934cd8d</a> - 19/12/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/e109bfad5fdc>e109bfad5fdc</a> - 27/12/2026</code>.
       </span></p>
   </div>
 

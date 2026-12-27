@@ -105,7 +105,6 @@
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.graph.html">Graph Operators</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bpy.ops.grease_pencil.html">Grease Pencil Operators</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Image Operators</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.image.add_render_slot"><code class="docutils literal notranslate"><span class="pre">add_render_slot()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.image.change_frame"><code class="docutils literal notranslate"><span class="pre">change_frame()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.image.clear_render_border"><code class="docutils literal notranslate"><span class="pre">clear_render_border()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.image.clear_render_slot"><code class="docutils literal notranslate"><span class="pre">clear_render_slot()</span></code></a></li>
@@ -139,6 +138,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.image.save_all_modified"><code class="docutils literal notranslate"><span class="pre">save_all_modified()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.image.save_as"><code class="docutils literal notranslate"><span class="pre">save_as()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.image.save_sequence"><code class="docutils literal notranslate"><span class="pre">save_sequence()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bpy.ops.image.snapshot_render_slot"><code class="docutils literal notranslate"><span class="pre">snapshot_render_slot()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.image.tile_add"><code class="docutils literal notranslate"><span class="pre">tile_add()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.image.tile_fill"><code class="docutils literal notranslate"><span class="pre">tile_fill()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bpy.ops.image.tile_remove"><code class="docutils literal notranslate"><span class="pre">tile_remove()</span></code></a></li>
@@ -269,20 +269,6 @@
              
   <section id="module-bpy.ops.image">
 <span id="image-operators"></span><h1>Image Operators<a class="headerlink" href="#module-bpy.ops.image" title="Link to this heading"></a></h1>
-<dl class="py function">
-<dt class="sig sig-object py" id="bpy.ops.image.add_render_slot">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.image.</span></span><span class="sig-name descname"><span class="pre">add_render_slot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.image.add_render_slot" title="Link to this definition"></a></dt>
-<dd><p>Add a new render slot</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Result of the operator call.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.image.change_frame">
 <span class="sig-prename descclassname"><span class="pre">bpy.ops.image.</span></span><span class="sig-name descname"><span class="pre">change_frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.image.change_frame" title="Link to this definition"></a></dt>
@@ -456,7 +442,7 @@ Source Image – Name from loaded image.</p></li>
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.image.cycle_render_slot">
 <span class="sig-prename descclassname"><span class="pre">bpy.ops.image.</span></span><span class="sig-name descname"><span class="pre">cycle_render_slot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">reverse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.image.cycle_render_slot" title="Link to this definition"></a></dt>
-<dd><p>Cycle through all non-void render slots</p>
+<dd><p>Cycle through render slots with a render result</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>reverse</strong> (<em>bool</em>) – Cycle in Reverse, (optional)</p>
@@ -961,14 +947,17 @@ Thumbnails – Display files as thumbnails.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="bpy.ops.image.remove_render_slot">
-<span class="sig-prename descclassname"><span class="pre">bpy.ops.image.</span></span><span class="sig-name descname"><span class="pre">remove_render_slot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.image.remove_render_slot" title="Link to this definition"></a></dt>
-<dd><p>Remove the current render slot</p>
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.image.</span></span><span class="sig-name descname"><span class="pre">remove_render_slot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.image.remove_render_slot" title="Link to this definition"></a></dt>
+<dd><p>Remove a previous render or snapshot render slot</p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Result of the operator call.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>) – Index, Index of the render slot, or the displayed render slot if negative (in [-1, inf], optional)</p>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1225,6 +1214,20 @@ Thumbnails – Display files as thumbnails.</p></li>
 <dt class="sig sig-object py" id="bpy.ops.image.save_sequence">
 <span class="sig-prename descclassname"><span class="pre">bpy.ops.image.</span></span><span class="sig-name descname"><span class="pre">save_sequence</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.image.save_sequence" title="Link to this definition"></a></dt>
 <dd><p>Save a sequence of images</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Result of the operator call.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>set[Literal[<a class="reference internal" href="bpy_types_enum_items/operator_return_items.html#rna-enum-operator-return-items"><span class="std std-ref">Operator Return Items</span></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="bpy.ops.image.snapshot_render_slot">
+<span class="sig-prename descclassname"><span class="pre">bpy.ops.image.</span></span><span class="sig-name descname"><span class="pre">snapshot_render_slot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bpy.ops.image.snapshot_render_slot" title="Link to this definition"></a></dt>
+<dd><p>Save the displayed render as snapshot for comparison with the last render. The snapshot is removed when closing Blender or opening another blend file</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Result of the operator call.</p>
@@ -1523,7 +1526,7 @@ Thumbnails – Display files as thumbnails.</p></li>
 
   <div role="contentinfo">
     <p>&#169; Copyright UPBGE &amp; Blender Authors.
-      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/52fae934cd8d>52fae934cd8d</a> - 19/12/2026</code>.
+      <span class="commit">Revision <code><a href=https://projects.blender.org/blender/blender/commit/e109bfad5fdc>e109bfad5fdc</a> - 27/12/2026</code>.
       </span></p>
   </div>
 
